@@ -5,8 +5,8 @@
    Tant que ces deux cases sont vides, le site fonctionne en mode démonstration :
    aucun e-mail n'est envoyé et n'importe quel code à 6 chiffres est accepté. */
 const PARDESS_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://blrtsfoexhmtvjvdyduh.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_GG2Vt80CXoVdZWlM2AssWw_Sfrzv1HE"
 };
 
 window.PardessAuth = (() => {
@@ -37,7 +37,7 @@ window.PardessAuth = (() => {
     },
     async verifyCode(email, code) {
       email = mail(email); code = String(code || '').replace(/\D/g, '');
-      if (code.length !== 6) throw new Error('Le code contient 6 chiffres.');
+      if (code.length < 6 || code.length > 10) throw new Error('Saisissez le code à 6 chiffres reçu par e-mail.');
       if (DEMO) { localStorage.setItem(KEY, JSON.stringify({ email })); return { email }; }
       const c = await load();
       const { data, error } = await c.auth.verifyOtp({ email, token: code, type: 'email' });
@@ -71,7 +71,9 @@ window.PardessAuth = (() => {
       if (DEMO) return null;
       const c = await load();
       const { data } = await c.from('familles').select('id,nom').limit(1);
-      return data && data[0] || null;
+      const f = data && data[0]; if (!f) return null;
+      const { data: ins } = await c.from('inscriptions').select('annee,classe,statut,paiement,enfants(prenom)').eq('famille_id', f.id).order('created_at');
+      f.inscriptions = ins || []; return f;
     },
     client: load,
     async signOut() { if (DEMO) localStorage.removeItem(KEY); else { const c = await load(); await c.auth.signOut(); } }
@@ -124,7 +126,7 @@ if (lg) {
    <span class="stp">Étape 2 sur 2</span>
    <p style="margin:0">Un code à 6 chiffres vient d’être envoyé à <b class="to"></b>. Il est valable quelques minutes.</p>
    ${demo}
-   <label>Code reçu par e-mail<input class="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+   <label>Code reçu par e-mail<input class="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>
    <p class="msg err" role="alert"></p>
    <button class="btn p"><i class="fa-solid fa-unlock"></i>Accéder à mon espace</button>
    <button type="button" class="lnk" data-go="resend">Renvoyer un code</button>

@@ -78,7 +78,7 @@ const verifyView = () => `<div class="pcard narrow"><span class="tag"><i class="
   ${!ui.code ? `<p class="lead">${tr('Saisissez l’adresse e-mail utilisée lors de votre inscription. Vous recevez un code à 6 chiffres.', 'הזינו את כתובת הדוא״ל ששימשה בהרשמה. תקבלו קוד בן 6 ספרות.')}</p>
    <form data-form="sendcode" class="vf">${field('email', tr('Adresse e-mail', 'כתובת דוא״ל'), { type: 'email', attrs: 'autocomplete="email"' })}<button class="btn p"><i class="fa-solid fa-paper-plane"></i>${tr('Recevoir mon code', 'קבלת קוד')}</button></form>`
   : `<p class="lead">${tr('Code envoyé à', 'הקוד נשלח אל')} <b>${esc(D.email)}</b>.</p>${A.demo ? `<p class="demo">${tr('Mode démonstration : aucun e-mail n’est envoyé, tapez n’importe quel code à 6 chiffres.', 'מצב הדגמה: הקלידו כל קוד בן 6 ספרות.')}</p>` : ''}
-   <form data-form="verify" class="vf"><label class="f"><span>${tr('Code reçu', 'הקוד שהתקבל')} <i>*</i></span><input class="code" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><button class="btn p"><i class="fa-solid fa-unlock"></i>${tr('Continuer', 'המשך')}</button></form>
+   <form data-form="verify" class="vf"><label class="f"><span>${tr('Code reçu', 'הקוד שהתקבל')} <i>*</i></span><input class="code" name="code" inputmode="numeric" maxlength="10" autocomplete="one-time-code"></label><button class="btn p"><i class="fa-solid fa-unlock"></i>${tr('Continuer', 'המשך')}</button></form>
    <button class="lnk" data-act="recode">${tr('Changer d’adresse ou renvoyer un code', 'שינוי כתובת או שליחה חוזרת')}</button>`}
   ${ui.msg ? `<p class="msg err">${esc(ui.msg)}</p>` : ''}
   <button class="lnk" data-act="restart">← ${tr('Ce n’est pas une réinscription', 'זו לא הרשמה מחדש')}</button></div>`;
@@ -129,7 +129,7 @@ function stepView() {
      <div class="g2">${field('signature', tr('Signature : votre nom et prénom', 'חתימה: שם מלא'))}</div>
      <p class="hint"><i class="fa-solid fa-paperclip"></i>${tr('L’attestation d’assurance de votre enfant sera à déposer ensuite dans votre Espace parents.', 'את אישור הביטוח יש להעלות לאחר מכן באזור ההורים.')}</p>`;
   }
-  h += `</form>${ui.err ? `<p class="msg err" role="alert"><i class="fa-solid fa-circle-exclamation"></i>${tr('Complétez les cases marquées d’une étoile * pour continuer.', 'השלימו את השדות המסומנים בכוכבית * כדי להמשיך.')}</p>` : ''}
+  h += `</form>${ui.msg && D.step === 3 ? `<p class="msg err" role="alert"><i class="fa-solid fa-circle-exclamation"></i>${esc(ui.msg)}</p>` : ''}${ui.err ? `<p class="msg err" role="alert"><i class="fa-solid fa-circle-exclamation"></i>${tr('Complétez les cases marquées d’une étoile * pour continuer.', 'השלימו את השדות המסומנים בכוכבית * כדי להמשיך.')}</p>` : ''}
    <div class="nav">${D.step > 0 ? `<button class="btn ln" data-act="prev"><i class="fa-solid fa-arrow-left"></i>${tr('Retour', 'חזרה')}</button>` : '<span></span>'}
    ${D.step < 3 ? `<button class="btn p" data-act="next">${tr('Suivant', 'הבא')}<i class="fa-solid fa-arrow-right"></i></button>`
       : `<button class="btn gold big" data-act="pay"><i class="fa-solid fa-lock"></i>${tr('Payer et finaliser mon inscription', 'תשלום וסיום ההרשמה')}</button>`}</div></div>`;
@@ -154,7 +154,10 @@ function espaceView() {
   const nom = FAMILY?.nom || (D.sent && D.email === SESSION.email ? D.pere.nom : '');
   const tabsE = [['dossier', tr('Mon dossier', 'התיק שלי'), 'fa-folder-open'], ['docs', tr('Documents', 'מסמכים'), 'fa-file-lines'], ['bourse', tr('Demande de bourse', 'בקשת מלגה'), 'fa-hand-holding-heart'], ['infos', tr('Calendrier et fournitures', 'לוח שנה וציוד'), 'fa-calendar-days']];
   let b = '';
-  if (ui.sub === 'dossier') b = D.sent && D.email === SESSION.email
+  const CLS = { 'Gan 1': 'Petite section', 'Gan 2': 'Moyenne section', 'Gan 3': 'Grande section', '6e': '6e (filles)' };
+  const ST = { envoyee: tr('reçue, en cours d’étude', 'התקבלה, בבדיקה'), validee: tr('validée', 'אושרה'), refusee: tr('non retenue', 'לא התקבלה'), brouillon: tr('brouillon', 'טיוטה') };
+  if (ui.sub === 'dossier' && FAMILY?.inscriptions?.length) b = `<div class="st"><span class="dot"></span><div><b>${tr('Inscriptions 2027-2028', 'הרשמות 2027-2028')}</b><p>${FAMILY.inscriptions.map(i => esc(i.enfants?.prenom || '') + ' · ' + esc(CLS[i.classe] || i.classe) + ' · ' + (ST[i.statut] || esc(i.statut))).join('<br>')}</p><p class="hint">${tr('Vous serez prévenu ici et par e-mail à chaque étape.', 'תקבלו עדכון כאן ובדוא״ל.')}</p></div></div>`;
+  else if (ui.sub === 'dossier') b = D.sent && D.email === SESSION.email
     ? `<div class="st"><span class="dot"></span><div><b>${tr('Inscription 2027-2028 : reçue', 'הרשמה 2027-2028: התקבלה')}</b><p>${D.enfants.map(e => esc(e.prenom) + ' · ' + esc(e.classe)).join('<br>')}</p><p class="hint">${tr('Prochaine étape : le secrétariat vérifie le dossier. Vous serez prévenu ici et par e-mail.', 'השלב הבא: המזכירות בודקת את התיק. תקבלו עדכון כאן ובדוא״ל.')}</p></div></div>`
     : `<p class="lead">${tr('Aucune inscription en cours pour l’instant.', 'אין כרגע הרשמה פעילה.')}</p><a class="btn gold" href="inscription.html" data-act="restart">${tr('Inscription / Réinscription', 'הרשמה / הרשמה מחדש')}</a>`;
   if (ui.sub === 'docs') b = `<ul class="docs">${[[tr('Attestation d’assurance', 'אישור ביטוח'), tr('À déposer', 'להעלאה')], [tr('Certificat de scolarité', 'אישור לימודים'), tr('Disponible après validation', 'זמין לאחר אישור')], [tr('Facture annuelle', 'חשבונית שנתית'), tr('Sur demande, après validation', 'לפי בקשה, לאחר אישור')]].map(([a, s]) => `<li><i class="fa-solid fa-file-lines"></i><span><b>${a}</b><small>${s}</small></span></li>`).join('')}</ul><p class="hint">${tr('Le dépôt de documents sera activé avec la mise en ligne.', 'העלאת מסמכים תופעל עם העלייה לאוויר.')}</p>`;
@@ -221,7 +224,7 @@ app.addEventListener('click', async e => {
   if (a === 'recode') { ui.code = false; ui.msg = ''; render(); }
   if (a === 'goto') { const i = +b.dataset.i; if (i <= D.step || i <= maxStep()) { D.step = i; ui.err = false; save(); render(); scrollTop(); } else { ui.err = true; render(); } }
   if (a === 'next') { if (stepOk(D.step)) { D.step++; ui.err = false; save(); render(); scrollTop(); } else { ui.err = true; render(); d.querySelector('.bad')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
-  if (a === 'prev') { D.step--; ui.err = false; save(); render(); scrollTop(); }
+  if (a === 'prev') { D.step--; ui.err = false; ui.msg = ''; save(); render(); scrollTop(); }
   if (a === 'addkid') { D.enfants.push({ nom: D.pere.nom || '' }); save(); render(); }
   if (a === 'delkid') { D.enfants.splice(+b.dataset.i, 1); save(); render(); }
   if (a === 'montant') { D.montant = +b.dataset.v; if (ui.err && stepOk(D.step)) ui.err = false; save(); render(); }
@@ -253,10 +256,29 @@ async function prefill() {
 /* Envoi du dossier puis paiement */
 async function submit() {
   D.sentAt = new Date().toISOString(); save();
-  /* Mot de passe facultatif : création de l'accès */
+  const btn = d.querySelector('[data-act="pay"]'); if (btn) { btn.disabled = true; btn.style.opacity = .6; }
+  /* 1. Enregistrement du dossier dans la base (Supabase) */
+  if (!A.demo) {
+    try {
+      const c = await A.client();
+      const payload = { email: D.email, montant: D.montant, pere: D.pere, mere: D.mere, fam: D.fam,
+        infos: { situation: D.fam.situation, recup: D.recup, urgence: D.urg, autorisations: D.aut, signature: D.signature, reglement_accepte: D.reglement, type: D.type, envoye_le: D.sentAt },
+        enfants: D.enfants };
+      const { data, error } = await c.rpc('deposer_inscription', { p: payload });
+      if (error) throw error;
+      D.dossier = data; save();
+    } catch (x) {
+      if (btn) { btn.disabled = false; btn.style.opacity = 1; }
+      ui.msg = /EMAIL_CONNU/.test(x.message || '') ? tr('Cette adresse e-mail est déjà connue de l’école : choisissez « Réinscription » pour retrouver votre dossier.', 'כתובת הדוא״ל כבר מוכרת: בחרו „הרשמה מחדש”.')
+        : tr('L’envoi n’a pas fonctionné. Vérifiez votre connexion internet et réessayez. Si le problème continue : 01 42 31 02 24.', 'השליחה נכשלה. נסו שוב.');
+      render(); d.querySelector('.msg.err')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+    }
+  }
+  /* 2. Mot de passe facultatif : création de l'accès (après l'enregistrement, pour relier le compte à la famille) */
   if (D.pw) { try { if (D.verified) await A.setPassword(D.pw); else if (!A.demo) { const c = await A.client(); await c.auth.signUp({ email: D.email, password: D.pw }); } } catch { /* l'accès pourra être créé plus tard avec un code */ } }
+  /* 3. Paiement */
   const link = D.montant === 150 ? STRIPE.LINK_150 : STRIPE.LINK_50;
-  if (link) { location.href = link + (link.includes('?') ? '&' : '?') + 'prefilled_email=' + encodeURIComponent(D.email); return; }
+  if (link) { location.href = link + (link.includes('?') ? '&' : '?') + 'prefilled_email=' + encodeURIComponent(D.email) + (D.dossier ? '&client_reference_id=' + D.dossier : ''); return; }
   D.demoPay = true; finish();
 }
 function finish() { D.sent = true; D.pw = ''; save(); ui.tab = 'insc'; render(); scrollTop(); }
