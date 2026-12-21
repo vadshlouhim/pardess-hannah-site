@@ -32,7 +32,12 @@ window.PardessAuth = (() => {
       if (DEMO) return { demo: true };
       const c = await load();
       const { error } = await c.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
-      if (error) throw new Error('Le code n’a pas pu être envoyé. Vérifiez l’adresse et réessayez.');
+      if (error) {
+        const t = String(error.message || '') + ' ' + (error.status || '');
+        if (/ADRESSE_INCONNUE|403|not allowed|disabled/i.test(t)) throw new Error('Cette adresse e-mail n’est pas enregistrée à l’école. Utilisez l’adresse donnée lors de l’inscription, ou contactez le secrétariat au 01 42 31 02 24.');
+        if (/429|rate|seconds/i.test(t)) throw new Error('Trop de demandes en peu de temps. Patientez quelques minutes puis réessayez.');
+        throw new Error('Le code n’a pas pu être envoyé. Vérifiez l’adresse et réessayez.');
+      }
       return {};
     },
     async verifyCode(email, code) {
