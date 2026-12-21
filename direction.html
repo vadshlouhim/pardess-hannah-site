@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace Direction · Pardess</title>
+<meta name="claude:search" content="Espace Direction de la plateforme Pardess de l'école Pardess Hannah : écran de connexion réservé puis outils de travail. Démonstration avec des données fictives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&family=Amatic+SC:wght@700&family=Rubik:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#0b1430);--card:light-dark(#fff,#13204a);--ink:light-dark(#14213d,#e8eefc);--soft:light-dark(#5b6785,#a9b6d6);--blue:#2563eb;--deep:#1e40af;--navy:#0f1f4d;--gold:#e6c56f;--red:#c8173f;--teal:#0f97b5;--line:light-dark(#e3e9f5,#22305e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}html{scroll-behavior:smooth;scroll-padding-top:80px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:700 15px Montserrat,sans-serif;border:2px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s,background-color .25s,color .25s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(0) scale(.97)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffff66 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::after{transform:translateX(120%)}.btn i{transition:transform .25s}.btn:hover i{transform:scale(1.15) rotate(-6deg)}
+.btn.p{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 8px 20px #2563eb4d}.btn.p:hover{box-shadow:0 14px 30px #2563eb66}.btn.o{border-color:#ffffffb3;color:#fff;background:#ffffff14;backdrop-filter:blur(4px)}.btn.o:hover{background:#fff;color:var(--blue)}.btn.w{background:#fff;color:var(--blue);box-shadow:0 8px 22px #0f1f4d26}
+.kick{font:700 13px Montserrat,sans-serif;color:var(--blue);margin-bottom:8px}
+.sec{padding:80px 0}.head{text-align:center;max-width:680px;margin:0 auto 40px}.head h2{font-size:clamp(28px,4vw,40px);color:light-dark(var(--navy),#fff)}.head p{color:var(--soft)}
+.tag{font-size:12px;color:var(--soft);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f6,#0f1a15);--card:light-dark(#fff,#16241d);--ink:light-dark(#13261d,#e7f0ea);--mute:light-dark(#5b6d63,#9db3a6);--line:light-dark(#dfe7e2,#27392f);--green:#1d5c42;--green2:light-dark(#e3f0e8,#1f3a2d);--red:#d23f3a;--red2:light-dark(#fbe7e5,#3d1f1d);--amber:light-dark(#9a6200,#f0b54a);--amber2:light-dark(#fdf1dc,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em}h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+button.pri{background:var(--green);color:#fff;border-color:var(--green)}
+button.ghost{background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--green2);color:light-dark(var(--green),#9fe0bf);white-space:nowrap}
+.chip.r{background:var(--red2);color:var(--red)}.chip.a{background:var(--amber2);color:var(--amber)}.chip.g{background:var(--line);color:var(--mute)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* Habillage aux couleurs du site */
+:root{--bg:light-dark(#f4f7fc,#0b1430);--card:light-dark(#fff,#13204a);--ink:light-dark(#14213d,#e8eefc);--line:light-dark(#e3e9f5,#22305e);--mute:light-dark(#5b6785,#a9b6d6);--green:#2563eb;--green2:light-dark(#e6efff,#1a2a5c)}
+body{font:16px/1.55 Inter,Rubik,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:Montserrat,Rubik,system-ui,sans-serif}
+#app h1,#app h2{color:light-dark(var(--navy),#fff)}
+#app[dir=rtl],#app[dir=rtl] h1,#app[dir=rtl] h2,#app[dir=rtl] h3,#dlg[dir=rtl]{font-family:Rubik,system-ui,sans-serif}
+#app button,#dlg button{border-radius:12px;transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s,color .2s}
+#app button:hover,#dlg button:hover{border-color:var(--blue)}
+#app button.pri,#dlg button.pri{background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-color:transparent;border-radius:999px;font-weight:700;box-shadow:0 8px 20px #2563eb4d;padding:0 22px}
+#app button.pri:hover,#dlg button.pri:hover{transform:translateY(-2px);box-shadow:0 14px 28px #2563eb66}
+#app .card{border-radius:20px;box-shadow:0 8px 24px #0f1f4d0f}
+#app fieldset{border-radius:18px;background:var(--card)}
+#app legend{font-family:Montserrat,Rubik,sans-serif;color:var(--blue)}
+#app .total{background:linear-gradient(135deg,#1e3a8a,#2563eb);box-shadow:0 14px 34px #0f1f4d33}
+#app .total .big{color:var(--gold)}
+#app .tabs button[aria-pressed=true]{border-bottom-color:var(--gold);color:var(--blue)}
+#app .steps button.on{border-top-color:var(--blue);color:var(--blue)}#app .steps button.done{border-top-color:#9fbcf0}
+#app .yn button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+#app input:focus-visible,#app select:focus-visible,#app textarea:focus-visible,#app button:focus-visible{outline:3px solid #2563eb66;outline-offset:2px}
+#app .chip{background:var(--green2);color:light-dark(var(--blue),#9fc0ff)}
+#app .chip.r{background:var(--red2);color:var(--red)}#app .chip.a{background:var(--amber2);color:var(--amber)}#app .chip.g{background:var(--line);color:var(--mute)}
+dialog#dlg{border:0;border-radius:22px;box-shadow:0 30px 80px #0f1f4d55}
+/* En-tête du site : neutraliser les styles génériques de la plateforme */
+.cnx,#menu,.nv-top button,.lg-x{min-height:0;padding:0}.cnx{padding:0 14px 0 4px}
+header label,#lf label{color:var(--ink)}
+.btn{min-height:46px}
+/* Bandeau de la page */
+.ihero{background:linear-gradient(115deg,#1e3a8a 0%,#2563eb 60%,#3b82f6 100%);color:#fff;padding:46px 0 34px;position:relative;overflow:hidden}
+.ihero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:#ffffff10}
+.ihero .crumb{font-size:14px;color:#c9d6ff;margin-bottom:14px}.ihero .crumb a{color:#fff;text-decoration:underline}
+.ihero h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin:0}.ihero .sub{color:var(--gold);font:700 clamp(18px,2.4vw,24px) Montserrat,sans-serif;margin-top:8px}
+.ihero p{max-width:680px;color:#dce6ff;margin:14px 0 0}
+.ihero h1,.ihero .sub,.ihero p,.roles{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.ihero .sub{animation-delay:.1s}.ihero p{animation-delay:.2s}.roles{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+.roles button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#ffffff1c;color:#fff;border:1px solid #ffffff40;font:700 15px Montserrat,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.roles button:hover{transform:translateY(-2px);background:#ffffff30}
+.roles button[aria-pressed=true]{background:linear-gradient(135deg,#f6d77d,#d39a2c);color:#0f1f4d;border-color:transparent;box-shadow:0 8px 20px #d39a2c66}
+.demo{font-size:13px;color:#c9d6ff;margin-top:12px;position:relative;z-index:1}
+#pzone{scroll-margin-top:90px}
+.chooser{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;overflow-y:auto;background:radial-gradient(circle at 15% 15%,#38bdf833,transparent 45%),linear-gradient(135deg,#1e3a8a,#2563eb 60%,#3b82f6);animation:chfade .35s ease both}
+body:has(.chooser){overflow:hidden}
+@keyframes chfade{from{opacity:0}}@keyframes chup{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.ch-in{width:min(760px,100%);text-align:center;color:#fff;animation:chup .5s cubic-bezier(.2,.8,.2,1) .05s both}
+.ch-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.ch-back{color:#dbeafe;font:600 15px Inter,sans-serif;text-decoration:none}.ch-back:hover{color:#fff;text-decoration:underline}
+.ch-top .ghost{background:#ffffff1f!important;color:#fff!important;border-color:#ffffff55!important;border-radius:999px!important}
+.ch-logo{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:22px;padding:6px;box-shadow:0 14px 34px #0f1f4d55}
+.chooser h2{font:800 clamp(28px,4.4vw,42px)/1.1 Montserrat,sans-serif;color:#fff!important;margin:18px 0 8px}
+.ch-sub{color:#dbeafe;font-size:17px;margin:0 0 28px}
+.ch-btns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:620px){.ch-btns{grid-template-columns:1fr}}
+.chooser .ch-b{min-height:0;height:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 22px!important;border-radius:26px!important;border:3px solid transparent!important;background:#fff!important;color:#14213d;box-shadow:0 20px 50px #0f1f4d55;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,border-color .3s}
+.chooser .ch-b:hover,.chooser .ch-b:focus-visible{transform:translateY(-8px);border-color:#e6c56f!important;box-shadow:0 28px 60px #0f1f4d77}
+.ch-ic{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:34px;color:#fff;background:linear-gradient(135deg,#3b82f6,#1e40af)}
+.ch-b.re .ch-ic{background:linear-gradient(135deg,#f6d77d,#d39a2c);color:#0f1f4d}
+.ch-b b{font:800 22px Montserrat,sans-serif;color:#0f1f4d}.ch-b small{font:500 15px/1.45 Inter,sans-serif;color:#5b6785}
+#top.bar{height:auto;border-radius:0;background:light-dark(#eef6ff,#101c44)}
+.mega .row{align-items:stretch}
+</style>
+<style>
+.stf-top{position:sticky;top:0;z-index:30;background:light-dark(#fff,#0e1a3f);box-shadow:0 2px 14px #0f1f4d14}
+.stf-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.stf-top .lg{display:flex;align-items:center;gap:10px;font:800 16px Montserrat,sans-serif;color:light-dark(var(--navy),#fff)}
+.stf-top .lg img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff}
+.stf-top .lg small{display:block;font:700 12.5px Montserrat,sans-serif;color:var(--blue)}
+.stf-out{min-height:40px!important;padding:0 16px!important;border-radius:999px!important;border:1.5px solid var(--line)!important;background:none!important;color:var(--blue);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.stf-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#3b82f6)}
+.stf-card{width:min(440px,100%);background:var(--card);border-radius:26px;padding:32px;box-shadow:0 30px 80px #0f1f4d66;text-align:center}
+.stf-card .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-size:28px;color:#fff;background:linear-gradient(135deg,#3b82f6,#1e40af)}
+.stf-card h1{font-size:26px;margin:0 0 6px;color:light-dark(var(--navy),#fff)}.stf-card p{color:var(--mute);margin:0 0 18px}
+.stf-card form{display:grid;gap:12px;text-align:start}
+.stf-card .demo{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.stf-card .demo .ghost{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font:700 14px Montserrat,sans-serif;cursor:pointer}.stf-card .demo .ghost:hover{background:#2563eb;color:#fff}
+.stf-msg{display:none;white-space:normal!important;padding:10px 14px!important;text-align:start}
+body.stf-in .stf-gate{display:none}
+.stf-band{background:#fff7e0;color:#7a5a00;font-size:13.5px;text-align:center;padding:8px 16px}
+</style>
+</head>
+<body>
+<div class="stf-gate" id="gate"><div class="stf-card">
+ <div class="ic"><i class="fa-solid fa-user-tie"></i></div>
+ <h1>Espace Direction</h1><p>Accès réservé au personnel de l'école Pardess Hannah.</p>
+ <form id="sgate"><div><label for="sg-mail">E-mail</label><input id="sg-mail" type="email" autocomplete="username" required></div>
+  <div><label for="sg-pw">Mot de passe</label><input id="sg-pw" type="password" autocomplete="current-password" required></div>
+  <button class="pri" type="submit">Se connecter</button>
+  <p class="chip a stf-msg" id="sgmsg">La connexion sécurisée sera activée avec la base de données de l'école (Supabase). Rien n'a été envoyé.</p></form>
+ <div class="demo"><p style="margin:0 0 10px;font-size:13.5px">En attendant, vous pouvez parcourir la démonstration (données fictives).</p><button class="ghost" type="button" id="sdemo">Ouvrir la démonstration</button></div>
+</div></div>
+<header class="stf-top"><div class="wrap"><div class="lg"><img src="img/logo-ecole.png" alt=""><div>Pardess<small>Espace Direction</small></div></div><button class="stf-out" type="button" id="sout"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button></div></header>
+<div class="stf-band">Démonstration : toutes les familles, tous les noms et tous les montants affichés ici sont fictifs.</div>
+<div id="pzone"></div>
+<style>
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;background:none;border-bottom:3px solid transparent;flex:none}
+.tabs button[aria-pressed=true]{border-bottom-color:var(--green);font-weight:600}
+.steps{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.steps button{flex:1 1 110px;font-size:14px;text-align:start;border:0;border-top:4px solid var(--line);border-radius:0;background:none;color:var(--mute);padding:8px 2px 0}
+.steps button.done{border-top-color:light-dark(#8fc4a8,#3f7a5c);color:var(--ink)}.steps button.on{border-top-color:var(--green);color:var(--ink);font-weight:600}
+.f2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+legend{font-weight:600;padding:0 6px}
+.yn{display:flex;gap:8px}.yn button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0}.check input{width:22px;min-height:22px;margin-top:2px;flex:none}.check label{color:var(--ink);font-size:16px;margin:0}
+.total{background:var(--green);color:#fff;border-radius:16px;padding:18px}
+.total td{border-color:rgba(255,255,255,.2)}.total .big{font-size:30px;font-weight:700}
+.stat{font-size:34px;font-weight:700;line-height:1}
+.bar{height:12px;border-radius:6px;background:var(--green)}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;margin:6px 0;background:var(--green2)}
+.msg.me{margin-inline-start:auto;background:var(--green);color:#fff}
+.msg small{display:block;opacity:.75;font-size:13px}
+.side{display:grid;gap:16px;grid-template-columns:minmax(0,280px) minmax(0,1fr)}
+@media(max-width:760px){.side{grid-template-columns:minmax(0,1fr)}}
+.list button{display:block;width:100%;text-align:start;margin-bottom:6px}
+.list button[aria-pressed=true]{border-color:var(--green);background:var(--green2)}
+table.vt td{white-space:normal!important;overflow-wrap:anywhere}table.vt td:first-child{width:45%}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(760px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,25,18,.55)}
+.doc{background:#fff;color:#13261d;padding:28px;font-size:15px}
+.doc h2{color:#1d5c42}.doc{font-family:Calibri,Carlito,'Segoe UI',Arial,sans-serif}.doc .lh{font:12px/1.45 'Oswald','Arial Narrow',sans-serif;font-stretch:condensed}.doc h2.ctitle{color:#000;text-align:center;font-size:19px;margin:24px 0}
+.provi{background:#fdf1dc;color:#9a6200;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:14px}.doc td,.doc th{border-color:#dfe7e2}
+</style>
+<main id="app"></main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const eur2=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
+/* Échéances à partir de septembre 2027, au jour choisi (5, 10 ou 15) ; le dernier mois absorbe l'arrondi */
+function echeances(total,nb,day=5){const base=Math.floor(total/nb*100)/100;return Array.from({length:nb},(_,i)=>{const d=new Date(2027,8+i,day);return {d:d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),v:i<nb-1?base:Math.round((total-base*(nb-1))*100)/100}})}
+const CLASSES=['Gan 1 - Petite section','Gan 2 - Moyenne section','Gan 3 - Grande section','CP','CE1','CE2','CM1','CM2','6ème'];
+const ACTUELLES=['Crèche',...CLASSES];
+/* Passage automatique à la classe supérieure */
+const NEXT=c=>c==='Crèche'?CLASSES[0]:(CLASSES[CLASSES.indexOf(c)+1]||'');
+/* Familles déjà à l'école : importées depuis le tableau Excel (exemple fictif) */
+const ANCIENS={
+ 'famille.cohen@exemple.fr':{nom:'Cohen',
+  pere:{nom:'Cohen',prenom:'Daniel',adresse:'12 rue de la Paix',cp:'92120',ville:'Montrouge',teld:'01 00 00 00 01',telp:'06 00 00 00 01',email:'famille.cohen@exemple.fr',prof:'Comptable'},
+  mere:{nomjf:'Abitbol',prenom:'Rachel',adr2:'',teld:'',telp:'06 00 00 00 11',email:'rachel.cohen@exemple.fr',prof:'Enseignante'},
+  situation:'Mariés',car:true,garderie:false,mode:'Prélèvement',nb:10,
+  enfants:[{prenom:'Yaël',sexe:'F',heure:'07:40',nom:'Cohen',ne:'2016-10-09',lieu:'Paris 14e',actuelle:'6ème'},{prenom:'David',sexe:'G',heure:'14:35',nom:'Cohen',ne:'2021-03-02',lieu:'Paris 14e',actuelle:'Gan 3 - Grande section'},{prenom:'Léa',sexe:'F',heure:'09:10',nom:'Cohen',ne:'2023-01-18',lieu:'Clamart',actuelle:'Gan 1 - Petite section'}],
+  tarif:{1:3800,2:7000,3:9900,4:12000},tarifNote:'Tarif famille fidèle'}
+};
+const MATER=c=>String(c||'').startsWith('Gan');
+const PROFS={'Gan 1 - Petite section':'Mme Haddad','Gan 2 - Moyenne section':'Mme Attal','Gan 3 - Grande section':'Mme Sitbon','CP':'Mme Lévy','CE1':'M. Amar','CE2':'Mme Elbaz','CM1':'M. Benhamou','CM2':'Mme Toledano','6ème':'M. Cohen'};
+const STATUTS=['À étudier','Pièce manquante','Dossier complet','Contrat à signer','Contrat signé'];
+const chipFor=s=>({'À étudier':'a','Pièce manquante':'r','Dossier complet':'','Contrat à signer':'a','Contrat signé':''}[s]??'g');
+const MOIS=['Sept.','Oct.','Nov.','Déc.','Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août'];
+
+/* Tarifs repris du formulaire actuel */
+/* Tarifs : modifiables par la direction (Paramètres) */
+const TARIF={t1:4300,t2:8100,t3:11400,t4:13900,sixieme:4600,cantine:800,car:1300,garderie:450,etude:500,insc:50,secu:100,caution:420};
+const TARIF_L=[['t1','Scolarité + cantine, 1 enfant'],['t2','Scolarité + cantine, 2 enfants'],['t3','Scolarité + cantine, 3 enfants'],['t4','Scolarité + cantine, 4 enfants'],['sixieme','Collège 6ème, par enfant'],['cantine','Part cantine, par enfant (incluse ci-dessus)'],['car','Car, par enfant'],['garderie','Garderie maternelle, par enfant'],['etude','Étude élémentaire, par enfant'],['insc','Frais d’inscription (par enfant, ou par famille en réinscription)'],['secu','Frais de sécurité, par famille'],['caution','Chèque de caution, par enfant']];
+function calc(f){
+  const k=f.enfants.filter(e=>e.inscrit!==false), prim=k.filter(e=>e.demandee!=='6ème'), col=k.length-prim.length;
+  const tier=[0,TARIF.t1,TARIF.t2,TARIF.t3,TARIF.t4];
+  const officiel=tier[Math.min(prim.length,4)]+col*TARIF.sixieme;
+  const perso=f.tarif&&k.length?f.tarif[Math.min(k.length,4)]:null;
+  /* Le tarif (officiel ou personnalisé) inclut 800 € de cantine par enfant ; la réduction fratrie ne porte que sur la scolarité */
+  const nC=k.filter(e=>e.cantine!==false).length, scol=k.length?(perso??officiel)-TARIF.cantine*k.length:0, cantine=TARIF.cantine*nC;
+  const car=k.reduce((s,e)=>s+((e.car??f.car)?TARIF.car:0),0);
+  const gard=k.reduce((s,e)=>s+((e.gard??f.garderie)&&e.demandee!=='6ème'?(MATER(e.demandee)?TARIF.garderie:TARIF.etude):0),0);
+  /* Frais de sécurité : 100 € par famille, réglés avec l'inscription ou ajoutés aux mensualités */
+  const secu=k.length?TARIF.secu:0, secuEtale=!!f.secuEtale, total=scol+cantine+car+gard+(secuEtale?secu:0);
+  return {scol,cantine,officiel,perso,car,gard,total,secu,secuEtale,now:(f.reinsc?TARIF.insc:TARIF.insc*k.length)+(secuEtale?0:secu),n:k.length,insc:f.reinsc?TARIF.insc:TARIF.insc*k.length,caution:TARIF.caution*k.length,mens:total/(f.nb||10)};
+}
+
+const kid=(prenom,nom,demandee,ne)=>({prenom,nom,demandee,ne:ne||'2019-05-12',lieu:'Paris 14e',actuelle:'',etab:'École Pardess Hannah'});
+let families=[
+ {id:1,nom:'Cohen',pere:'Daniel',mere:'Rachel',email:'famille.cohen@exemple.fr',tel:'06 00 00 00 01',enfants:[kid('David','Cohen','CP','2021-03-02'),kid('Léa','Cohen','Gan 2 - Moyenne section','2023-01-18')],car:true,garderie:false,mode:'Prélèvement',nb:10,paye:3,rejet:false,statut:'Dossier complet',recu:'Aujourd’hui'},
+ {id:2,nom:'Benhaïm',pere:'Yoav',mere:'Sarah',email:'benhaim@exemple.fr',tel:'06 00 00 00 02',enfants:[kid('Noam','Benhaïm','CE1','2019-09-30')],car:false,garderie:true,mode:'Chèques',nb:12,paye:3,rejet:false,statut:'Pièce manquante',recu:'Hier'},
+ {id:3,nom:'Lévy',pere:'Michaël',mere:'Hanna',email:'levy.famille@exemple.fr',tel:'06 00 00 00 03',enfants:[kid('Sarah','Lévy','Gan 1 - Petite section','2024-02-11'),kid('Eden','Lévy','CM1','2017-06-04'),kid('Yoni','Lévy','6ème','2016-01-22')],car:true,garderie:true,mode:'Prélèvement',nb:10,paye:2,rejet:false,statut:'À étudier',recu:'Cette semaine'},
+ {id:4,nom:'Attias',pere:'Jonathan',mere:'Myriam',email:'attias@exemple.fr',tel:'06 00 00 00 04',enfants:[kid('Nathan','Attias','CP','2021-07-15')],car:false,garderie:true,mode:'Prélèvement',nb:10,paye:3,rejet:true,statut:'Contrat signé',recu:'Il y a 2 semaines'},
+ {id:5,nom:'Zerbib',pere:'Ariel',mere:'Déborah',email:'zerbib@exemple.fr',tel:'06 00 00 00 05',enfants:[kid('Myriam','Zerbib','CM2','2016-11-03'),kid('Ilan','Zerbib','CE2','2018-08-19')],car:true,garderie:false,mode:'Chèques',nb:10,paye:4,rejet:false,statut:'Contrat signé',recu:'Il y a 3 semaines'},
+ {id:6,nom:'Sebban',pere:'Raphaël',mere:'Esther',email:'sebban@exemple.fr',tel:'06 00 00 00 06',enfants:[kid('Tom','Sebban','Gan 3 - Grande section','2022-04-27')],car:false,garderie:false,mode:'Prélèvement',nb:10,paye:3,rejet:false,statut:'Contrat à signer',recu:'Il y a 3 semaines'}
+];
+let msgs=[
+ {cls:'CP',to:'all',from:'prof',text:'Bonjour à tous, la sortie au jardin des plantes aura lieu jeudi. Pensez au goûter et à une casquette.',t:'Lun. 9:12'},
+ {cls:'CP',to:1,from:'prof',text:'Bonjour, David a fait de très beaux progrès en lecture cette semaine.',t:'Mar. 16:40'},
+ {cls:'CP',to:1,from:'parent',text:'Merci beaucoup, il est très fier ! Bonne soirée.',t:'Mar. 18:05'},
+ {cls:'Gan 2 - Moyenne section',to:'all',from:'prof',text:'Rappel : la photo de classe est prévue vendredi matin.',t:'Hier 8:30'}
+];
+const ME=1; /* famille connectée côté parent */
+/* Champs du formulaire : la direction choisit lesquels sont obligatoires (Paramètres) */
+const FIELDS=[
+ ['Père',[['pere.nom','Nom',1],['pere.prenom','Prénom',1],['pere.adresse','Adresse',1],['pere.cp','Code postal',1],['pere.ville','Ville',1],['pere.teld','Téléphone domicile',1],['pere.telp','Téléphone portable',1],['pere.email','E-mail',1],['pere.prof','Profession',1]]],
+ ['Mère',[['mere.nomjf','Nom de jeune fille',1],['mere.prenom','Prénom',1],['mere.adr2','Adresse si différente',0],['mere.teld','Téléphone domicile',0],['mere.telp','Téléphone portable',1],['mere.email','E-mail',1],['mere.prof','Profession',1]]],
+ ['Famille',[['situation','Situation de famille',1],['recup','Au moins une personne autorisée à récupérer les enfants',1],['urgence','Contact d’urgence',1]]],
+ ['Enfant',[['enfant.nom','Nom',1],['enfant.prenom','Prénom',1],['enfant.sexe','Sexe',1],['enfant.ne','Date de naissance',1],['enfant.heure','Heure de naissance',1],['enfant.lieu','Lieu de naissance',1],['enfant.actuelle','Classe actuelle',1],['enfant.etab','Établissement actuel',1],['enfant.demandee','Classe demandée',1]]],
+ ['Santé, pour chaque enfant',[['sante.allergies','Allergies',1],['sante.regime','Régime alimentaire',0],['sante.pai','PAI',1],['sante.traitement','Traitement régulier',0],['sante.medecin','Médecin traitant',0],['sante.medtel','Téléphone du médecin',0],['sante.vaccins','Vaccins obligatoires à jour',1]]],
+ ['Pièces',[['piece.assurance','Attestation d’assurance',1]]]
+];
+const REQ=Object.fromEntries(FIELDS.flatMap(([,l])=>l.map(([k,,d])=>[k,!!d])));
+const rq=k=>REQ[k]?' *':'';
+const REGIMES=['Aucun régime particulier','Sans gluten','Sans lactose','Végétarien','Autre (préciser à l’école)'];
+/* Journal des actions (historique) */
+const LOG=[];
+const log=(qui,quoi)=>LOG.unshift({t:new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}),qui,quoi});
+/* Demandes de documents des familles, validées par l'école */
+const DOCT={facture:['Facture annuelle','חשבונית שנתית'],releve:['Relevé de paiements','דוח תשלומים'],attpaie:['Attestation de paiement','אישור תשלום'],garde:['Attestation de frais de garde','אישור הוצאות שמרטפות'],radiation:['Certificat de radiation','אישור עזיבה'],autre:['Autre document','מסמך אחר']};
+const DT=k=>DOCT[k][S.lang==='he'?1:0];
+let REQS=[{id:1,fam:5,type:'attpaie',note:'Pour la CAF',statut:'En attente',date:'Hier'},{id:2,fam:1,type:'facture',note:'',statut:'Validée',date:'Lundi',msg:'Voici votre facture.'}];
+const fd=s=>s&&/^\d{4}-\d\d-\d\d$/.test(s)?new Date(s+'T12:00').toLocaleDateString('fr-FR'):s;
+const paidOf=f=>sched(f).filter(s=>s.st==='Encaissé').reduce((a,s)=>a+s.v,0)+(f.extra||[]).reduce((a,x)=>a+x.montant,0);
+const CAP=Object.fromEntries(CLASSES.map(c=>[c,24]));
+const STATUTS_ALL=[...STATUTS,'Liste d’attente','Refusé'];
+{const SX={David:'G',Léa:'F',Noam:'G',Sarah:'F',Eden:'F',Yoni:'G',Nathan:'G',Myriam:'F',Ilan:'G',Tom:'G'};
+ const AD=[['12 rue de la Paix','92120','Montrouge'],['5 avenue Jean Jaurès','92120','Montrouge'],['18 rue Gabriel Péri','92320','Châtillon'],['3 rue Racine','92120','Montrouge'],['41 avenue de la République','92120','Montrouge'],['9 rue de Bagneux','92320','Châtillon']];
+ families.forEach((f,i)=>{[f.adresse,f.cp,f.ville]=AD[i%AD.length];f.enfants.forEach(e=>e.sexe=SX[e.prenom]||'G')});}
+const REG_INT_SECTIONS=[
+['Préambule',['L’école Pardess Hannah Montrouge a à cœur de dispenser une éducation et une culture juive solide en même temps qu’un enseignement général exigeant et rigoureux permettant aux élèves de se construire, d’apprendre et d’agir en tant que citoyen. Notre école vise l’épanouissement, la réussite scolaire et la construction de l’identité juive de tous les élèves. L’esprit de l’école est fait de respect et de bienveillance. Le goût de l’étude, le sérieux, la motivation sont les outils de choix qui mettront l’élève dans les conditions optimales d’épanouissement, mais c’est surtout le suivi qui assurera leur réussite, tant sur le plan scolaire que sur le plan humain. En cela, l’équipe pédagogique et les parents doivent œuvrer en partenariat.']],
+['Rentrée des élèves',['Les élèves arrivant à l’école autrement que par transport scolaire sont tenus d’être présents avant 8 h 30 pour le primaire, avant 9 h 00 pour le Gan.','Au primaire, arrivés après 8 h 30, les enfants sont notés en retard. Ils devront faire signer un mot de retard sur leur carnet de correspondance pour être admis en classe. À partir du troisième retard, ils ne seront pas admis dans l’établissement pour toute la matinée. Les enfants non admis pour la matinée pourront réintégrer l’école à partir de 12 h 30 et après avoir mangé.','Une permanence est assurée le matin dès 8 h 15 pour les parents souhaitant déposer les enfants plus tôt. Les enfants ne devront pas être déposés avant 8 h 15 : ils ne seraient pas sous la surveillance d’un adulte, et l’école ne saurait être tenue pour responsable en cas de problème.']],
+['Sortie des classes',['La sortie des classes s’effectue à 16 h 40 pour la maternelle et à 16 h 50 pour l’élémentaire (13 h 40 et 13 h 50 le vendredi). Les élèves sont gardés jusqu’à 17 h (14 h le vendredi). Les attroupements devant l’école sont à éviter. L’accès aux étages est strictement interdit aux parents (seuls les parents de la crèche pourront monter).','Les enfants seront récupérés par leurs parents ou par toute personne nommément désignée par eux et présentée à la Direction et à la Mora. Il faudra fournir, le cas échéant, une autorisation écrite mentionnant les personnes autorisées, qui devront se présenter avec leur pièce d’identité. L’école devra être informée au préalable si un autre parent d’élève récupère votre enfant, même si les deux familles sont connues.','Toute sortie de l’école d’un élève en cours de journée est définitive (à l’exception de rendez-vous médicaux réguliers).','À partir de 17 h 00 précises, seuls les enfants inscrits à la garderie ou à l’étude y seront conduits. La garderie et l’étude sont réservées aux enfants inscrits : on ne pourra pas y placer les enfants ponctuellement, sans inscription préalable. Les enfants non inscrits seront gardés dans le hall avec une surveillance jusqu’à 17 h 30. Tout parent en retard, dont l’enfant n’est pas inscrit en garderie, se verra facturer 5,00 € de frais de surveillance. Fin de la garderie : 18 h 20.','Au primaire, l’étude est un espace de travail et d’aide aux devoirs. Les élèves qui perturbent seront sanctionnés et pourront en être exclus.']],
+['Absences',['La présence des élèves est obligatoire chaque jour d’école sans exception. En cas d’absence justifiée prévue, l’école doit être prévenue par mail à secretariat.pardess@gmail.com, à l’intention de Mme Valérie Benchétrit.','Les rendez-vous médicaux doivent être pris en dehors des heures de classe. Si cela est réellement impossible, l’école doit être prévenue au préalable.','Au retour d’absence, les élèves présentent obligatoirement un mot d’excuse sur leur carnet de correspondance. Pour plus d’une journée d’absence pour maladie, un justificatif (certificat médical…) est demandé.','En cas d’absentéisme répété et non justifié, l’école est tenue d’en faire le rapport auprès des autorités académiques.']],
+['Santé',['Tout enfant malade doit être gardé à la maison. Si, à son arrivée, un enfant présente des signes de maladie, ses parents seront contactés et devront venir le chercher.','Toute maladie contagieuse doit être immédiatement signalée à la Direction ; un certificat de non-contagion sera demandé pour le retour de l’élève.','Sauf situation exceptionnelle (PAI, etc.), aucun médicament venant de l’extérieur ne sera administré à l’école.','Tout enfant porteur de poux ou de lentes ne sera pas accepté le lendemain si le traitement n’a pas été fait.']],
+['Sport',['Au primaire, la tenue de sport (dans un sac) est obligatoire lors des séances. Le sport fait partie du programme.']],
+['Tenue vestimentaire',['Au Gan : la blouse est obligatoire (disponible à l’accueil auprès de Mme Benchetrit). Habillez les enfants de vêtements faciles à enfiler (pas de ceintures à boucles, de bretelles, de salopette, ni de chaussures à lacets). Prévoyez une tenue complète de rechange. Apportez à la rentrée la liste du matériel et, pour les Gan 1 et 2, une couette et un doudou si indispensable. Les filles ont les cheveux coiffés et attachés. Par forte chaleur, les manches courtes sont acceptées, pas les débardeurs. Étiquetez le linge au nom de l’enfant. Aucun jouet en classe. L’école n’est pas responsable des bijoux et objets venant de la maison ; vérifiez l’absence d’objets dangereux dans les poches.','Au primaire : l’uniforme est obligatoire pour les filles comme pour les garçons. Seuls les uniformes vendus par unikids.fr avec le logo de l’école sont acceptés. Un élève sans la tenue exigée aura une observation sur le carnet. Pour les filles : collants ou mi-bas, jupes couvrant les genoux, manches couvrant les coudes, vernis interdit, cheveux longs attachés. Pour les garçons : polo bleu ciel avec le logo de l’école et pantalon classique gris, bleu marine ou noir. Jeans et joggings interdits (sauf autorisation les jours de sport). Sweat-shirts et gros pulls interdits : seuls les cardigans brodés au nom de l’école, vendus par unikids.fr, sont acceptés.','Il incombe aux parents de vérifier continuellement l’absence de poux et de lentes, et la propreté des vêtements et des ongles.']],
+['Anniversaires, Ha’hnassat ‘Heder et Kabalat Chabbat',['Les anniversaires peuvent être célébrés en classe avec la Mora, prévenue une semaine avant. Gâteaux faits maison et paquets d’anniversaire interdits ; chaque aliment doit porter un label Cachère reconnu.','Pour la cérémonie de Ha’hnassat ‘Heder, contacter Mme Abitboul, directrice du Gan. Seul Rav David Mimoun dirige ces cérémonies dans notre école.','Au Gan, chaque semaine, un garçon et une fille sont « papa et maman de Chabbat » ; la Mora indique les aliments et boissons à apporter, conformes aux exigences de Cacherout de l’école.']],
+['Goûter',['Au Gan comme au primaire, les seuls goûters autorisés sont les fruits, compotes et jus. Gâteaux, chips, bambas ou autres denrées non autorisées seront confisqués et non rendus. Les emballages vont à la poubelle. Des exceptions sont possibles les jours particuliers, avec l’autorisation de l’enseignante ou de la Direction.']],
+['Méthodes de travail',['En Kodech, chaque soir, les enfants révisent dans le ‘Houmach les versets étudiés dans la journée. Au CP, CE1 et CE2, les devoirs sont très courts, mais il faut revoir avec les parents les leçons du jour. À partir du CM1, quelques exercices d’application habituent les enfants à travailler de façon autonome.','Les parents suivent le travail grâce aux notes de fin de semaine (à signer pour le lundi), au planning mensuel des contrôles, aux relevés de notes de période et aux bulletins trimestriels à signer.','Des évaluations diagnostiques ont lieu en début d’année et des évaluations sommatives en fin d’année. Il est primordial de donner autant d’importance aux révisions de Kodech qu’à celles de ‘Hol. Les enseignantes et la direction sont à votre écoute pour tout rendez-vous.']],
+['Matériel',['Les livres sont couverts en début d’année et conservés en bon état. Les cahiers et protège-cahiers sont renouvelés si nécessaire. Les simples stylos à bille sont recommandés. Un élève sans son matériel refera le travail à la maison avec la signature des parents ; trois oublis donnent lieu à une observation.']],
+['Sorties pédagogiques',['Plusieurs sorties ou séjours pédagogiques ont lieu dans l’année, avec une participation demandée pour chaque enfant. Ils font partie intégrante du programme. Les parents souhaitant encadrer les sorties se manifestent à l’avance (préparation et sécurité en collaboration avec le SPCJ).']],
+['Discipline',['La discipline s’applique en classe, en récréation, au réfectoire et pendant le transport scolaire.','Récompenses : chaque semaine, une fiche de Tsivot Hachem pour les bonnes actions, récompensées par l’école.','Il est strictement interdit de manquer de respect à un membre du personnel, d’entrer dans les classes en l’absence de la Mora, de courir dans les couloirs et les escaliers, et de faire des trocs.','Au repas, les élèves mangent proprement avec les couverts, ne se lèvent pas et ne changent pas de place sans permission, demandent poliment à être resservis, n’abîment pas la nourriture, parlent à voix basse, ne mangent ni ne parlent pendant le Birkat Hamazon et attendent l’autorisation pour retourner en classe.','Sanctions : travail supplémentaire ; observation puis avertissement en cas de récidive, puis exclusion temporaire. En cas de faits particulièrement graves (violence physique par exemple), exclusion temporaire dès la première fois, avec ou sans convocation des parents. Une convocation des parents est obligatoire et ne saurait rester sans suite.','L’école se réserve le droit de rompre l’inscription en cours d’année en cas de manque de respect envers une Mora ou la Direction, et de ne pas réinscrire l’enfant si aucune amélioration n’est constatée. Les parents doivent eux aussi respecter l’établissement et l’équipe : des propos inappropriés, injurieux ou menaçants, y compris sur les réseaux sociaux, peuvent entraîner une interdiction d’accès à l’école et la remise en question de l’inscription.','Les parents restent responsables de la ponctualité, de l’assiduité, de la tenue, de la signature à temps des cahiers et de l’entretien du matériel. Nul ne pourra invoquer l’excuse de ne pas connaître ce règlement.']],
+['Devoir de réserve sur les réseaux sociaux',['En inscrivant votre enfant, vous vous engagez à ne jamais rien poster, en bien comme en mal, concernant l’école, même sans la citer : il est capital de ne donner aucune information sur une école juive, même apparemment anodine. L’école se réserve le droit de ne pas réinscrire l’enfant si cette condition n’est pas respectée, voire, en cas de propos diffamatoires ou mettant en danger autrui, d’y donner la suite judiciaire adéquate.']]
+];
+const REG_INT=`<div class="small" style="background:var(--green2);border-radius:12px;padding:12px 16px;max-height:420px;overflow-y:auto">${REG_INT_SECTIONS.map(([t,ps])=>`<b>${t}</b>${ps.map(p=>`<p style="margin:4px 0 10px">${p}</p>`).join('')}`).join('')}<p style="margin:0">La Direction</p></div>`;
+const REG_CAR=`<div class="small" style="background:var(--green2);border-radius:12px;padding:12px 16px"><b>Règlement car pour les parents</b><ol style="padding-inline-start:20px">${['Le car a un itinéraire fixe et des horaires stricts, et n’attendra pas plus de 2 minutes par arrêt.','Le soir, si vous n’êtes pas à l’arrêt à l’heure prévue, après 1 à 2 minutes d’attente, le chauffeur continuera son trajet et le parent devra récupérer l’enfant à l’arrêt suivant. Si votre enfant a pour consigne de monter seul chez lui, il faut en informer la direction et signer une décharge de responsabilité.','Tout changement d’itinéraire, d’arrêt ou déviation est interdit auprès du chauffeur : toute demande passe par M. Tsion Mimoun.','Il est strictement interdit aux parents, au moment du ramassage, de menacer ou d’invectiver un enfant ; tout problème entre enfants est réglé par l’école.','Les parents ne doivent pas écrire au chauffeur pour lui reprocher de ne pas les avoir attendus ; toute plainte remonte à la direction.','Lorsque la direction sanctionne ou exclut un enfant du car, il est interdit d’aller demander des explications au chauffeur ou aux enfants.','Les goûters doivent être parvé avec un tampon Cacher.','Il revient aux parents d’enseigner la propreté à leurs enfants.'].map(x=>`<li>${x}</li>`).join('')}</ol><b>Règlement car pour les enfants</b><ol style="padding-inline-start:20px">${['La ceinture reste bouclée pendant tout le trajet.','Il est strictement interdit de se lever.','Il est interdit de changer de place, sauf à la demande du chauffeur.','Il est interdit de crier, de dire des grossièretés et de se battre.','Il faut respecter le chauffeur et tout adulte présent dans le car.','Il est interdit de jeter des déchets dans le car ou par la fenêtre.'].map(x=>`<li>${x}</li>`).join('')}</ol><p style="margin:0">En cas d’infraction, la direction exclut l’enfant le lundi suivant. Si le car est sali, les enfants responsables le nettoient le lendemain matin. Après trois avertissements, l’enfant est définitivement renvoyé du car.</p></div>`;
+const GAN1_PIECES=['Livret de famille','Carnet de santé (vaccinations)','Avis d’imposition 2025 et 2026','Justificatif de domicile','Bordereau d’allocations familiales','Certificat d’aptitude à la collectivité'];
+const makePieces=f=>['Attestation d’assurance',...(f.enfants.some(e=>e.demandee==='Gan 1 - Petite section')?GAN1_PIECES:[])].map(nom=>({nom,recu:f.statut!=='Pièce manquante'}));
+families.forEach(f=>{f.pieces=makePieces(f);f.echanges=[];f.montantFinal=null;f.bourse=null});
+{const c=families.find(f=>f.id===1);families.forEach(f=>f.regs={interieur:true,car:true});c.statut='Pièce manquante';c.pieces[0].recu=false;c.echanges=[{from:'ecole',text:'Bonjour, merci pour votre dossier. Il nous manque l’attestation d’assurance 2027/28 : pouvez-vous la déposer dans votre espace ?',t:'Hier 11:20'}];
+ const l=families.find(f=>f.id===3);l.pieces.forEach(p=>p.recu=true);l.bourse={statut:'Reçue',recu:'Lundi',rep:{foyer:'5',nbAutre:'0',propose:'6000',pieces:'4',depuis:'2019',logement:'Locataire',loyer:'16200',charges:'1800',qf:'640',alloc:'5040',chomage:'0',apl:'0',divers:'0',aides:'0',indep:'0',explication:'Ma femme a perdu son emploi en septembre, nous souhaitons garder nos trois enfants à l’école.'},rev:[{nom:'Lévy',prenom:'Michaël',lien:'Père',employeur:'Société de transport, Paris',mois:'12',fonction:'Chauffeur',salaire:'34800'}],autres:[],charge:[],kids:{},att:true,sig:'Michaël Lévy',pieces:['Bulletins de salaire','Avis d’imposition','Relevé de situation CAF','Attestation de quotient familial CAF','Quittance de loyer']};
+ const b=families.find(f=>f.id===2);b.pieces[0].recu=false;b.echanges=[{from:'ecole',text:'Bonjour, Noam est-il inscrit à l’étude le lundi uniquement ou toute la semaine ?',t:'Mar. 9:05'}];}
+{const c=families.find(f=>f.id===1);c.recup=[{nom:'Abitbol',prenom:'Simone',lien:'Grand-mère',tel:'06 00 00 00 21'}];c.urg={nom:'Abitbol Simone',lien:'Grand-mère',tel:'06 00 00 00 21'};c.enfants[0].sante={allergies:'Arachide',regime:'Aucun régime particulier',pai:'Oui',traitement:'Stylo d’adrénaline à l’école',medecin:'Dr Lévy',medtel:'01 00 00 00 30',vaccins:'Oui'};c.enfants[1].sante={allergies:'Aucune',pai:'Non',vaccins:'Oui'};
+ families.find(f=>f.id===5).extra=[{date:'2026-12-02',montant:500,mode:'Chèque',note:'chèque n° 0000123'}];}
+log('Secrétariat','Demande de facture annuelle validée (famille Cohen)');log('Famille Zerbib','Demande d’attestation de paiement envoyée');
+const finalAmount=f=>f.montantFinal??(calc(f).total-(f.bourse?.statut==='Accordée'?f.bourse.accorde:0));
+const num=v=>+String(v??'').replace(/\s/g,'').replace(',','.')||0;
+const BF_REV=[['nom','Nom'],['prenom','Prénom'],['lien','Lien de parenté'],['employeur','Employeur (nom et ville)'],['mois','Nb de mois'],['fonction','Fonction'],['salaire','Salaire annuel net (€)']];
+const BF_OTHER=[['indep','Revenus d’artisan, commerçant ou profession libérale'],['alloc','Allocations familiales (CAF)'],['chomage','Allocation chômage (France Travail)'],['apl','APL ou aide au logement de la mairie'],['divers','Autres revenus divers'],['aides','Aides reçues par la famille']];
+const BF_AUTRES=[['prenom','Prénom'],['age','Âge'],['classe','Classe'],['etab','Établissement'],['tarif','Tarif mensuel payé (€)'],['mois','Nb de mois']];
+const BF_CHARGE=[['nom','Nom'],['prenom','Prénom'],['age','Âge'],['garde','Frais de garde annuels (€)']];
+const BF_PIECES=['3 derniers bulletins de salaire et celui de décembre (ou notification et 3 derniers paiements France Travail)','Dernier avis d’imposition ou de non-imposition','Relevé de situation CAF de moins de 3 mois','Attestation de quotient familial CAF','Dernière quittance de loyer, certificat d’hébergement ou tableau d’amortissement du prêt','Justificatif des scolarités payées dans d’autres écoles juives (si concerné)','Documents fiscaux de l’activité indépendante (si concerné)'];
+const bfTotal=b=>b.rev.reduce((s,r)=>s+num(r.salaire),0)+BF_OTHER.reduce((s,[k])=>s+num(b.rep[k]),0);
+const newBF=()=>({rep:{},rev:[{}],autres:[],charge:[],kids:{},att:false,sig:''});
+const BQ=[['enfants','Nombre d’enfants à charge','number'],['pere','Situation professionnelle du père','text'],['mere','Situation professionnelle de la mère','text'],['revenu','Revenus nets mensuels du foyer (€)','number'],['caf','Allocations familiales / CAF par mois (€)','number'],['loyer','Loyer ou crédit immobilier par mois (€)','number'],['charges','Autres charges importantes','area'],['capacite','Montant annuel que vous pouvez payer pour la scolarité (€)','number'],['explication','Expliquez votre demande','area']];
+const BPIECES=['Avis d’imposition 2026','Attestation CAF','3 derniers bulletins de salaire','Quittance de loyer ou tableau de crédit'];
+let S={rel:{dossier:{on:true,jours:7},impaye:{on:true,jours:5}},role:'direction',lang:'fr',ptab:'insc',step:0,dtab:'dash',cfam:1,pcls:'CP',pto:'all',ptalk:'CP'};
+let draft={recup:[{}],urg:{},assur:false,day:5,fee:null,feePaid:false,cardSaved:false,type:null,lookup:null,reinsc:false,tarif:null,tarifNote:'',accept:false,pere:{},mere:{},situation:'Mariés',enfants:[{}],car:null,garderie:null,soins:null,sortie:null,photos:null,mode:'Prélèvement',nb:10,sigP:'',sigM:'',reglement:false};
+
+/* Traductions côté familles */
+const T={
+ insc:['Inscription 2027/28','הרשמה לשנת 2027/28'],dossier:['Mon dossier','התיק שלי'],msgs:['Messages','הודעות'],
+ st:[['Conditions','Parents','Enfants','Options et santé','Paiement et signature'],['תנאים','הורים','ילדים','אפשרויות ובריאות','תשלום וחתימה']],
+ next:['Suivant','הבא'],back:['Retour','חזרה'],send:['Envoyer la demande','שליחת הבקשה'],add:['Ajouter un enfant','הוספת ילד'],remove:['Retirer','הסרה'],
+ yes:['Oui','כן'],no:['Non','לא'],
+ accept:['J’ai lu et j’accepte les conditions et modalités ci-dessus','קראתי ואני מסכים/ה לתנאים ולהסדרים שלמעלה'],
+ father:['Le père','האב'],mother:['La mère','האם'],
+ nom:['Nom','שם משפחה'],prenom:['Prénom','שם פרטי'],adresse:['Adresse postale','כתובת'],cp:['Code postal','מיקוד'],ville:['Ville','עיר'],
+ teld:['Téléphone domicile','טלפון בבית'],telp:['Téléphone portable','טלפון נייד'],email:['Adresse e-mail','דוא״ל'],prof:['Profession','מקצוע'],
+ nomjf:['Nom de jeune fille','שם נעורים'],adr2:['Adresse (si différente)','כתובת (אם שונה)'],
+ situation:['Situation de famille','מצב משפחתי'],sits:[['Mariés','Divorcés','Séparés','Autre'],['נשואים','גרושים','פרודים','אחר']],
+ child:['Enfant','ילד/ה'],ne:['Date de naissance','תאריך לידה'],heure:['Heure de naissance','שעת לידה'],sexe:['Sexe','מין'],lieu:['Lieu de naissance','מקום לידה'],actuelle:['Classe actuelle (2026/27)','כיתה נוכחית (2026/27)'],
+ etab:['Établissement actuel','מוסד לימודים נוכחי'],demandee:['Classe demandée (2027/28)','כיתה מבוקשת (2027/28)'],
+ car:['Transport scolaire (car) — 1 300 € / an / enfant','הסעות — ‏1,300 € לשנה לילד'],gard:['Garderie (maternelle 450 €) / étude (élémentaire 500 €)','צהרון (גן 450 €) / שעת לימוד (יסודי 500 €)'],
+ soins:['J’autorise l’école à soigner mon (mes) enfant(s) en cas de douleur ou de blessure','אני מאשר/ת לבית הספר לטפל בילדיי במקרה של כאב או פציעה'],
+ sortie:['J’autorise mon (mes) enfant(s) à participer aux sorties de l’école','אני מאשר/ת לילדיי להשתתף בטיולים של בית הספר'],
+ photos:['J’autorise l’école à photographier ou filmer mon (mes) enfant(s) pour sa communication','אני מאשר/ת לבית הספר לצלם ולהסריט את ילדיי לצורכי פרסום'],
+ pieces:['Pièces justificatives','מסמכים נדרשים'],assur:['Attestation d’assurance (responsabilité civile)','אישור ביטוח (אחריות אזרחית)'],
+ gan1:['Pour la petite section (Gan 1)','לגן 1 (טרום חובה)'],
+ mode:['Mode de paiement','אמצעי תשלום'],modes:[['Prélèvement','Chèques'],['הוראת קבע','צ׳קים']],nb:['Nombre de mensualités','מספר תשלומים'],
+ recap:['Votre total pour l’année','הסכום השנתי שלכם'],scol:['Scolarité','שכר לימוד'],carL:['Transport','הסעות'],gardL:['Garderie / étude','צהרון / שעת לימוד'],
+ permonth:['par mois','לחודש'],insc50:['Frais d’inscription, à régler maintenant','דמי הרשמה, לתשלום כעת'],caution:['Chèque de caution','צ׳ק פיקדון'],
+ reg:['J’ai lu et j’accepte le règlement intérieur de l’école','קראתי ואני מקבל/ת את תקנון בית הספר'],sigP:['Signature du père (nom complet)','חתימת האב (שם מלא)'],sigM:['Signature de la mère (nom complet)','חתימת האם (שם מלא)'],
+ missing:['Il manque des informations obligatoires dans :','חסרים פרטי חובה ב:'],
+ thanks:['Merci, votre demande est envoyée.','תודה, הבקשה נשלחה.'],thanks2:['Le secrétariat l’étudie et vous recontacte. Vous suivez l’avancement dans « Mon dossier ».','המזכירות תבדוק אותה ותחזור אליכם. ניתן לעקוב בלשונית „התיק שלי”.'],
+ first:['Première inscription','הרשמה ראשונה'],reinsc:['Réinscription','הרשמה מחדש'],find:['Retrouver mon dossier','איתור התיק'],
+ reply:['Écrire à l’enseignant…','כתיבה למורה…'],sendm:['Envoyer','שליחה'],classe:['Classe','כיתה']
+};
+const t=k=>T[k][S.lang==='he'?1:0];
+
+const app=document.getElementById('app'), dlg=document.getElementById('dlg'), dlgBody=document.getElementById('dlgBody');
+const tabs=(items,cur,key)=>`<div class="tabs">${items.map(([k,l])=>`<button data-tab="${key}" data-v="${k}" aria-pressed="${k===cur}">${l}</button>`).join('')}</div>`;
+
+/* ---------- PARENT ---------- */
+function vParent(){
+  document.getElementById('app').dir=document.getElementById('dlg').dir=S.lang==='he'?'rtl':'ltr';
+  const lang=`<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="ghost" data-act="lang">${S.lang==='he'?'Français':'עברית'}</button></div>`;
+  const f=families.find(x=>x.id===ME), unread=f.echanges.length&&f.echanges.at(-1).from==='ecole';
+  const tb=tabs([['insc',t('insc')],['dossier',t('dossier')+(unread?' •':'')],['docs',tr('Documents','מסמכים')],['bourse',tr('Bourse','מלגה')],['msgs',tr('Enseignants','מורים')]],S.ptab,'ptab');
+  let body='';
+  if(S.ptab==='insc') body=vForm();
+  if(S.ptab==='dossier') body=vDossier();
+  if(S.ptab==='docs') body=vDocs();
+  if(S.ptab==='bourse') body=vBourseForm();
+  if(S.ptab==='msgs') body=vParentMsgs();
+  return lang+`<h1>${S.lang==='he'?'שלום משפחת כהן':'Bonjour, famille Cohen'}</h1>`+tb+body;
+}
+const inp=(path,key,req0,type='text')=>{const [o,k]=path;const req=REQ[o+'.'+k]??req0;const v=o==='pere'?draft.pere[k]:o==='mere'?draft.mere[k]:'';return `<div><label for="f-${o}-${k}">${t(key)}${req?' *':''}</label><input id="f-${o}-${k}" data-path="${o}.${k}" type="${type}" value="${esc(v)}" ${req?'required':''}></div>`};
+const yn=(k,label)=>`<div style="padding:10px 0"><div style="margin-bottom:6px">${label}</div><div class="yn"><button data-yn="${k}" data-v="1" aria-pressed="${draft[k]===true}">${t('yes')}</button><button data-yn="${k}" data-v="0" aria-pressed="${draft[k]===false}">${t('no')}</button></div></div>`;
+const he=()=>S.lang==='he';
+const tr=(fr,h)=>he()?h:fr;
+const trow=(a,b,hi)=>`<tr${hi?' style="font-weight:600"':''}><td>${a}</td><td style="text-align:end;white-space:nowrap">${b}</td></tr>`;
+function vForm(){
+  if(S.sent) return `<div class="card"><h2>${t('thanks')}</h2><p>${t('thanks2')}</p>
+    <div class="card" style="background:var(--green2);border:0;margin-bottom:16px"><b>${tr('E-mail envoyé à','דוא״ל נשלח אל')} ${esc(S.sentMail||'')}</b><ul class="small" style="margin:8px 0 0;padding-inline-start:20px"><li>${tr('Récapitulatif de la demande et échéancier','סיכום הבקשה ולוח התשלומים')}</li><li>${tr('Règlement intérieur de l’école (PDF)','תקנון בית הספר (PDF)')}</li>${S.sentCar?`<li>${tr('Règlement du car (PDF)','תקנון ההסעות (PDF)')}</li>`:''}</ul><p class="small mute" style="margin:8px 0 0">${tr('Simulation : la vraie plateforme envoie cet e-mail automatiquement.','הדגמה: הפלטפורמה האמיתית שולחת את הדוא״ל אוטומטית.')}</p></div><button class="pri" data-act="newform">${tr('Nouvelle demande (démo)','הרשמה חדשה (הדגמה)')}</button></div>`;
+  const st=T.st[he()?1:0];
+  let h=`<div class="steps" role="group" aria-label="${tr('Étapes','שלבים')}">${st.map((s,i)=>`<button type="button" data-act="goto" data-i="${i}" class="${i===S.step?'on':i<S.step?'done':''}" aria-current="${i===S.step?'step':'false'}">${i+1}. ${s}</button>`).join('')}</div>
+  <p class="small mute" style="margin-top:-8px">${tr('Vous pouvez passer d’une étape à l’autre librement. Les champs obligatoires ne sont vérifiés qu’au moment d’envoyer.','ניתן לעבור בין השלבים בחופשיות. שדות החובה נבדקים רק בעת השליחה.')}</p><form id="form" novalidate>`;
+
+  if(S.step===0){
+    const perso=draft.tarif;
+    h+=`<div class="card" style="margin-bottom:16px"><h2>${tr('Vous faites','אתם מבצעים')}</h2>
+      <div class="yn" style="flex-wrap:wrap"><button type="button" data-act="type" data-v="new" aria-pressed="${draft.type==='new'}">${t('first')}</button><button type="button" data-act="type" data-v="re" aria-pressed="${draft.type==='re'}">${t('reinsc')}</button></div>
+      ${draft.type==='re'?`<div style="margin-top:14px"><label for="lookup">${tr('E-mail utilisé l’an dernier','כתובת הדוא״ל שבה השתמשתם בשנה שעברה')}</label>
+        <div class="row" style="flex-wrap:nowrap"><input id="lookup" type="email" value="${esc(draft.lookup||'')}" placeholder="famille.cohen@exemple.fr"><button type="button" class="pri" data-act="find">${t('find')}</button></div>
+        <p class="small mute">${tr('Démo : essayez famille.cohen@exemple.fr','הדגמה: נסו famille.cohen@exemple.fr')}</p>
+        ${S.found===true?`<p class="chip" style="white-space:normal;padding:8px 12px">${tr(`Dossier retrouvé : famille ${esc(draft.pere.nom)}. Les noms et prénoms, et les informations de naissance de vos enfants, sont déjà remplis. Merci de compléter l’adresse, les téléphones, les professions et la situation familiale, qui ont pu changer depuis l’an dernier.`,`התיק נמצא: משפחת ${esc(draft.pere.nom)}. השמות ופרטי הלידה של ילדיכם כבר מולאו. נא להשלים כתובת, טלפונים, מקצועות ומצב משפחתי, שייתכן שהשתנו.`)}</p>`:''}
+        ${S.found===false?`<p class="chip r" style="white-space:normal;padding:8px 12px">${tr('Aucun dossier trouvé avec cet e-mail. Vérifiez l’adresse ou contactez le secrétariat.','לא נמצא תיק עם כתובת זו. בדקו את הכתובת או פנו למזכירות.')}</p>`:''}
+      </div>`:''}
+    </div>
+    <div class="card"><h2>${tr('Tarifs 2027/28','מחירון 2027/28')}</h2>
+      ${perso?`<div class="total" style="margin-bottom:16px"><div>${tr('Votre tarif scolarité + cantine','התעריף שלכם, שכר לימוד + מזנון')} · ${esc(draft.tarifNote)}</div><table style="color:#fff">${[1,2,3,4].map(n=>trow(`${n} ${tr(n>1?'enfants':'enfant',n>1?'ילדים':'ילד')} <span class="small">(${tr('scolarité','שכר לימוד')} ${eur(perso[n]-TARIF.cantine*n)} + ${tr('cantine','מזנון')} ${eur(TARIF.cantine*n)})</span>`,eur(perso[n]))).join('')}</table><div class="small" style="margin-top:6px;opacity:.85">${tr('Ce tarif remplace le tarif officiel ci-dessous pour votre famille.','מחיר זה מחליף עבורכם את המחירון הרשמי שלהלן.')}</div></div>`:''}
+      <div class="grid">
+        <div style="grid-column:1/-1"><h3>${tr('Scolarité et cantine (tarif officiel annuel)','שכר לימוד ומזנון (מחירון שנתי רשמי)')}</h3><div class="scroll"><table><thead><tr><th></th><th style="text-align:end">${tr('Total','סה״כ')}</th><th style="text-align:end">${tr('dont scolarité','מתוכו שכר לימוד')}</th><th style="text-align:end">${tr('dont cantine','מתוכו מזנון')}</th></tr></thead><tbody>${[[tr('1 enfant','ילד אחד'),TARIF.t1,1],[tr('2 enfants','2 ילדים'),TARIF.t2,2],[tr('3 enfants','3 ילדים'),TARIF.t3,3],[tr('4 enfants','4 ילדים'),TARIF.t4,4],[tr('Collège, 6ème (par enfant)','חטיבה, כיתה ו׳ (לילד)'),TARIF.sixieme,1]].map(([l,t,n])=>`<tr><td>${l}</td><td style="text-align:end;font-weight:600">${eur(t)}</td><td style="text-align:end">${eur(t-TARIF.cantine*n)}</td><td style="text-align:end">${eur(TARIF.cantine*n)}</td></tr>`).join('')}</tbody></table></div><p class="small mute">${tr('La cantine est de 800 € par an et par enfant. La réduction pour les fratries s’applique sur la scolarité.','המזנון עולה 800 € לשנה לילד. ההנחה לאחים חלה על שכר הלימוד.')}</p></div>
+        <div><h3>${tr('Frais d’inscription','דמי הרשמה')}</h3><table>${trow(tr('Première inscription','הרשמה ראשונה'),tr(`${eur(TARIF.insc)} par enfant`,`${eur(TARIF.insc)} לילד`),draft.type==='new')}${trow(tr('Réinscription','הרשמה מחדש'),tr(`${eur(TARIF.insc)} par famille`,`${eur(TARIF.insc)} למשפחה`),draft.type==='re')}</table><p class="small mute">${tr('Non restituables en cas d’annulation.','לא יוחזרו במקרה של ביטול.')}</p>
+          <h3 style="margin-top:14px">${tr('Frais de sécurité','דמי אבטחה')}</h3><table>${trow(tr('Par famille','למשפחה'),eur(TARIF.secu))}</table><p class="small mute">${tr('Réglés avec l’inscription, ou étalés sur l’année avec les mensualités.','משולמים עם ההרשמה, או בפריסה על פני השנה.')}</p>
+          <h3 style="margin-top:14px">${tr('Chèque de caution','צ׳ק פיקדון')}</h3><table>${trow(tr('Par enfant','לילד'),eur(TARIF.caution))}</table></div>
+        <div><h3>${tr('Options','שירותים נוספים')}</h3><table>${trow(tr('Car de ramassage (par enfant)','הסעות (לילד)'),tr(`${eur(TARIF.car)} / an`,`${eur(TARIF.car)} לשנה`))}${trow(tr('Garderie, maternelle','צהרון, גן'),tr(`${eur(TARIF.garderie)} / an`,`${eur(TARIF.garderie)} לשנה`))}${trow(tr('Étude, élémentaire','שעת לימוד, יסודי'),tr(`${eur(TARIF.etude)} / an`,`${eur(TARIF.etude)} לשנה`))}</table><p class="small mute">${tr('Garderie et étude : lundi au jeudi, 17h à 18h20.','צהרון ושעת לימוד: ימים ב׳–ה׳, 17:00–18:20.')}</p></div>
+        <div><h3>${tr('À savoir','חשוב לדעת')}</h3><p class="small">${tr('Inscriptions closes au 31 mai 2027. Demandes de réduction acceptées jusqu’au 31 mai. Assurance scolaire obligatoire. Sorties : 16h40 (maternelle) et 16h50 (élémentaire), 13h40 et 13h50 le vendredi.','ההרשמה נסגרת ב־31 במאי 2027. בקשות להנחה יתקבלו עד 31 במאי. ביטוח לימודים חובה.')}</p></div>
+      </div>
+      <div class="check"><input type="checkbox" id="accept" ${draft.accept?'checked':''}><label for="accept">${t('accept')} *</label></div></div>`;
+  }
+  if(S.step===1){
+    const sits=T.sits[he()?1:0];
+    h+=(draft.reinsc?`<p class="chip" style="white-space:normal;padding:8px 12px;margin-bottom:12px">${tr('Seuls les noms et prénoms sont repris de l’an dernier. Merci de compléter le reste.','רק השמות נלקחו מהשנה שעברה. נא להשלים את השאר.')}</p>`:'')+
+    `<fieldset><legend>${t('father')}</legend><div class="f2">${inp(['pere','nom'],'nom',1)}${inp(['pere','prenom'],'prenom',1)}${inp(['pere','adresse'],'adresse',1)}${inp(['pere','cp'],'cp',1)}${inp(['pere','ville'],'ville',1)}${inp(['pere','teld'],'teld',1,'tel')}${inp(['pere','telp'],'telp',1,'tel')}${inp(['pere','email'],'email',1,'email')}${inp(['pere','prof'],'prof',1)}</div></fieldset>
+    <fieldset><legend>${t('mother')}</legend><div class="f2">${inp(['mere','nomjf'],'nomjf',1)}${inp(['mere','prenom'],'prenom',1)}${inp(['mere','adr2'],'adr2',0)}${inp(['mere','teld'],'teld',0,'tel')}${inp(['mere','telp'],'telp',1,'tel')}${inp(['mere','email'],'email',1,'email')}${inp(['mere','prof'],'prof',1)}</div></fieldset>
+    <div class="card"><label for="situation">${t('situation')}${rq('situation')}</label><select id="situation"><option value=""></option>${T.sits[0].map((v,i)=>`<option value="${v}" ${draft.situation===v?'selected':''}>${sits[i]}</option>`).join('')}</select></div>`;
+  }
+  if(S.step===2){
+    if(draft.reinsc) h+=`<p class="chip" style="white-space:normal;padding:8px 12px;margin-bottom:12px">${tr('Vos enfants inscrits cette année, avec la classe prévue pour l’an prochain. Décochez un enfant qui ne revient pas, et corrigez la classe si besoin.','ילדיכם הרשומים השנה, עם הכיתה המתוכננת לשנה הבאה. בטלו את הסימון לילד שלא יחזור, ותקנו את הכיתה במידת הצורך.')}</p>`;
+    h+=draft.enfants.map((e,i)=>{const on=e.inscrit!==false;return `<fieldset style="${on?'':'opacity:.6'}"><legend>${e.prenom?esc(e.prenom):t('child')+' '+(i+1)}</legend>
+      ${e.ancien?`<div class="check" style="padding-top:0"><input type="checkbox" id="e${i}ins" data-kid="${i}" data-k="inscrit" ${on?'checked':''}><label for="e${i}ins"><b>${tr(`${esc(e.prenom)} sera à l’école en 2027/28`,`${esc(e.prenom)} ילמד/תלמד בבית הספר ב־2027/28`)}</b>${on&&e.auto?`<br><span class="small mute">${tr(`Actuellement en ${esc(e.actuelle)} → passage en ${esc(e.demandee)}`,`כעת ב־${esc(e.actuelle)} ← עולה ל־${esc(e.demandee)}`)}</span>`:''}${on&&!e.auto&&!e.demandee?`<br><span class="small" style="color:var(--red)">${tr(`Actuellement en ${esc(e.actuelle)} : classe suivante non proposée à l’école. Choisissez une classe ou décochez.`,`כעת ב־${esc(e.actuelle)}: הכיתה הבאה אינה קיימת בבית הספר. בחרו כיתה או בטלו את הסימון.`)}</span>`:''}${!on&&!NEXT(e.actuelle)?`<br><span class="small mute">${tr(`Actuellement en ${esc(e.actuelle)} : la classe suivante n’existe pas à l’école. Cochez si l’enfant reste quand même.`,`כעת ב־${esc(e.actuelle)}: הכיתה הבאה אינה קיימת בבית הספר. סמנו אם הילד/ה נשאר/ת בכל זאת.`)}</span>`:''}</label></div>`:''}
+      ${on?`<div class="f2">
+      <div><label for=\"e${i}nom\">${t('nom')}${rq('enfant.nom')}</label><input id="e${i}nom" data-kid="${i}" data-k="nom" value="${esc(e.nom)}" required></div>
+      <div><label for=\"e${i}prenom\">${t('prenom')}${rq('enfant.prenom')}</label><input id="e${i}prenom" data-kid="${i}" data-k="prenom" value="${esc(e.prenom)}" required></div>
+      <div><label for=\"e${i}ne\">${t('ne')}${rq('enfant.ne')}</label><input type="date" id="e${i}ne" data-kid="${i}" data-k="ne" value="${esc(e.ne)}" required></div>
+      <div><label for=\"e${i}heure\">${t('heure')}${rq('enfant.heure')}</label><input type="time" id="e${i}heure" data-kid="${i}" data-k="heure" value="${esc(e.heure)}" required></div>
+      <div><label for=\"e${i}sexe\">${t('sexe')}${rq('enfant.sexe')}</label><select id="e${i}sexe" data-kid="${i}" data-k="sexe" required><option value=""></option><option value="F" ${e.sexe==='F'?'selected':''}>${tr('Fille','בת')}</option><option value="G" ${e.sexe==='G'?'selected':''}>${tr('Garçon','בן')}</option></select></div>
+      <div><label for=\"e${i}lieu\">${t('lieu')}${rq('enfant.lieu')}</label><input id="e${i}lieu" data-kid="${i}" data-k="lieu" value="${esc(e.lieu)}" required></div>
+      <div><label for=\"e${i}act\">${t('actuelle')}${rq('enfant.actuelle')}</label><select id="e${i}act" data-kid="${i}" data-k="actuelle" required><option value=""></option>${ACTUELLES.map(c=>`<option ${e.actuelle===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div><label for=\"e${i}etab\">${t('etab')}${rq('enfant.etab')}</label><input id="e${i}etab" data-kid="${i}" data-k="etab" value="${esc(e.etab)}" required></div>
+      <div><label for=\"e${i}dem\">${t('demandee')}${rq('enfant.demandee')}</label><select id="e${i}dem" data-kid="${i}" data-k="demandee" required><option value=""></option>${CLASSES.map(c=>`<option ${e.demandee===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      </div>`:''}${!e.ancien&&draft.enfants.length>1?`<button type="button" class="ghost" data-act="rmkid" data-i="${i}" style="margin-top:10px">${t('remove')}</button>`:''}</fieldset>`}).join('');
+    if(draft.enfants.length<6) h+=`<button type="button" data-act="addkid">+ ${draft.reinsc?tr('Inscrire un nouvel enfant (frère ou sœur)','רישום ילד/ה חדש/ה (אח או אחות)'):t('add')}</button>`;
+  }
+  if(S.step===3){
+    const kids=draft.enfants.map((e,i)=>[e,i]).filter(([e])=>e.inscrit!==false);
+    const gan1=kids.some(([e])=>e.demandee==='Gan 1 - Petite section');
+    const kname=(e,i)=>esc(e.prenom)||t('child')+' '+(i+1);
+    const svc=e=>MATER(e.demandee)?['garderie',tr('Garderie','צהרון'),TARIF.garderie]:e.demandee==='6ème'?null:e.demandee?['etude',tr('Étude','שעת לימוד'),TARIF.etude]:['?',tr('Garderie ou étude','צהרון או שעת לימוד'),0];
+    const RL=k=>({nom:t('nom'),prenom:t('prenom'),lien:tr('Lien avec l’enfant','קרבה לילד'),tel:tr('Téléphone','טלפון')})[k];
+    const sf=(i,k,l,s,ty='text')=>`<div><label for="sa${i}${k}">${l}${rq('sante.'+k)}</label><input id="sa${i}${k}" data-sante="${i}.${k}" type="${ty}" value="${esc(s[k]||'')}"></div>`;
+    const ynSel=(i,k,l,s)=>`<div><label for="sa${i}${k}">${l}${rq('sante.'+k)}</label><select id="sa${i}${k}" data-sante="${i}.${k}"><option value=""></option><option value="Oui" ${s[k]==='Oui'?'selected':''}>${t('yes')}</option><option value="Non" ${s[k]==='Non'?'selected':''}>${t('no')}</option></select></div>`;
+    h+=`<div class="card" style="margin-bottom:16px"><h2>${tr('Services, enfant par enfant','שירותים, לכל ילד')}</h2>
+      <p class="small mute">${tr(`Cantine : ${eur(TARIF.cantine)} par an et par enfant. Car : ${eur(TARIF.car)} par an et par enfant. Garderie (maternelle) : ${eur(TARIF.garderie)} par an. Étude (élémentaire) : ${eur(TARIF.etude)} par an. Du lundi au jeudi, 17h à 18h20.`,`מזנון: ${eur(TARIF.cantine)} לשנה לילד. הסעות: ${eur(TARIF.car)} לשנה לילד. צהרון (גן): ${eur(TARIF.garderie)} לשנה. שעת לימוד (יסודי): ${eur(TARIF.etude)} לשנה. ימים ב׳–ה׳, 17:00–18:20.`)}</p>
+      ${kids.length?kids.map(([e,i])=>{const s=svc(e);return `<div style="border-top:1px solid var(--line);padding:10px 0"><b>${kname(e,i)}</b> <span class="small mute">· ${esc(e.demandee)||tr('classe non choisie','כיתה לא נבחרה')}</span>
+        <div class="row" style="margin-top:4px">
+          <div class="check" style="padding:4px 0"><input type="checkbox" id="k${i}cant" data-svc="${i}" data-k="cantine" ${e.cantine!==false?'checked':''}><label for="k${i}cant">${tr('Cantine','מזנון')} · ${eur(TARIF.cantine)}</label></div>
+          <div class="check" style="padding:4px 0"><input type="checkbox" id="k${i}car" data-svc="${i}" data-k="car" ${e.car?'checked':''}><label for="k${i}car">${tr('Car','הסעות')} · ${eur(TARIF.car)}</label></div>
+          ${s?`<div class="check" style="padding:4px 0"><input type="checkbox" id="k${i}gard" data-svc="${i}" data-k="gard" ${e.gard?'checked':''}><label for="k${i}gard">${s[1]}${s[2]?' · '+eur(s[2]):''}</label></div>`:`<span class="small mute">${tr('Pas de garderie ni d’étude en 6ème','אין צהרון או שעת לימוד בכיתה ו׳')}</span>`}
+        </div></div>`}).join(''):`<p class="mute">${tr('Ajoutez d’abord un enfant à l’étape 3.','הוסיפו קודם ילד בשלב 3.')}</p>`}
+    </div>
+    <div class="card" style="margin-bottom:16px"><h2>${tr('Personnes autorisées à récupérer les enfants','אנשים המורשים לאסוף את הילדים')}${rq('recup')}</h2>
+      <p class="small mute">${tr('En plus des parents. Ces personnes devront présenter une pièce d’identité. Prévenez l’école si un autre parent d’élève vient chercher votre enfant.','בנוסף להורים. עליהם להציג תעודה מזהה. יש להודיע לבית הספר אם הורה אחר אוסף את ילדכם.')}</p>
+      ${draft.recup.map((r,i)=>`<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><div class="f2">${['nom','prenom','lien','tel'].map(k=>`<div><label for="rc${i}${k}">${RL(k)}</label><input id="rc${i}${k}" data-rec="${i}.${k}" type="${k==='tel'?'tel':'text'}" value="${esc(r[k]||'')}"></div>`).join('')}</div>${draft.recup.length>1?`<button type="button" class="ghost" data-act="rcdel" data-i="${i}" style="margin-top:6px">${t('remove')}</button>`:''}</div>`).join('')}
+      <button type="button" data-act="rcadd" style="margin-top:12px">+ ${tr('Ajouter une personne','הוספת אדם')}</button>
+      <h3 style="margin-top:20px">${tr('Contact d’urgence, si les parents sont injoignables','איש קשר לחירום, אם לא ניתן להשיג את ההורים')}${rq('urgence')}</h3>
+      <div class="f2">${['nom','lien','tel'].map(k=>`<div><label for="ur${k}">${RL(k)}</label><input id="ur${k}" data-urg="${k}" type="${k==='tel'?'tel':'text'}" value="${esc(draft.urg[k]||'')}"></div>`).join('')}</div>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h2>${tr('Santé','בריאות')}</h2>
+      <p class="small mute">${tr('Ces informations ne sont visibles que par la direction. Les allergies et le PAI sont aussi transmis à l’enseignante et à la cantine.','מידע זה גלוי להנהלה בלבד. אלרגיות ותוכנית PAI מועברות גם למורה ולמזנון.')}</p>
+      ${kids.map(([e,i])=>{const s=e.sante||{};return `<fieldset style="margin:12px 0 0"><legend>${kname(e,i)}</legend><div class="f2">
+        ${sf(i,'allergies',tr('Allergies','אלרגיות'),s).replace('type="text"',`type="text" placeholder="${tr('« Aucune » si rien à signaler','„אין” אם אין')}"`)}
+        <div><label for="sa${i}regime">${tr('Régime alimentaire','תזונה מיוחדת')}${rq('sante.regime')}</label><select id="sa${i}regime" data-sante="${i}.regime">${['',...REGIMES].map(o=>`<option ${s.regime===o?'selected':''}>${o}</option>`).join('')}</select></div>
+        ${ynSel(i,'pai',tr('PAI (projet d’accueil individualisé)','PAI (תוכנית קליטה אישית)'),s)}
+        ${sf(i,'traitement',tr('Traitement régulier','טיפול תרופתי קבוע'),s)}
+        ${sf(i,'medecin',tr('Médecin traitant','רופא/ה מטפל/ת'),s)}
+        ${sf(i,'medtel',tr('Téléphone du médecin','טלפון הרופא'),s,'tel')}
+        ${ynSel(i,'vaccins',tr('Vaccins obligatoires à jour','חיסוני חובה מעודכנים'),s)}
+      </div></fieldset>`}).join('')||`<p class="mute">${tr('Ajoutez d’abord un enfant à l’étape 3.','הוסיפו קודם ילד בשלב 3.')}</p>`}
+    </div>
+    <div class="card">${yn('soins',t('soins'))}${yn('sortie',t('sortie'))}${yn('photos',t('photos'))}</div>
+    <fieldset style="margin-top:16px"><legend>${t('pieces')}</legend><div class="f2">
+      <div><label for="assur">${t('assur')}${rq('piece.assurance')}</label><input type="file" id="assur" accept="image/*,.pdf">${draft.assur?`<span class="chip" style="margin-top:6px">✓ ${tr('Déposée','הועלה')}</span>`:''}</div>
+      ${gan1?`<div style="grid-column:1/-1"><h3>${t('gan1')}</h3></div>`+['Livret de famille (toutes les pages)','Carnet de santé (vaccinations)','Avis d’imposition 2025 et 2026','Justificatif de domicile','Bordereau d’allocations familiales','Certificat d’aptitude à la collectivité'].map((p,i)=>`<div><label for="g1-${i}">${p}</label><input type="file" id="g1-${i}" accept="image/*,.pdf"></div>`).join(''):''}
+    </div></fieldset>`;
+  }
+  if(S.step===4){
+    const c=calc(draft), day=draft.mode==='Prélèvement'?draft.day:5, sc=echeances(c.total,draft.nb,day), kids=draft.enfants.filter(e=>e.inscrit!==false);
+    const ref='PARDESS-'+(draft.pere.nom||'FAMILLE').toUpperCase().replace(/\s+/g,'');
+    const MODES=[['Prélèvement',tr('Prélèvement automatique','הוראת קבע'),tr('Recommandé, sans frais. Vous choisissez le jour : le 5, le 10 ou le 15.','מומלץ, ללא עמלה. אתם בוחרים את היום: 5, 10 או 15.')],['Chèques',tr('Chèques','צ׳קים'),tr('Tous les chèques sont remis au moment de l’inscription.','כל הצ׳קים נמסרים בעת ההרשמה.')],['Carte bancaire',tr('Carte bancaire, en ligne','כרטיס אשראי, באופן מקוון'),tr('Votre carte est enregistrée sur une page sécurisée et débitée à chaque échéance.','הכרטיס נשמר בדף מאובטח ומחויב בכל מועד.')],['Virement',tr('Virement','העברה בנקאית'),tr('Vous faites un virement chaque mois sur le compte de l’association.','העברה חודשית לחשבון העמותה.')]];
+    const nbBtns=[10,11,12].map(n=>`<button type="button" data-act="nb" data-v="${n}" aria-pressed="${draft.nb===n}">${n} ${tr('mois','חודשים')}</button>`).join('')+`<button type="button" data-act="nb" data-v="other" aria-pressed="${![10,11,12].includes(draft.nb)}">${tr('Autre','אחר')}</button>`;
+    let detail='';
+    if(draft.mode==='Prélèvement') detail=`<label style="margin-top:12px">${tr('Jour du prélèvement','יום החיוב')}</label><div class="yn">${[5,10,15].map(d=>`<button type="button" data-act="day" data-v="${d}" aria-pressed="${draft.day===d}">${tr('le','ב־')} ${d}</button>`).join('')}</div>
+      <p class="chip" style="white-space:normal;padding:8px 12px;margin-top:10px">${tr('Vous signerez le mandat de prélèvement en ligne après la validation du dossier. Votre IBAN sera saisi sur la page sécurisée du prestataire bancaire, pas dans ce formulaire.','תחתמו על הרשאת החיוב באופן מקוון לאחר אישור התיק. מספר החשבון יוזן בדף המאובטח של ספק התשלומים.')}</p>`;
+    if(draft.mode==='Chèques') detail=`<p class="chip a" style="white-space:normal;padding:8px 12px;margin-top:12px">${tr(`Merci de remettre les ${draft.nb} chèques au secrétariat au moment de l’inscription, avec le chèque de caution. Ils sont encaissés le 5 de chaque mois. Inscrivez au dos le nom de l’enfant et le mois.`,`נא למסור את ${draft.nb} הצ׳קים למזכירות בעת ההרשמה, יחד עם צ׳ק הפיקדון. הם נפדים ב־5 בכל חודש.`)}</p>`;
+    if(draft.mode==='Carte bancaire') detail=`<div style="margin-top:12px">${draft.cardSaved?`<p class="chip">✓ ${tr('Carte enregistrée (simulation)','הכרטיס נשמר (הדגמה)')}</p>`:`<button type="button" class="pri" data-act="pay" data-v="card">${tr('Enregistrer ma carte','שמירת הכרטיס')}</button>`}<p class="small mute">${tr(`La carte sera débitée de ${eur2(sc[0]?.v||0)} le 5 de chaque mois. Un e-mail de confirmation est envoyé après chaque paiement.`,`הכרטיס יחויב ב־${eur2(sc[0]?.v||0)} ב־5 בכל חודש.`)}</p></div>`;
+    if(draft.mode==='Virement') detail=`<div class="card" style="margin-top:12px;background:var(--green2);border:0;padding:14px"><table class="vt">${trow(tr('Bénéficiaire','מוטב'),tr('Association de l’École Pardess Hannah','עמותת בית הספר פרדס חנה'))}${trow('IBAN',tr('à renseigner','יוזן בהמשך'))}${trow('BIC',tr('à renseigner','יוזן בהמשך'))}${trow(tr('Référence à indiquer','אסמכתא'),esc(ref),1)}${trow(tr('Montant et date','סכום ותאריך'),`${eur2(sc[0]?.v||0)} ${tr('avant le 5 du mois','עד ה־5 בחודש')}`)}</table><p class="small mute" style="margin:8px 0 0">${tr('La référence permet de rattacher automatiquement votre virement à votre famille.','האסמכתא מאפשרת לשייך את ההעברה למשפחתכם.')}</p></div>`;
+    h+=`<div class="side" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+    <div>
+      <div class="card" style="margin-bottom:16px"><h2>${tr('À régler maintenant','לתשלום כעת')}</h2>
+        <table>${trow(tr('Frais d’inscription','דמי הרשמה')+` <span class="small mute">(${draft.reinsc?tr('réinscription, par famille','הרשמה מחדש, למשפחה'):`${c.n} × ${eur(TARIF.insc)}`})</span>`,eur(c.insc))}${c.secu?trow(tr('Frais de sécurité (par famille)','דמי אבטחה (למשפחה)'),c.secuEtale?tr('étalés sur l’année','בפריסה שנתית'):eur(c.secu)):''}${trow(tr('Total à régler maintenant','סה״כ לתשלום כעת'),eur(c.now),1)}</table>
+        ${c.secu?`<label style="margin-top:10px">${tr(`Frais de sécurité de ${eur(TARIF.secu)}`,`דמי אבטחה של ${eur(TARIF.secu)}`)}</label><div class="yn" style="flex-wrap:wrap"><button type="button" data-act="secu" data-v="0" aria-pressed="${!draft.secuEtale}">${tr('Avec l’inscription','עם ההרשמה')}</button><button type="button" data-act="secu" data-v="1" aria-pressed="${!!draft.secuEtale}">${tr('Étalés sur l’année','בפריסה שנתית')}</button></div>`:''}
+        ${draft.feePaid?`<p class="chip" style="margin-top:10px">✓ ${tr('Payé par carte (simulation)','שולם בכרטיס (הדגמה)')}</p>`:`<label style="margin-top:14px">${tr(`Comment régler les ${eur(c.now)} ?`,`איך לשלם ${eur(c.now)}?`)}</label><div class="yn" style="flex-wrap:wrap"><button type="button" data-act="pay" data-v="fee">${tr('Payer par carte maintenant','תשלום בכרטיס כעת')}</button><button type="button" data-act="fee" data-v="cheque" aria-pressed="${draft.fee==='cheque'}">${tr('Chèque, sous 24 h','צ׳ק, תוך 24 שעות')}</button></div>`}
+        ${draft.fee==='cheque'&&!draft.feePaid?`<p class="small mute">${tr('Chèque à l’ordre de l’association, à envoyer dans les 24 heures pour valider la demande.','צ׳ק לפקודת העמותה, לשליחה תוך 24 שעות.')}</p>`:''}
+        <table style="margin-top:12px">${trow(tr('Chèque de caution','צ׳ק פיקדון')+` <span class="small mute">(${c.n} × ${eur(TARIF.caution)}, ${tr('non encaissé, remis au secrétariat','לא נפדה, נמסר למזכירות')})</span>`,eur(c.caution))}</table>
+      </div>
+      <div class="card"><h2>${tr('Règlement de l’année','תשלום השנה')}</h2>
+        <label>${tr('Paiement en','תשלום ב־')}</label><div class="yn" style="flex-wrap:wrap">${nbBtns}</div>
+        ${![10,11,12].includes(draft.nb)?`<label for="nb" style="margin-top:10px">${t('nb')}</label><select id="nb">${[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}" ${draft.nb==n?'selected':''}>${n===1?tr('1 fois (comptant)','תשלום אחד'):n+' '+tr('mois','חודשים')}</option>`).join('')}</select>`:''}
+        <div role="radiogroup" aria-label="${t('mode')}" style="margin-top:14px">${MODES.map(([v,l,d])=>`<label class="check" style="border-top:1px solid var(--line);cursor:pointer"><input type="radio" name="mode" value="${v}" ${draft.mode===v?'checked':''}><span><b>${l}</b><br><span class="small mute">${d}</span></span></label>`).join('')}</div>
+        ${detail}
+        <h3 style="margin-top:16px">${draft.mode==='Chèques'?tr('Les chèques à préparer','הצ׳קים שיש להכין'):tr('Votre échéancier','לוח התשלומים שלכם')}</h3>
+        <div class="scroll"><table>${sc.map((s,i)=>trow((draft.mode==='Chèques'?tr(`Chèque ${i+1} · encaissé le `,`צ׳ק ${i+1} · ייפדה ב־`):'')+s.d,eur2(s.v))).join('')}${trow(tr('Total','סה״כ'),eur(c.total),1)}</table></div>
+      </div>
+    </div>
+    <div>
+      <div class="total" style="margin-bottom:16px">
+        <div>${t('recap')} · ${c.n} ${tr(c.n>1?'enfants':'enfant',c.n>1?'ילדים':'ילד')}</div><div class="big">${eur(c.total)}</div><div>${eur2(sc[0]?.v||0)} ${t('permonth')} × ${draft.nb}</div>
+        <table style="margin-top:10px;color:#fff">${trow(t('scol')+(c.perso!=null?` <span class="small">(${esc(draft.tarifNote)})</span>`:''),eur(c.scol))}${trow(tr('Cantine','מזנון'),eur(c.cantine))}
+        ${kids.filter(e=>e.car).map(e=>trow(tr('Car','הסעות')+' · '+esc(e.prenom),eur(TARIF.car))).join('')}
+        ${kids.filter(e=>e.gard&&e.demandee!=='6ème').map(e=>trow((MATER(e.demandee)?tr('Garderie','צהרון'):tr('Étude','שעת לימוד'))+' · '+esc(e.prenom),eur(MATER(e.demandee)?TARIF.garderie:TARIF.etude))).join('')}${c.secuEtale&&c.secu?trow(tr('Frais de sécurité','דמי אבטחה'),eur(c.secu)):''}</table>
+      </div>
+      <div class="card"><h2>${tr('Signature','חתימה')}</h2>
+        <details style="margin:6px 0"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">${tr('Lire le règlement intérieur','קריאת תקנון בית הספר')}</summary>${REG_INT}</details>
+        <div class="check"><input type="checkbox" id="reglement" ${draft.reglement?'checked':''}><label for="reglement">${t('reg')} *</label></div>
+        ${kids.some(e=>e.car)?`<details style="margin:6px 0"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">${tr('Lire le règlement du car','קריאת תקנון ההסעות')}</summary>${REG_CAR}</details>
+        <div class="check"><input type="checkbox" id="regCar" ${draft.regCar?'checked':''}><label for="regCar">${tr('J’ai lu et j’accepte le règlement du car, et je le lirai à mes enfants','קראתי ואני מקבל/ת את תקנון ההסעות, ואקרא אותו לילדיי')} *</label></div>`:''}
+        <p class="small mute">${tr('Après l’envoi, vous recevez par e-mail le règlement intérieur','לאחר השליחה תקבלו בדוא״ל את תקנון בית הספר')}${kids.some(e=>e.car)?tr(' et le règlement du car',' ואת תקנון ההסעות'):''}.</p>
+        <div class="f2"><div><label for="sigP">${t('sigP')} *</label><input id="sigP" value="${esc(draft.sigP)}"></div><div><label for="sigM">${t('sigM')} *</label><input id="sigM" value="${esc(draft.sigM)}"></div></div>
+      </div>
+    </div></div>`;
+  }
+  h+=`<div id="err"></div><div class="row" style="margin-top:18px">${S.step>0?`<button type="button" data-act="prev">${t('back')}</button>`:''}<button type="submit" class="pri">${S.step<4?t('next'):t('send')}</button></div></form>`;
+  return h;
+}
+function vDossier(){
+  const f=families.find(x=>x.id===ME), c=calc(f), i=STATUTS.indexOf(f.statut), fin=finalAmount(f);
+  const miss=f.pieces.filter(p=>!p.recu);
+  return `<div class="grid">
+    <div class="card"><h2>${tr('Où en est le dossier','מצב התיק')}</h2>${STATUTS.map((s,k)=>`<div class="row" style="padding:6px 0"><span class="chip ${k<i?'':k===i?(s==='Pièce manquante'?'r':'a'):'g'}">${k<i?'✓':k+1}</span> ${s}</div>`).join('')}</div>
+    <div class="card"><h2>${tr('Montant de l’année','הסכום השנתי')}</h2>
+      ${f.montantFinal!=null||f.bourse?.statut==='Accordée'?`<div class="stat">${eur(fin)}</div><p class="chip">${tr('Montant confirmé par l’école','סכום שאושר על ידי בית הספר')}</p>`:`<div class="stat">${eur(c.total)}</div><p class="chip a" style="white-space:normal">${tr('Montant indicatif : l’école vous confirmera le montant final après étude du dossier.','סכום משוער: בית הספר יאשר את הסכום הסופי לאחר בדיקת התיק.')}</p>`}
+      ${f.bourse?`<p class="small">${tr('Demande de bourse','בקשת מלגה')} : <span class="chip ${f.bourse.statut==='Refusée'?'r':f.bourse.statut==='Accordée'?'':'a'}">${f.bourse.statut}</span>${f.bourse.statut==='Accordée'?' − '+eur(f.bourse.accorde):''}</p>`:`<button data-act="ptab" data-v="bourse">${tr('Faire une demande de bourse','הגשת בקשת מלגה')}</button>`}</div>
+    <div class="card"><h2>${tr('Pièces du dossier','מסמכי התיק')}</h2>${f.pieces.map((p,k)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><span>${esc(p.nom)}</span><span class="chip ${p.recu?'':'r'}">${p.recu?tr('Reçue','התקבל'):tr('Manquante','חסר')}</span></div>${p.recu?'':`<label for="dp${k}" class="small" style="margin-top:6px">${tr('Déposer le document','העלאת המסמך')}</label><input type="file" id="dp${k}" data-depot="${k}" accept="image/*,.pdf">`}</div>`).join('')}
+      ${miss.length?'':`<p class="small mute" style="margin-top:8px">${tr('Toutes les pièces sont reçues.','כל המסמכים התקבלו.')}</p>`}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>${tr('Échanges avec le secrétariat','התכתבות עם המזכירות')}</h2>
+    ${f.echanges.length?f.echanges.map(m=>`<div class="msg ${m.from==='parent'?'me':''}"><small>${m.from==='ecole'?tr('Secrétariat','מזכירות'):tr('Vous','אתם')} · ${esc(m.t)}</small>${esc(m.text)}</div>`).join(''):`<p class="mute">${tr('Aucun message pour l’instant.','אין הודעות עדיין.')}</p>`}
+    <form id="dmsg" class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="dtxt" placeholder="${tr('Répondre au secrétariat…','תשובה למזכירות…')}" aria-label="${tr('Répondre au secrétariat','תשובה למזכירות')}"><button class="pri">${t('sendm')}</button></form></div>`;
+}
+function vDocs(){
+  const f=families.find(x=>x.id===ME), sc=sched(f), paid=paidOf(f), fin=finalAmount(f), nx=sc.find(s=>s.st!=='Encaissé'), mine=REQS.filter(r=>r.fam===ME);
+  const btn=(d,l,sub,k)=>`<button data-act="doc" data-id="${f.id}" data-doc="${d}" ${k!=null?`data-k="${k}"`:''} style="text-align:start;padding:12px 16px;height:auto"><b>${l}</b><br><span class="small mute">${sub}</span></button>`;
+  return `<div class="grid" style="margin-bottom:8px"><div class="card"><div class="mute small">${tr('Déjà payé','שולם')}</div><div class="stat">${eur(paid)}</div></div><div class="card"><div class="mute small">${tr('Reste à payer','יתרה לתשלום')}</div><div class="stat" style="color:var(--red)">${eur(fin-paid)}</div></div><div class="card"><div class="mute small">${tr('Prochaine échéance','התשלום הבא')}</div><div class="stat">${nx?eur(nx.v):'—'}</div><span class="small mute">${nx?.m||''}</span></div></div>
+  <p class="small mute">${tr('Montants selon les paiements enregistrés par l’école. Un paiement fait hors de la plateforme (chèque, espèces) apparaît une fois enregistré par le secrétariat.','הסכומים לפי התשלומים שנרשמו בבית הספר. תשלום שבוצע מחוץ לפלטפורמה יופיע לאחר רישומו במזכירות.')}</p>
+  <h2 style="margin-top:20px">${tr('Disponibles tout de suite','זמינים מיד')}</h2>
+  <div class="grid">${f.enfants.map((e,j)=>btn('certif',tr('Certificat de scolarité','אישור לימודים')+' · '+esc(e.prenom),esc(e.demandee),j)).join('')}${btn('contrat',tr('Contrat et échéancier','חוזה ולוח תשלומים'),f.mode)}</div>
+  <h2 style="margin-top:24px">${tr('Sur demande, préparés par l’école','לפי בקשה, מוכנים על ידי בית הספר')}</h2>
+  <p class="small mute">${tr('Les documents comptables et les attestations sont vérifiés par l’école avant d’être délivrés. Elle peut d’abord mettre votre compte à jour, puis le document apparaît ici.','מסמכים חשבונאיים ואישורים נבדקים על ידי בית הספר לפני הנפקתם. המסמך יופיע כאן לאחר האישור.')}</p>
+  <form id="dreq" class="card"><div class="f2"><div><label for="dtype">${tr('Document demandé','המסמך המבוקש')}</label><select id="dtype">${Object.keys(DOCT).map(k=>`<option value="${k}">${DT(k)}</option>`).join('')}</select></div><div><label for="dnote">${tr('Précision (facultatif)','הבהרה (לא חובה)')}</label><input id="dnote" placeholder="${tr('Par exemple : pour la CAF','לדוגמה: עבור הרשויות')}"></div></div><button class="pri" style="margin-top:12px">${tr('Envoyer la demande à l’école','שליחת הבקשה לבית הספר')}</button></form>
+  ${mine.length?`<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>${tr('Document','מסמך')}</th><th>${tr('Demandé','נשלח')}</th><th>${tr('État','סטטוס')}</th><th></th></tr></thead><tbody>${mine.map(r=>`<tr><td>${DT(r.type)}${r.note?`<br><span class="small mute">${esc(r.note)}</span>`:''}${r.msg?`<br><span class="small">${tr('École','בית הספר')} : ${esc(r.msg)}</span>`:''}</td><td>${esc(r.date)}</td><td><span class="chip ${r.statut==='Refusée'?'r':r.statut==='Validée'?'':'a'}">${r.statut}</span></td><td>${r.statut==='Validée'&&r.type!=='autre'?`<button data-act="doc" data-id="${ME}" data-doc="${r.type}">${tr('Voir','צפייה')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+}
+function vBourseForm(){
+  const f=families.find(x=>x.id===ME);
+  if(f.bourse) return `<div class="card"><h2>${tr('Votre demande de réduction','בקשת ההנחה שלכם')}</h2><p>${tr('Statut','סטטוס')} : <span class="chip ${f.bourse.statut==='Refusée'?'r':f.bourse.statut==='Accordée'?'':'a'}">${f.bourse.statut}</span></p>${f.bourse.statut==='Accordée'?`<p>${tr('Réduction accordée sur la scolarité','הנחה שאושרה על שכר הלימוד')} : <b>${eur(f.bourse.accorde)}</b></p>`:''}${f.bourse.note?`<p class="small">${esc(f.bourse.note)}</p>`:''}<p class="small mute">${tr('Envoyée','נשלחה')} ${esc(f.bourse.recu)}</p></div>`;
+  const b=S.bf||(S.bf=newBF()), c=calc(f);
+  const fld=(p,l,ty='text',wide)=>{const v=p.split('.').reduce((o,k)=>o?.[k],b)??'';return `<div ${wide?'style="grid-column:1/-1"':''}><label for="bf-${p}">${l}</label>${ty==='area'?`<textarea id="bf-${p}" data-bf="${p}" rows="3">${esc(v)}</textarea>`:`<input id="bf-${p}" data-bf="${p}" type="${ty==='num'?'text':ty}" ${ty==='num'?'inputmode="decimal"':''} value="${esc(v)}">`}</div>`};
+  const rows=(key,cols,addLabel)=>`<div class="scroll"><table><thead><tr>${cols.map(([,l])=>`<th>${l}</th>`).join('')}<th></th></tr></thead><tbody>${b[key].map((r,i)=>`<tr>${cols.map(([k,l])=>`<td style="min-width:${k==='employeur'||k==='etab'?170:90}px"><input aria-label="${l}" data-bf="${key}.${i}.${k}" value="${esc(r[k]??'')}" ${/salaire|tarif|garde|mois|age/.test(k)?'inputmode="decimal"':''}></td>`).join('')}<td><button type="button" class="ghost" data-act="bfdel" data-k="${key}" data-i="${i}" aria-label="Supprimer la ligne">✕</button></td></tr>`).join('')}</tbody></table></div><button type="button" data-act="bfadd" data-k="${key}" style="margin-top:8px">+ ${addLabel}</button>`;
+  return `<form id="bform" novalidate>
+  <div class="card" style="margin-bottom:16px"><h2>${tr('Demande de réduction 2027/28','בקשת הנחה 2027/28')}</h2>
+    <p>Pour étudier votre demande, merci de remplir ce dossier et de déposer toutes les pièces justificatives <b>avant la fin mai</b>. La direction n’assure pas une étude favorable des dossiers incomplets ou remis après cette date.</p>
+    <p class="small mute">Vos coordonnées et celles de vos enfants sont reprises de votre dossier d’inscription. Toutes ces informations restent confidentielles et ne sortent pas de l’établissement.</p></div>
+
+  <fieldset><legend>1. Enfants concernés</legend>
+    ${f.enfants.map((e,i)=>`<div class="check"><input type="checkbox" id="bk${i}" data-bfkid="${i}" ${b.kids[i]!==false?'checked':''}><label for="bk${i}">${esc(e.prenom)} ${esc(e.nom)} · ${esc(e.demandee)}</label></div>`).join('')}
+    <div class="f2">${fld('rep.foyer','Nombre de personnes vivant au foyer','num')}${fld('rep.nbAutre','Nombre d’enfants inscrits dans une autre école juive','num')}</div>
+    <div class="check"><input type="checkbox" id="bf-handi" data-bfchk="rep.handicap" ${b.rep.handicap?'checked':''}><label for="bf-handi">Une personne handicapée vit au foyer</label></div>
+    ${b.rep.handicap?`<div class="f2">${fld('rep.handiLien','Lien de parenté avec les enfants')}</div>`:''}
+  </fieldset>
+
+  <fieldset><legend>2. Logement</legend><div class="f2">
+    <div><label for="bf-rep.logement">Vous êtes</label><select id="bf-rep.logement" data-bf="rep.logement">${['','Locataire','Propriétaire','Hébergé(e)'].map(o=>`<option ${b.rep.logement===o?'selected':''}>${o}</option>`).join('')}</select></div>
+    ${fld('rep.pieces','Nombre de pièces','num')}${fld('rep.depuis','Occupé depuis (année)','num')}${fld('rep.loyer','Loyer ou remboursement d’emprunt, par an (€)','num')}${fld('rep.charges','Charges, par an (€)','num')}</div></fieldset>
+
+  <fieldset><legend>3. Revenus</legend>
+    <h3>Personnes du foyer qui perçoivent un salaire</h3>${rows('rev',BF_REV,'Ajouter une personne')}
+    <h3 style="margin-top:18px">Autres revenus, montants annuels</h3><div class="f2">${BF_OTHER.map(([k,l])=>fld('rep.'+k,l+' (€)','num')).join('')}
+      <div><label for="bf-rep.regime">Si indépendant : régime fiscal</label><select id="bf-rep.regime" data-bf="rep.regime">${['','Réel','Forfait / micro-entreprise'].map(o=>`<option ${b.rep.regime===o?'selected':''}>${o}</option>`).join('')}</select></div>
+      ${fld('rep.qf','Quotient familial CAF (sur votre attestation)','num')}</div>
+    <div class="total" style="margin-top:14px;padding:14px"><div class="small">Total des revenus annuels du foyer (calculé automatiquement)</div><div class="big" id="bftotal">${eur(bfTotal(b))}</div></div>
+  </fieldset>
+
+  <fieldset><legend>4. Enfants scolarisés dans un autre établissement</legend>${rows('autres',BF_AUTRES,'Ajouter un enfant')}</fieldset>
+  <fieldset><legend>5. Personnes à charge non scolarisées et non salariées</legend>${rows('charge',BF_CHARGE,'Ajouter une personne')}</fieldset>
+
+  <fieldset><legend>6. Votre proposition</legend>
+    <table>${trow('Tarif scolarité + cantine pour vos enfants',eur(c.scol+c.cantine))}${c.car?trow('Transport (non réductible)',eur(c.car)):''}</table>
+    <div class="f2" style="margin-top:10px">${fld('rep.propose','Montant annuel que vous proposez pour la scolarité et la cantine (€)','num')}
+    <div><label for="bf-rep.nbMois">Je souhaite payer en</label><select id="bf-rep.nbMois" data-bf="rep.nbMois">${['',...Array.from({length:12},(_,i)=>i+1)].map(o=>`<option value="${o}" ${String(b.rep.nbMois)===String(o)?'selected':''}>${o?o+' mois':''}</option>`).join('')}</select></div>
+    ${fld('rep.explication','Expliquez votre situation (facultatif)','area',1)}</div>
+    <p class="small mute">Le montant du transport scolaire est annuel : aucune réduction ne peut être accordée sur ce forfait, même en cas d’utilisation incomplète.</p>
+  </fieldset>
+
+  <fieldset><legend>7. Pièces justificatives</legend><div class="f2">${BF_PIECES.map((p,i)=>`<div><label for="bfp${i}">${p}</label><input type="file" id="bfp${i}" accept="image/*,.pdf" multiple></div>`).join('')}</div></fieldset>
+
+  <fieldset><legend>8. Attestation sur l’honneur</legend>
+    <div class="check"><input type="checkbox" id="bf-att" data-bfchk="att" ${b.att?'checked':''}><label for="bf-att">J’atteste sur l’honneur que tous les renseignements portés sur cette demande et toutes les pièces justificatives sont conformes, sincères et véritables. Je m’engage à informer le chef d’établissement de toute modification de ma situation. *</label></div>
+    <div class="f2">${fld('sig','Signature : nom et prénom *')}</div>
+  </fieldset>
+  <div id="bferr"></div><button class="pri">Envoyer ma demande de réduction</button></form>`;
+}
+function thread(cls,famId,meSide){
+  /* Enseignant : « toute la classe » ne montre que les messages groupés, une famille ne montre que son échange. Parent : les deux. */
+  const list=msgs.filter(m=>m.cls===cls&&(meSide==='prof'?(famId==null?m.to==='all':m.to===famId):(m.to==='all'||m.to===famId)));
+  if(!list.length) return `<p class="mute">Aucun message pour l’instant.</p>`;
+  return list.map(m=>{const mine=(meSide==='parent'&&m.from==='parent')||(meSide==='prof'&&m.from==='prof');const who=m.from==='prof'?PROFS[cls]:'Famille '+(families.find(f=>f.id===m.to)?.nom??'');const tag=m.to==='all'?' · à toute la classe':(meSide==='prof'&&m.from==='prof'?' · à la famille '+(families.find(f=>f.id===m.to)?.nom??''):'');return `<div class="msg ${mine?'me':''}"><small>${esc(who)}${tag} · ${esc(m.t)}</small>${esc(m.text)}</div>`}).join('');
+}
+function vParentMsgs(){
+  const f=families.find(x=>x.id===ME), cls=[...new Set(f.enfants.map(e=>e.demandee))];
+  if(!cls.includes(S.ptalk)) S.ptalk=cls[0];
+  return `<div class="side"><div class="list">${cls.map(c=>`<button data-act="ptalk" data-v="${c}" aria-pressed="${c===S.ptalk}"><b>${PROFS[c]}</b><br><span class="small mute">${t('classe')} ${c} · ${esc(f.enfants.find(e=>e.demandee===c).prenom)}</span></button>`).join('')}</div>
+  <div class="card"><h2>${PROFS[S.ptalk]}</h2><div>${thread(S.ptalk,ME,'parent')}</div>
+  <form id="pmsg" class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="ptxt" placeholder="${t('reply')}" aria-label="${t('reply')}"><button class="pri">${t('sendm')}</button></form></div></div>`;
+}
+
+/* ---------- DIRECTION ---------- */
+function vDirection(){
+  const aEtud=families.filter(f=>['À étudier','Pièce manquante'].includes(f.statut)).length, bRec=families.filter(f=>f.bourse&&['Reçue','À compléter'].includes(f.bourse.statut)).length;
+  const dReq=REQS.filter(r=>r.statut==='En attente').length;
+  const tb=tabs([['dash','Tableau de bord'],['etude',`Dossiers à étudier (${aEtud})`],['insc','Toutes les inscriptions'],['bourses',`Bourses (${bRec})`],['docs',`Documents demandés (${dReq})`],['effectifs','Places par classe'],['en','Éducation nationale'],['param','Paramètres'],['journal','Historique']],S.dtab,'dtab');
+  const enfants=families.flatMap(f=>f.enfants), tot=families.reduce((s,f)=>s+calc(f).total,0);
+  let h=`<h1>Bonjour, la direction</h1><p class="mute">Inscriptions 2027/28 · ${families.length} familles, ${enfants.length} élèves</p>`+tb;
+  if(S.dtab==='dash'){
+    const cnt=s=>families.filter(f=>f.statut===s).length;
+    h+=`<div class="grid">
+      <div class="card"><div class="mute small">Demandes à étudier</div><div class="stat">${cnt('À étudier')+cnt('Pièce manquante')}</div><span class="chip r">${cnt('Pièce manquante')} pièce(s) manquante(s)</span></div>
+      <div class="card"><div class="mute small">Contrats à signer</div><div class="stat">${cnt('Dossier complet')+cnt('Contrat à signer')}</div><span class="chip a">en attente des familles</span></div>
+      <div class="card"><div class="mute small">Contrats signés</div><div class="stat">${cnt('Contrat signé')}</div><span class="chip">inscriptions définitives</span></div>
+      <div class="card"><div class="mute small">Scolarités prévues</div><div class="stat">${eur(tot)}</div><span class="chip g">sur l’année</span></div>
+    </div><h2 style="margin-top:28px">Dernières demandes</h2>`+tblFam(families.slice(0,4));
+  }
+  if(S.dtab==='etude'){const l=families.filter(f=>['À étudier','Pièce manquante'].includes(f.statut));h+=`<p class="mute">Les dossiers envoyés par les familles arrivent ici. Ouvrez-en un pour vérifier les pièces, poser une question, fixer le montant final et valider l’inscription.</p>`+(l.length?tblFam(l):'<div class="card"><p>Aucun dossier en attente.</p></div>')}
+  if(S.dtab==='bourses'){const l=families.filter(f=>f.bourse);h+=`<p class="mute">Les demandes de bourse arrivent ici dès qu’une famille les envoie.</p>`+(l.length?`<div class="scroll"><table class="stack"><thead><tr><th>Famille</th><th>Reçue</th><th>Proposé par la famille</th><th>Statut</th><th></th></tr></thead><tbody>${l.map(f=>`<tr><td><b>Famille ${esc(f.nom)}</b><br><span class="small mute">${f.enfants.length} enfant(s) · tarif ${eur(calc(f).total)}</span></td><td>${esc(f.bourse.recu)}</td><td>${f.bourse.rep.propose?eur(num(f.bourse.rep.propose)):'—'}</td><td><span class="chip ${f.bourse.statut==='Refusée'?'r':f.bourse.statut==='Accordée'?'':'a'}">${f.bourse.statut}${f.bourse.statut==='Accordée'?' · '+eur(f.bourse.accorde):''}</span></td><td><button data-act="bopen" data-id="${f.id}">Étudier</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="card"><p>Aucune demande de bourse.</p></div>')}
+  if(S.dtab==='insc') h+=`<div class="row" style="margin-bottom:12px"><input id="q" placeholder="Rechercher une famille…" aria-label="Rechercher une famille" style="max-width:340px" value="${esc(S.q||'')}"></div>`+tblFam(families.filter(f=>!S.q||f.nom.toLowerCase().includes(S.q.toLowerCase())));
+  if(S.dtab==='effectifs'){
+    h+=`<p class="mute">Indiquez le nombre de places de chaque classe. Au-delà, les nouvelles demandes passent en liste d’attente.</p><div class="card">${CLASSES.map(c=>{const n=enfants.filter(e=>e.demandee===c).length, cap=CAP[c]||1, over=n-cap;return `<div style="display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span class="small"><b>${c}</b><br><span class="mute">${PROFS[c]}</span></span><div><div style="background:var(--line);border-radius:6px"><div class="bar" style="width:${Math.min(100,n/cap*100)}%;${n>=cap?'background:var(--red)':''}"></div></div><span class="small">${n} / ${cap} places${over>0?` · <span class="chip r">${over} en liste d’attente</span>`:n>=cap?' · <span class="chip r">complet</span>':''}</span></div><div><label for="cap-${CLASSES.indexOf(c)}" class="small">Places</label><input id="cap-${CLASSES.indexOf(c)}" type="number" min="0" data-cap="${c}" value="${cap}"></div></div>`}).join('')}</div>`;
+  }
+  if(S.dtab==='docs'){h+=`<p class="mute">Les familles demandent ici leurs documents comptables et attestations. Vérifiez leur compte, enregistrez si besoin un paiement reçu hors de la plateforme, puis validez : le document apparaît dans l’espace de la famille.</p>`+(REQS.length?`<div class="scroll"><table class="stack"><thead><tr><th>Famille</th><th>Document</th><th>Demandé</th><th>État</th><th></th></tr></thead><tbody>${REQS.map(r=>{const f=families.find(x=>x.id===r.fam);return `<tr><td><b>Famille ${esc(f?.nom)}</b></td><td>${DOCT[r.type][0]}${r.note?`<br><span class="small mute">${esc(r.note)}</span>`:''}</td><td>${esc(r.date)}</td><td><span class="chip ${r.statut==='Refusée'?'r':r.statut==='Validée'?'':'a'}">${r.statut}</span></td><td><button data-act="reqopen" data-id="${r.id}">Traiter</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="card"><p>Aucune demande.</p></div>')}
+  if(S.dtab==='param') h+=vParam();
+  if(S.dtab==='journal') h+=`<p class="mute">Qui a fait quoi, et quand. Utile en cas de question d’une famille, et demandé par le RGPD.</p>`+(LOG.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Par</th><th>Action</th></tr></thead><tbody>${LOG.map(l=>`<tr><td>${esc(l.t)}</td><td>${esc(l.qui)}</td><td>${esc(l.quoi)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="card"><p>Aucune action pour l’instant.</p></div>');
+  if(S.dtab==='en'){
+    const prim=families.flatMap(f=>f.enfants.filter(e=>e.demandee!=='6ème').map(e=>[e.nom,e.prenom,new Date(e.ne+'T12:00').toLocaleDateString('fr-FR'),e.lieu,e.demandee,f.pere+' '+f.nom,f.email]));
+    const csv=['Nom;Prénom;Date de naissance;Lieu de naissance;Classe;Responsable légal;E-mail',...prim.map(r=>r.join(';'))].join('\n');
+    h+=`<p class="chip a" style="white-space:normal;padding:8px 12px">Le n° UAI/RNE de l’école doit être renseigné. Le fichier généré se dépose à la main sur le portail académique.</p>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><h2>ONDE</h2><p class="mute small">Maternelle et élémentaire · ${prim.length} élèves</p><button class="pri" data-act="onde">Générer l’export ONDE</button></div>
+      <div class="card"><h2>SIECLE</h2><p class="mute small">Collège (6ème) · ${families.flatMap(f=>f.enfants).filter(e=>e.demandee==='6ème').length} élève(s)</p><button disabled>Bientôt</button></div>
+    </div>${S.onde?`<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>Aperçu du fichier ONDE (CSV)</h3><button data-act="copycsv">Copier</button></div><pre style="font-size:13px;white-space:pre">${esc(csv)}</pre><p class="small mute">Format indicatif : les colonnes exactes seront calées sur le modèle d’import ONDE.</p></div>`:''}`;
+    S.csv=csv;
+  }
+  return h;
+}
+function vParam(){
+  const rel=S.rel, prevD=families.filter(f=>f.statut==='Pièce manquante'), prevI=families.filter(f=>f.rejet);
+  return `<div class="row" style="margin-bottom:14px;gap:8px">${[['p-tarifs','Tarifs'],['p-champs','Champs obligatoires'],['p-import','Importer des familles'],['p-relances','Relances'],['p-annee','Année scolaire']].map(([a,l])=>`<a href="#${a}" class="chip g" style="text-decoration:none;padding:6px 12px">${l}</a>`).join('')}</div>
+  <div class="card" id="p-tarifs" style="margin-bottom:16px"><h2>Tarifs</h2><p class="small mute">Ils s’appliquent aux nouvelles demandes. Les tarifs personnalisés des familles ne changent pas.</p><div class="f2">${TARIF_L.map(([k,l])=>`<div><label for="tf-${k}">${l} (€)</label><input id="tf-${k}" type="number" min="0" data-tarif="${k}" value="${TARIF[k]}"></div>`).join('')}</div></div>
+  <div class="card" id="p-champs" style="margin-bottom:16px"><h2>Champs obligatoires du formulaire</h2><p class="small mute">Cochez ce que les parents doivent remplir pour envoyer leur demande. Les autres champs restent proposés, mais facultatifs.</p>
+    ${FIELDS.map(([g,l])=>`<h3 style="margin-top:14px">${g}</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:0 14px">${l.map(([k,lab])=>`<div class="check" style="padding:6px 0"><input type="checkbox" id="rq-${k.replace('.','-')}" data-req="${k}" ${REQ[k]?'checked':''}><label for="rq-${k.replace('.','-')}">${lab}</label></div>`).join('')}</div>`).join('')}</div>
+  <div class="card" id="p-import" style="margin-bottom:16px"><h2>Importer des familles depuis Excel</h2>
+    <p class="small">Déposez l’export des réponses du Google Form d’inscription (.xlsx ou .csv). La plateforme regroupe les doublons (même e-mail, portable, parents ou adresse) et applique la règle : <b>au moindre doute, la case reste vide</b>. Rien n’est enregistré avant votre validation.</p>
+    <label for="impfile">Fichier</label><input type="file" id="impfile" accept=".xlsx,.xls,.csv">
+    <p class="small mute">Maquette : le fichier est lu dans votre navigateur et n’est envoyé nulle part. Les familles importées restent jusqu’au rechargement de la page.</p>
+    ${S.impErr?`<p class="chip r" style="white-space:normal;padding:8px 12px">${esc(S.impErr)}</p>`:''}${S.imp?vImport(S.imp):''}</div>
+  <div class="card" id="p-relances" style="margin-bottom:16px"><h2>Relances automatiques</h2>
+    ${[['dossier','Dossier incomplet : relancer la famille tous les',prevD],['impaye','Impayé ou prélèvement rejeté : relancer tous les',prevI]].map(([k,l,list])=>`<div style="border-top:1px solid var(--line);padding:10px 0"><div class="row"><div class="check" style="padding:0"><input type="checkbox" id="rl-${k}" data-rel="${k}" ${rel[k].on?'checked':''}><label for="rl-${k}">${l}</label></div><input type="number" min="1" data-reljours="${k}" value="${rel[k].jours}" aria-label="Nombre de jours" style="width:90px"><span>jours</span></div><p class="small mute" style="margin:6px 0 0">${rel[k].on?(list.length?'Prochaine relance : '+list.map(f=>'famille '+esc(f.nom)).join(', '):'Personne à relancer pour l’instant.'):'Désactivée.'}</p></div>`).join('')}
+    <button data-act="relnow">Envoyer les relances maintenant</button>${S.relSent?`<p class="small">${esc(S.relSent)}</p>`:''}</div>
+  <div class="card" id="p-annee"><h2>Année scolaire</h2>
+    <p>${S.annee?`<span class="chip">Passage fait</span> Année en cours : <b>2027/28</b>. Les inscriptions 2028/29 peuvent ouvrir.`:'Année en cours : <b>2026/27</b>. Inscriptions ouvertes pour <b>2027/28</b>.'}</p>
+    <p class="small">Le passage d’année, à faire fin août : archive l’année qui se termine (dossiers, paiements, documents restent consultables), fait passer chaque élève inscrit dans sa nouvelle classe, et prépare la réinscription suivante à partir des familles présentes.</p>
+    ${S.annee?'':'<button data-act="annee">Passer à l’année 2027/28</button>'}</div>`;
+}
+/* Import Excel : regroupe les réponses par famille, au moindre doute la case reste vide */
+function importRows(rows){
+  const N=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9@.]+/g,' ').trim();
+  const NN=s=>N(s).replace(/\./g,' ').replace(/\s+/g,' ').trim();
+  const ph=s=>{let d=String(s??'').replace(/\D/g,'');if(d.startsWith('33'))d='0'+d.slice(2);if(d.length===9)d='0'+d;return d.length===10&&/^0[67]/.test(d)?d:''};
+  const em=s=>{const e=N(s).replace(/ /g,'');return e.includes('@')?e:''};
+  const ad=(s,c)=>{const a=NN(s),p=String(c??'').replace(/\D/g,'');return a&&p?a+'|'+p:''};
+  const cl=s=>String(s??'').replace(/\s+/g,' ').trim();
+  const ncl=c=>{c=cl(c);return CLASSES.find(x=>c===x||(c.startsWith('Gan')&&x.startsWith(c)))||''};
+  const dt=v=>{if(v==null||v==='')return null;if(typeof v==='number'){const d=new Date(Date.UTC(1899,11,30)+Math.floor(v)*864e5),m=Math.round((v-Math.floor(v))*1440);return {iso:d.toISOString().slice(0,10),y:d.getUTCFullYear(),h:m?`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`:''}}const s=String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/);if(!s)return null;const hh=s[4]&&(+s[4]||+s[5])?`${s[4].padStart(2,'0')}:${s[5]}`:'';return {iso:`${s[3]}-${s[2].padStart(2,'0')}-${s[1].padStart(2,'0')}`,y:+s[3],h:hh}};
+  const R=rows.slice(1).map((r,i)=>({n:i+2,r})).filter(({r})=>[6,7,15,16,23,24].some(c=>r[c]!=null&&String(r[c]).trim()!==''));
+  const par=R.map((_,i)=>i), find=a=>{while(par[a]!==a){par[a]=par[par[a]];a=par[a]}return a};
+  const keys=new Map(), why=new Map();
+  R.forEach(({r},i)=>{[['e-mail',em(r[1])],['e-mail',em(r[13])],['e-mail',em(r[20])],['portable',ph(r[12])],['portable',ph(r[19])],['père',r[6]&&r[7]?NN(r[6])+'|'+NN(r[7]):''],['mère',r[15]&&r[16]?NN(r[15])+'|'+NN(r[16]):''],['adresse',ad(r[8],r[9])]].forEach(([t,k])=>{if(!k)return;const K=t+':'+k;if(!keys.has(K))keys.set(K,[]);keys.get(K).push(i)})});
+  for(const [K,idx] of keys){for(const j of idx.slice(1)){const a=find(idx[0]),b=find(j);if(a!==b)par[b]=a}}
+  for(const [K,idx] of keys){if(new Set(idx).size>1){const g=find(idx[0]);if(!why.has(g))why.set(g,new Set());why.get(g).add(K.split(':')[0])}}
+  const groups=new Map();R.forEach((_,i)=>{const g=find(i);if(!groups.has(g))groups.set(g,[]);groups.get(g).push(i)});
+  const most=a=>{a=a.map(cl).filter(Boolean);return a.sort((x,y)=>a.filter(v=>v===y).length-a.filter(v=>v===x).length)[0]||''};
+  const fams=[];let nKids=0,dup=0;const doubts=[];
+  for(const [g,idx] of groups){
+    const rs=idx.map(i=>R[i].r), seen=new Map();
+    for(const r of rs)for(const b of [23,31,39,47]){if(!(r[b]||r[b+1]))continue;const d=dt(r[b+2]),k=NN(r[b+1]).split(' ')[0]+'|'+(d?.iso||'');if(seen.has(k)){dup++;continue}
+      const e={nom:cl(r[b]),prenom:cl(r[b+1]),ne:d?.iso||'',heure:d?.h||'',lieu:cl(r[b+3]),actuelle:ncl(r[b+6])},who=`${e.prenom} ${e.nom}`;
+      if(!d||d.y<2012||d.y>=new Date().getFullYear()){e.ne='';e.heure='';doubts.push(who+' : date de naissance incohérente, laissée vide')}
+      else if(!e.heure)doubts.push(who+' : heure de naissance absente');
+      if(!e.lieu||/^[\d\s]+$/.test(e.lieu)){e.lieu='';doubts.push(who+' : lieu de naissance imprécis, laissé vide')}
+      if(!e.actuelle)doubts.push(who+' : classe non reconnue, le parent la choisit');
+      seen.set(k,e)}
+    nKids+=seen.size;
+    fams.push({pere:{nom:most(rs.map(r=>r[6])),prenom:most(rs.map(r=>r[7]))},mere:{nomjf:most(rs.map(r=>r[15])),prenom:most(rs.map(r=>r[16]))},emails:[...new Set(rs.flatMap(r=>[em(r[1]),em(r[13]),em(r[20])]).filter(Boolean))],enfants:[...seen.values()],lignes:idx.map(i=>R[i].n),why:[...(why.get(g)||[])]});
+  }
+  fams.sort((a,b)=>a.pere.nom.localeCompare(b.pere.nom));
+  return {nResp:R.length,fams,nKids,dup,doubts};
+}
+function vImport(x){
+  const merged=x.fams.filter(f=>f.lignes.length>1);
+  return `<div style="margin-top:16px"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">${[['Réponses lues',x.nResp],['Familles',x.fams.length],['Enfants',x.nKids],['Doublons regroupés',merged.length],['Cases laissées vides',x.doubts.length]].map(([l,v])=>`<div class="card" style="padding:12px"><div class="small mute">${l}</div><b style="font-size:24px">${v}</b></div>`).join('')}</div>
+  ${merged.length?`<h3 style="margin-top:14px">Doublons regroupés</h3><div class="scroll"><table class="stack"><thead><tr><th>Famille</th><th>Lignes du fichier</th><th>Points communs</th></tr></thead><tbody>${merged.map(f=>`<tr><td>${esc(f.pere.nom)} ${esc(f.pere.prenom)}</td><td>${f.lignes.join(', ')}</td><td>${esc(f.why.join(', '))}</td></tr>`).join('')}</tbody></table></div>`:''}
+  ${x.doubts.length?`<details style="margin-top:12px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">Voir les ${x.doubts.length} cases laissées vides</summary><ul class="small">${x.doubts.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></details>`:''}
+  ${S.impDone?`<p class="chip" style="white-space:normal;padding:8px 12px;margin-top:12px">✓ ${x.fams.length} familles importées. Elles peuvent faire leur réinscription avec leur e-mail.</p>`:`<button class="pri" data-act="impok" style="margin-top:12px">Importer ces ${x.fams.length} familles</button>`}</div>`;
+}
+function openReq(id){
+  const r=REQS.find(x=>x.id===id), f=families.find(x=>x.id===r.fam), fin=finalAmount(f), paid=paidOf(f), today=new Date(), iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  dlgBody.innerHTML=`<div style="padding:22px"><div class="row" style="justify-content:space-between"><h2>${DOCT[r.type][0]} · famille ${esc(f.nom)}</h2><button class="ghost" data-act="close" aria-label="Fermer">✕</button></div>
+  <p class="small">Demandé ${esc(r.date)}${r.note?' · « '+esc(r.note)+' »':''} · <span class="chip ${r.statut==='Refusée'?'r':r.statut==='Validée'?'':'a'}">${r.statut}</span></p>
+  <h3>Compte de la famille</h3><table>${trow('Total de l’année',eur(fin))}${trow('Payé et enregistré',eur2(paid))}${trow('Reste à payer',eur2(fin-paid),1)}</table>
+  ${(f.extra||[]).length?`<p class="small" style="margin-top:8px">Paiements hors plateforme : ${f.extra.map(x=>`${esc(fd(x.date))}, ${eur2(x.montant)} par ${esc(x.mode.toLowerCase())}`).join(' ; ')}</p>`:''}
+  <form id="extraf" data-id="${r.id}" class="card" style="margin-top:12px;padding:14px"><b>Enregistrer un paiement reçu hors de la plateforme</b><div class="f2" style="margin-top:8px"><div><label for="xdate">Date</label><input id="xdate" type="date" value="${iso}"></div><div><label for="xmont">Montant (€)</label><input id="xmont" type="number" min="0" step="0.01"></div><div><label for="xmode">Mode</label><select id="xmode">${['Chèque','Espèces','Virement','Autre'].map(m=>`<option>${m}</option>`).join('')}</select></div><div><label for="xnote">Note</label><input id="xnote" placeholder="N° de chèque, remarque…"></div></div><button style="margin-top:10px">Enregistrer le paiement</button></form>
+  <label for="rmsg" style="margin-top:12px">Message à la famille</label><input id="rmsg" value="${esc(r.msg||'')}">
+  <div class="row" style="margin-top:14px">${r.type!=='autre'?`<button data-act="doc" data-id="${f.id}" data-doc="${r.type}">Aperçu du document</button>`:''}<button class="pri" data-act="reqdec" data-v="Validée" data-id="${r.id}">Valider et mettre à disposition</button><button data-act="reqdec" data-v="Refusée" data-id="${r.id}">Refuser</button></div></div>`;
+  if(!dlg.open) dlg.showModal();
+}
+function tblFam(list){
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Famille</th><th>Élèves</th><th>Reçue</th><th>Étape</th><th></th></tr></thead><tbody>${list.map(f=>`<tr><td><b>Famille ${esc(f.nom)}</b></td><td>${f.enfants.map(e=>esc(e.prenom)+' · '+esc(e.demandee.split(' - ')[0])).join('<br>')}</td><td>${esc(f.recu)}</td><td><span class="chip ${chipFor(f.statut)}">${f.statut}</span></td><td><button data-act="open" data-id="${f.id}">Ouvrir</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function openFam(id){
+  const f=families.find(x=>x.id===id), c=calc(f), fin=finalAmount(f);
+  dlgBody.innerHTML=`<div style="padding:22px"><div class="row" style="justify-content:space-between"><h2>Famille ${esc(f.nom)} <span class="chip ${chipFor(f.statut)}">${f.statut}</span></h2><button class="ghost" data-act="close" aria-label="Fermer">✕</button></div>
+  <p class="small">Père : ${esc(f.pere)} ${esc(f.nom)} · Mère : ${esc(f.mere)} · ${esc(f.email)} · ${esc(f.tel)}</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Élève</th><th>Classe demandée</th><th>Né(e) le</th><th>Enseignant</th></tr></thead><tbody>${f.enfants.map(e=>`<tr><td>${esc(e.prenom)} ${esc(e.nom)}</td><td>${esc(e.demandee)}</td><td>${new Date(e.ne+'T12:00').toLocaleDateString('fr-FR')}${e.heure?' à '+esc(e.heure):''}</td><td>${PROFS[e.demandee]}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small">Règlement intérieur : ${f.regs?.interieur!==false?'accepté ✓':'non accepté'}${f.car?` · Règlement du car : ${f.regs?.car!==false?'accepté ✓':'non accepté'}`:''}</p>
+  <h3 style="margin-top:16px">Personnes autorisées et urgence</h3><p class="small">${(f.recup||[]).length?f.recup.map(r=>`${esc(r.prenom)} ${esc(r.nom)} (${esc(r.lien)}, ${esc(r.tel)})`).join(' ; '):'Aucune personne indiquée.'}${f.urg?.nom?`<br>Urgence : ${esc(f.urg.nom)} (${esc(f.urg.lien)}, ${esc(f.urg.tel)})`:''}</p>
+  <h3 style="margin-top:16px">Santé</h3><p class="small">${f.enfants.map(e=>{const s=e.sante||{};return `<b>${esc(e.prenom)}</b> : allergies ${esc(s.allergies||'non indiquées')}${s.regime?', '+esc(s.regime.toLowerCase()):''}${s.pai==='Oui'?', <span class="chip r">PAI</span>':''}${s.traitement?', traitement : '+esc(s.traitement):''}${s.vaccins?', vaccins à jour : '+esc(s.vaccins.toLowerCase()):''}`}).join('<br>')}</p>
+  <h3 style="margin-top:16px">Pièces du dossier</h3>${f.pieces.map((p,k)=>`<div class="check" style="padding:4px 0"><input type="checkbox" id="pc${k}" data-piece="${k}" data-id="${f.id}" ${p.recu?'checked':''}><label for="pc${k}">${esc(p.nom)} ${p.recu?'':'<span class="chip r">manquante</span>'}</label></div>`).join('')}
+  <h3 style="margin-top:16px">Montant</h3>
+  <table>${trow('Scolarité'+(f.tarif?' (tarif personnalisé)':''),eur(c.scol))}${trow('Cantine',eur(c.cantine))}${c.car?trow('Car',eur(c.car)):''}${c.gard?trow('Garderie / étude',eur(c.gard)):''}${trow('Tarif calculé',eur(c.total),1)}${f.bourse?trow('Bourse : '+f.bourse.statut,f.bourse.statut==='Accordée'?'− '+eur(f.bourse.accorde):'—'):''}</table>
+  <label for="mfinal" style="margin-top:10px">Montant final de l’année, confirmé à la famille (€)</label><input id="mfinal" data-id="${f.id}" type="number" min="0" value="${Math.round(fin)}">
+  <h3 style="margin-top:16px">Échanges avec la famille</h3>
+  ${f.echanges.map(m=>`<div class="msg ${m.from==='ecole'?'me':''}"><small>${m.from==='ecole'?'Secrétariat':'Famille'} · ${esc(m.t)}</small>${esc(m.text)}</div>`).join('')||'<p class="mute small">Aucun échange.</p>'}
+  <form id="askf" data-id="${f.id}" style="margin-top:8px"><label for="asktxt">Poser une question ou demander une pièce</label><textarea id="asktxt" rows="2"></textarea><div class="check"><input type="checkbox" id="askmiss"><label for="askmiss">Marquer le dossier « pièce manquante »</label></div><button>Envoyer à la famille</button></form>
+  <div class="row" style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px"><button class="pri" data-act="validate" data-id="${f.id}">Valider l’inscription au montant final</button><button data-act="doc" data-id="${f.id}" data-doc="contrat">Contrat</button>${f.enfants.map((e,j)=>`<button data-act="doc" data-id="${f.id}" data-doc="certif" data-k="${j}">Certificat · ${esc(e.prenom)}</button>`).join('')}</div>
+  <label for="stat" style="margin-top:12px">Ou changer l’étape à la main</label><select id="stat" data-id="${f.id}">${STATUTS_ALL.map(s=>`<option ${s===f.statut?'selected':''}>${s}</option>`).join('')}</select></div>`;
+  if(!dlg.open) dlg.showModal();
+}
+function openBourse(id){
+  const f=families.find(x=>x.id===id), b=f.bourse, c=calc(f), r=b.rep, tot=bfTotal(b), foyer=num(r.foyer)||(2+f.enfants.length);
+  const log=num(r.loyer)+num(r.charges), base=c.scol+c.cantine, prop=num(r.propose);
+  const ind=[['Revenus annuels du foyer',eur(tot)],['Revenu par personne et par mois',eur(tot/12/foyer)],['Reste après logement, par personne et par mois',eur((tot-log)/12/foyer)],['Quotient familial CAF',r.qf?esc(r.qf):'—'],['Tarif scolarité + cantine',eur(base)],['Montant proposé par la famille',prop?eur(prop):'—']];
+  dlgBody.innerHTML=`<div style="padding:22px"><div class="row" style="justify-content:space-between"><h2>Réduction · famille ${esc(f.nom)} <span class="chip a">${b.statut}</span></h2><button class="ghost" data-act="close" aria-label="Fermer">✕</button></div>
+  <p class="small">${f.enfants.filter((e,i)=>b.kids[i]!==false).map(e=>esc(e.prenom)+' ('+esc(e.demandee.split(' - ')[0])+')').join(', ')} · ${foyer} personnes au foyer${r.handicap?' · personne handicapée au foyer':''}</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:10px 0">${ind.map(([l,v])=>`<div class="card" style="padding:12px"><div class="small mute">${l}</div><b style="font-size:20px">${v}</b></div>`).join('')}</div>
+  <h3>Détail des revenus</h3><table class="vt">${b.rev.filter(x=>Object.values(x).some(v=>String(v).trim())).map(x=>trow([`${x.prenom||''} ${x.nom||''}`.trim(),x.lien,x.fonction,x.employeur].filter(Boolean).map(esc).join(' · ')||'Salarié du foyer',eur(num(x.salaire)))).join('')}${BF_OTHER.filter(([k])=>num(r[k])).map(([k,l])=>trow(l,eur(num(r[k])))).join('')}</table>
+  <h3 style="margin-top:12px">Logement</h3><p class="small">${esc(r.logement||'Statut non indiqué')}${r.pieces?` · ${esc(r.pieces)} pièces`:''}${r.depuis?` depuis ${esc(r.depuis)}`:''} · loyer ${eur(num(r.loyer))} + charges ${eur(num(r.charges))} par an</p>
+  ${b.autres.filter(a=>a.prenom||a.etab).length?`<p class="small">Autres écoles : ${b.autres.filter(a=>a.prenom||a.etab).map(a=>`${esc(a.prenom)}, ${esc(a.etab)}, ${eur(num(a.tarif))} × ${esc(a.mois)} mois`).join(' ; ')}</p>`:''}
+  ${r.explication?`<p class="small"><b>Explication de la famille :</b> ${esc(r.explication)}</p>`:''}
+  <p class="small">Pièces déposées : ${b.pieces.map(esc).join(', ')||'aucune'} · Attestation sur l’honneur signée par ${esc(b.sig)}</p>
+  <div class="f2" style="margin-top:12px"><div><label for="bacc">Réduction accordée sur la scolarité (€)</label><input id="bacc" type="number" min="0" max="${c.scol}" value="${b.accorde??Math.min(c.scol,Math.max(0,prop?base-prop:0))}"></div><div><label for="bnote">Message à la famille</label><input id="bnote" value="${esc(b.note||'')}"></div></div>
+  <div class="row" style="margin-top:14px"><button class="pri" data-act="bdec" data-v="Accordée" data-id="${f.id}">Accorder</button><button data-act="bdec" data-v="À compléter" data-id="${f.id}">Demander un complément</button><button data-act="bdec" data-v="Refusée" data-id="${f.id}">Refuser</button></div>
+  <p class="small mute">La réduction porte sur la scolarité seulement, jamais sur la cantine ni sur le car. Elle s’applique au montant final et à l’échéancier de la famille.</p></div>`;
+  if(!dlg.open) dlg.showModal();
+}
+/* Simulation de la page de paiement en ligne : aucun numéro de carte n'est demandé dans la maquette */
+function payDialog(kind){
+  S.payKind=kind;const c=calc(draft),sc=echeances(c.total,draft.nb,5);
+  const amount=kind==='fee'?eur(c.now):eur2(sc[0]?.v||0)+' / mois';
+  dlgBody.innerHTML=`<div style="padding:24px"><div class="row" style="justify-content:space-between"><h2>Paiement sécurisé</h2><button class="ghost" data-act="close" aria-label="Fermer">✕</button></div>
+  <p class="mute small">${kind==='fee'?'Frais d’inscription 2027/28':'Enregistrement de la carte pour les échéances'} · École Pardess Hannah</p>
+  <div class="stat" style="margin:10px 0 16px">${amount}</div>
+  <div class="card" style="background:var(--amber2);border:0"><b>Simulation</b><p class="small" style="margin:6px 0 0">Dans la vraie plateforme, cette fenêtre est la page sécurisée du prestataire de paiement (par exemple Stripe ou le service de la banque). Le parent y tape sa carte et valide avec le code reçu sur son téléphone. Le numéro de carte ne passe jamais par Pardess.</p></div>
+  <div class="row" style="margin-top:16px"><button class="pri" data-act="paid">Simuler un paiement réussi</button><button data-act="close">Annuler</button></div></div>`;
+  if(!dlg.open) dlg.showModal();
+}
+function sched(f){const tot=finalAmount(f);return echeances(tot,f.nb,f.day||5).map((s,i)=>({m:s.d,v:s.v,st:i<f.paye?'Encaissé':(i===f.paye&&f.rejet?'Rejeté':'À venir')}));}
+const SCHOOL={tel:'01.42.31.02.24 / 01.42.31.02.15',mail:'secretariat.pardess@gmail.com',chef:'Mme Eve MIMOUN'};
+function doc(id,kind,k){
+  const f=families.find(x=>x.id===id), c=calc(f), today=new Date().toLocaleDateString('fr-FR');
+  const official=S.role!=='parent'||STATUTS.indexOf(f.statut)>=3||kind in DOCT;
+  const adrF=[f.adresse,[f.cp,f.ville].filter(Boolean).join(' ')].filter(Boolean).join(' '), kl=l=>l.map(e=>`${esc((e.nom||'').toUpperCase())} ${esc(e.prenom)} (${esc(e.demandee)})`).join(', ');
+  const head=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:28px"><div style="display:flex;gap:14px;align-items:center"><img src="logo.webp" alt="Logo Pardess Hannah" style="width:92px;height:auto"><div class="lh">Complexe scolaire Pardess Hannah<br><i>Crèche – Maternelle – Primaire – Collège</i><br>32, Rue Victor Basch<br>92120 Montrouge<br>Tel : ${SCHOOL.tel}<br>Email : ${SCHOOL.mail}</div></div><div style="font:700 64px/1 'Frank Ruhl Libre',serif;color:#c8c8c8" aria-label="Baroukh Hachem">בה</div></div>`;
+  const fait=`<div style="text-align:end;margin-top:36px;line-height:2">Fait à MONTROUGE,<br>le ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}<br>Chef d’établissement<br>${SCHOOL.chef}${official?`<br><img src="stamp.webp" alt="Cachet de l’école" style="width:150px;margin-top:6px">`:''}</div>`;
+  let d='';
+  if(kind==='certif'){const e=f.enfants[k],F=e.sexe==='F',adr=[f.adresse,[f.cp,f.ville].filter(Boolean).join(' ')].filter(Boolean).join(' ');d=`<h2 class="ctitle">CERTIFICAT DE SCOLARITE</h2>
+   <p style="text-align:justify">Je soussignée, ${SCHOOL.chef}, chef d’établissement – Ecole maternelle et élémentaire privée Pardess Hannah, certifie que</p>
+   <p style="text-align:center;font-weight:700;margin:28px 0">${esc((e.nom||'').toUpperCase())} ${esc(e.prenom)} ${F?'Née':'Né'} le ${new Date(e.ne+'T12:00').toLocaleDateString('fr-FR')}</p>
+   ${adr?`<p style="text-align:center">Demeurant au ${esc(adr)}</p>`:''}
+   <p style="margin-top:28px">Est bien ${F?'inscrite':'inscrit'} dans notre établissement pour l’année scolaire <b>2027-2028</b>.</p>
+   <p style="margin-top:28px">Pour faire valoir ce que de droit,</p>`;}
+  if(kind==='contrat'||kind==='facture'){d=`<h2>${kind==='contrat'?'Contrat de scolarité 2027/2028':'Facture annuelle 2027/2028'}</h2><p>Famille <b>${esc(f.nom)}</b> · ${esc(f.pere)} et ${esc(f.mere)} ${esc(f.nom)}</p>
+   <table><thead><tr><th>Désignation</th><th style="text-align:end">Montant</th></tr></thead><tbody>
+   <tr><td>Scolarité (${f.enfants.map(e=>esc(e.prenom)+', '+esc(e.demandee.split(' - ')[0])).join(' ; ')})</td><td style="text-align:end">${eur(c.scol)}</td></tr>
+   <tr><td>Cantine</td><td style="text-align:end">${eur(c.cantine)}</td></tr>
+   ${c.secuEtale&&c.secu?`<tr><td>Frais de sécurité (étalés sur l’année)</td><td style="text-align:end">${eur(c.secu)}</td></tr>`:''}
+   ${c.car?`<tr><td>Transport scolaire</td><td style="text-align:end">${eur(c.car)}</td></tr>`:''}${c.gard?`<tr><td>Garderie / étude</td><td style="text-align:end">${eur(c.gard)}</td></tr>`:''}
+   ${finalAmount(f)!==c.total?`<tr><td>${f.bourse?.statut==='Accordée'?'Réduction accordée sur la scolarité':'Ajustement accordé par l’école'}</td><td style="text-align:end">− ${eur(c.total-finalAmount(f))}</td></tr>`:''}
+   <tr><td><b>Total annuel</b></td><td style="text-align:end"><b>${eur(finalAmount(f))}</b></td></tr>${c.secu&&!c.secuEtale?`<tr><td class="small">Réglés à part, à l’inscription : frais d’inscription et frais de sécurité</td><td style="text-align:end">${eur(c.now)}</td></tr>`:''}</tbody></table>
+   ${kind==='contrat'?`<h3 style="margin-top:18px">Échéancier · ${f.mode.toLowerCase()}</h3><table><tbody>${sched(f).map(s=>`<tr><td>${s.m}</td><td style="text-align:end">${eur(s.v)}</td></tr>`).join('')}</tbody></table><p style="font-size:13px;margin-top:12px">Chèque de caution : ${eur(c.caution)}. Préavis d’un mois en cas de départ en cours d’année. Aucun élève ne sera admis à la rentrée si l’année précédente n’est pas soldée.</p><div class="row" style="justify-content:space-between;margin-top:30px"><span>Signature du père</span><span>Signature de la mère</span><span>La Direction</span></div>`:''}`;}
+  if(kind==='releve'||kind==='apayer'){const sc=sched(f),l=kind==='releve'?sc:sc.filter(s=>s.st!=='Encaissé'),paid=paidOf(f);
+   d=`<h2>${kind==='releve'?'Relevé de paiements 2027/2028':'Facture à payer 2027/2028'}</h2><p>Famille <b>${esc(f.nom)}</b> · ${esc(f.mode)}</p>
+   <table><thead><tr><th>Échéance</th><th>Montant</th><th>État</th></tr></thead><tbody>${l.map(s=>`<tr><td>${s.m}</td><td>${eur2(s.v)}</td><td>${s.st==='Encaissé'?'Payé':s.st==='Rejeté'?'Impayé (rejet)':'À payer'}</td></tr>`).join('')}${(f.extra||[]).map(x=>`<tr><td>${esc(fd(x.date))} · paiement reçu par ${esc(x.mode.toLowerCase())}${x.note?' ('+esc(x.note)+')':''}</td><td>${eur2(x.montant)}</td><td>Payé</td></tr>`).join('')}</tbody></table>
+   <table style="margin-top:12px"><tbody><tr><td>Total de l’année</td><td style="text-align:end">${eur(finalAmount(f))}</td></tr><tr><td>Déjà payé</td><td style="text-align:end">${eur2(paid)}</td></tr><tr><td><b>Reste à payer</b></td><td style="text-align:end"><b>${eur2(finalAmount(f)-paid)}</b></td></tr></tbody></table>`;}
+  if(kind==='attpaie') d=`<h2 class="ctitle">ATTESTATION DE PAIEMENT</h2><p style="text-align:justify">Je soussignée, ${SCHOOL.chef}, chef d’établissement – Ecole maternelle et élémentaire privée Pardess Hannah, atteste que la famille <b>${esc(f.nom)}</b>${adrF?', demeurant au '+esc(adrF):''}, a réglé à ce jour la somme de <b>${eur2(paidOf(f))}</b> au titre de l’année scolaire <b>2027-2028</b>, pour : ${kl(f.enfants)}.</p><p style="margin-top:24px">Pour faire valoir ce que de droit,</p>`;
+  if(kind==='garde'){const km=f.enfants.filter(e=>MATER(e.demandee)&&(e.gard??f.garderie));d=`<h2 class="ctitle">ATTESTATION DE FRAIS DE GARDE</h2>${km.length?`<p style="text-align:justify">Je soussignée, ${SCHOOL.chef}, chef d’établissement – Ecole maternelle et élémentaire privée Pardess Hannah, atteste que ${kl(km)} ${km.length>1?'sont inscrits':'est inscrit(e)'} à la garderie de l’école pour l’année scolaire <b>2027-2028</b>.</p><p>Montant des frais de garderie de l’année : <b>${eur(TARIF.garderie*km.length)}</b>.</p><p style="margin-top:24px">Pour faire valoir ce que de droit,</p>`:`<p>Aucun enfant de cette famille n’est inscrit à la garderie : l’école doit vérifier la demande avant de la valider.</p>`}`;}
+  if(kind==='radiation') d=`<h2 class="ctitle">CERTIFICAT DE RADIATION</h2><p style="text-align:justify">Je soussignée, ${SCHOOL.chef}, chef d’établissement – Ecole maternelle et élémentaire privée Pardess Hannah, certifie que ${kl(f.enfants)} ${f.enfants.length>1?'ont été radiés':'a été radié(e)'} des effectifs de notre établissement à la date du ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}.</p><p style="margin-top:24px">Pour faire valoir ce que de droit,</p>`;
+  if(kind==='contrat') d=d.replace('<span>La Direction</span>','<span>Chef d’établissement</span>');
+  dlgBody.innerHTML=`<div class="row" style="justify-content:space-between;padding:12px 16px"><span class="small mute">Aperçu · la vraie plateforme produira ce document en PDF</span><button class="ghost" data-act="close" aria-label="Fermer">✕</button></div><div class="doc" style="position:relative">${official?'':`<div class="provi">Document provisoire : inscription pas encore validée par l’école</div>`}${head}${d}${fait}</div>`;
+  if(!dlg.open) dlg.showModal();
+}
+
+/* ---------- COMPTABILITÉ ---------- */
+function vCompta(){
+  const rows=families.map(f=>{const sc=sched(f),c={total:finalAmount(f)};return {f,c,enc:paidOf(f)}});
+  const prev=rows.reduce((s,r)=>s+r.c.total,0), enc=rows.reduce((s,r)=>s+r.enc,0), rej=rows.filter(r=>r.f.rejet);
+  const f=families.find(x=>x.id===S.cfam);
+  return `<h1>Comptabilité</h1><p class="mute">Échéanciers des familles · montants encaissés fictifs</p>
+  <div class="grid"><div class="card"><div class="mute small">Prévu sur l’année</div><div class="stat">${eur(prev)}</div></div><div class="card"><div class="mute small">Encaissé à ce jour</div><div class="stat">${eur(enc)}</div><div class="bar" style="width:${enc/prev*100}%;margin-top:10px"></div></div><div class="card"><div class="mute small">Prélèvements rejetés</div><div class="stat" style="color:var(--red)">${rej.length}</div>${rej.map(r=>`<span class="chip r">Famille ${esc(r.f.nom)}</span>`).join(' ')}</div></div>
+  <h2 style="margin-top:28px">Familles</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Famille</th><th>Mode</th><th>Total annuel</th><th>Encaissé</th><th>Reste</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.f.nom)}</b> ${r.f.rejet?'<span class="chip r">rejet</span>':''}</td><td>${r.f.mode} · ${r.f.nb}×</td><td>${eur(r.c.total)}</td><td>${eur(r.enc)}</td><td>${eur(r.c.total-r.enc)}</td><td><button data-act="cfam" data-id="${r.f.id}" aria-pressed="${r.f.id===S.cfam}">Échéancier</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="card" style="margin-top:20px"><div class="row" style="justify-content:space-between"><h2>Échéancier · famille ${esc(f.nom)}</h2><div class="row"><button data-act="pay">Marquer la prochaine échéance encaissée</button>${f.rejet?'<button class="pri" data-act="relance">Relancer la famille</button>':''}</div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${sched(f).map(s=>`<div style="border:1px solid var(--line);border-radius:12px;padding:10px"><div class="small mute">${s.m}</div><b>${eur(s.v)}</b><br><span class="chip ${s.st==='Encaissé'?'':s.st==='Rejeté'?'r':'g'}">${s.st}</span></div>`).join('')}</div>
+  <p id="relmsg" class="small" style="margin-top:10px">${S.relance?`Relance préparée pour la famille ${esc(f.nom)} (${esc(f.email)}). Dans la vraie plateforme, elle part par e-mail et SMS avec un lien de paiement.`:''}</p></div>`;
+}
+
+/* ---------- ENSEIGNANT ---------- */
+function vProf(){
+  const cls=S.pcls, fams=families.filter(f=>f.enfants.some(e=>e.demandee===cls));
+  return `<div class="card" style="background:var(--amber2);border:0;padding:12px 16px;margin-bottom:16px"><div class="row" style="justify-content:space-between"><span class="small"><b>Démo uniquement :</b> dans la vraie plateforme, chaque enseignante a son propre compte et ne voit que sa classe. Ce menu sert seulement à essayer d’autres comptes.</span><div style="width:min(100%,300px)"><label for="pcls" class="small">Se connecter en tant que</label><select id="pcls">${CLASSES.map(c=>`<option value="${c}" ${c===cls?'selected':''}>${PROFS[c]} · ${c}</option>`).join('')}</select></div></div></div>
+  <h1>${PROFS[cls]}</h1><p class="mute">Classe de ${esc(cls)} · ${fams.length} famille(s). Vous n’avez accès qu’aux parents de votre classe.</p>
+  <div class="side" style="margin-top:16px"><div><h3>Familles de la classe (${fams.length})</h3><div class="list">
+    <button data-act="pto" data-v="all" aria-pressed="${S.pto==='all'}"><b>Toute la classe</b><br><span class="small mute">message groupé</span></button>
+    ${fams.map(f=>`<button data-act="pto" data-v="${f.id}" aria-pressed="${S.pto==f.id}"><b>Famille ${esc(f.nom)}</b><br><span class="small mute">${f.enfants.filter(e=>e.demandee===cls).map(e=>esc(e.prenom)+(e.sante?.allergies&&!/^aucun/i.test(e.sante.allergies)?' · allergie : '+esc(e.sante.allergies):'')+(e.sante?.pai==='Oui'?' · PAI':'')).join(', ')}</span></button>`).join('')}
+    ${fams.length?'':'<p class="mute small">Aucun élève inscrit dans cette classe pour l’instant.</p>'}</div></div>
+  <div class="card"><h2>${S.pto==='all'?'Message à toute la classe':'Conversation avec la famille '+esc(families.find(f=>f.id==S.pto)?.nom)}</h2>
+    <div>${thread(cls,S.pto==='all'?null:+S.pto,'prof')}</div>
+    <form id="tmsg" style="margin-top:12px"><label for="ttxt">${S.pto==='all'?`Message groupé : envoyé aux ${fams.length} famille(s) de la classe`:'Message individuel : seule cette famille le reçoit'}</label><textarea id="ttxt" rows="3"></textarea><button class="pri" style="margin-top:8px">Envoyer</button></form></div></div>`;
+}
+
+function render(){
+  document.querySelectorAll('#roles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===S.role));
+  if(S.role!=='parent') document.getElementById('app').dir=document.getElementById('dlg').dir='ltr';
+  app.innerHTML=S.role==='parent'?vParent():S.role==='direction'?vDirection():S.role==='compta'?vCompta():vProf();
+}
+
+/* ---------- ÉVÉNEMENTS ---------- */
+const now=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function saveStep(){
+  const q=s=>document.getElementById(s);
+  if(q('accept')) draft.accept=q('accept').checked;
+  if(q('situation')) draft.situation=q('situation').value;
+  if(q('lookup')) draft.lookup=q('lookup').value;
+  if(q('regCar')) draft.regCar=q('regCar').checked;
+  if(q('reglement')){draft.reglement=q('reglement').checked;draft.sigP=q('sigP').value;draft.sigM=q('sigM').value;}
+}
+/* Vérifie toutes les étapes à partir des données saisies : renvoie les étapes incomplètes */
+function missing(){
+  const st=T.st[S.lang==='he'?1:0], out=[], need=p=>Object.keys(REQ).filter(k=>REQ[k]&&k.startsWith(p)).map(k=>k.slice(p.length)), v=x=>String(x??'').trim();
+  const P=need('pere.'), M=need('mere.'), K=need('enfant.'), SA=need('sante.');
+  const kids=draft.enfants.filter(k=>k.inscrit!==false);
+  if(!draft.type||!draft.accept) out.push(0);
+  if((REQ.situation&&!draft.situation)||P.some(k=>!v(draft.pere[k]))||M.some(k=>!v(draft.mere[k]))) out.push(1);
+  if(!kids.length||kids.some(k=>K.some(f=>!v(k[f])))) out.push(2);
+  if(['soins','sortie','photos'].some(k=>draft[k]===null)||(REQ.recup&&!draft.recup.some(r=>v(r.nom)&&v(r.tel)))||(REQ.urgence&&!(v(draft.urg.nom)&&v(draft.urg.tel)))||kids.some(k=>SA.some(f=>!v((k.sante||{})[f])))||(REQ['piece.assurance']&&!draft.assur)) out.push(3);
+  if(!(draft.fee||draft.feePaid)||(draft.mode==='Carte bancaire'&&!draft.cardSaved)||!draft.reglement||(kids.some(k=>k.car)&&!draft.regCar)||!draft.sigP.trim()||!draft.sigM.trim()) out.push(4);
+  return out.map(i=>[i,st[i]]);
+}
+function findFamily(){
+  const a=ANCIENS[(draft.lookup||'').trim().toLowerCase()];
+  if(!a){S.found=false;return}
+  S.found=true;
+  /* Seules les informations stables sont reprises : noms et prénoms. Coordonnées, professions, situation familiale et options peuvent changer : les parents les saisissent. */
+  Object.assign(draft,{reinsc:true,tarif:a.tarif,tarifNote:a.tarifNote,pere:{nom:a.pere.nom,prenom:a.pere.prenom},mere:{nomjf:a.mere.nomjf,prenom:a.mere.prenom},situation:'',car:null,garderie:null});
+  draft.enfants=a.enfants.map(k=>{const n=NEXT(k.actuelle);return {...k,etab:'École Pardess Hannah',demandee:n,auto:!!n,inscrit:!!n,ancien:true}});
+}
+function readImport(file){
+  S.impErr='';S.imp=null;S.impDone=false;
+  const go=()=>{const rd=new FileReader();rd.onload=()=>{try{const wb=XLSX.read(rd.result,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});S.imp=importRows(rows);if(!S.imp.nResp)S.impErr='Aucune réponse reconnue : le fichier doit être l’export des réponses du formulaire d’inscription.'}catch(err){S.impErr='Ce fichier n’a pas pu être lu.'}render();document.getElementById('p-import')?.scrollIntoView()};rd.readAsArrayBuffer(file)};
+  if(window.XLSX)return go();
+  const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=go;sc.onerror=()=>{S.impErr='La lecture des fichiers Excel n’a pas pu se charger.';render()};document.head.appendChild(sc);
+}
+document.getElementById('roles')?.addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.role=b.dataset.role;S.relance=false;render();document.getElementById('pzone').scrollIntoView({block:'start'})}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){S[b.dataset.tab]=b.dataset.v;render();return}
+  if(b.dataset.yn){draft[b.dataset.yn]=b.dataset.v==='1';render();return}
+  const a=b.dataset.act;if(!a)return;
+  if(a==='lang'){S.lang=S.lang==='fr'?'he':'fr';render()}
+  if(a==='prev'){saveStep();S.step--;render();document.getElementById('pzone').scrollIntoView({block:'start'})}
+  if(a==='goto'){saveStep();S.step=+b.dataset.i;render();document.getElementById('pzone').scrollIntoView({block:'start'})}
+  if(a==='type'){saveStep();draft.type=b.dataset.v;if(b.dataset.v==='new'){Object.assign(draft,{reinsc:false,tarif:null,tarifNote:'',pere:{},mere:{},enfants:[{}]});S.found=null}render()}
+  if(a==='nb'){saveStep();draft.nb=b.dataset.v==='other'?9:+b.dataset.v;render()}
+  if(a==='day'){saveStep();draft.day=+b.dataset.v;render()}
+  if(a==='pay'){saveStep();payDialog(b.dataset.v)}
+  if(a==='paid'){if(S.payKind==='fee'){draft.feePaid=true;draft.fee='cb'}else draft.cardSaved=true;dlg.close();render()}
+  if(a==='bfadd'){S.bf[b.dataset.k].push({});render()}
+  if(a==='bfdel'){S.bf[b.dataset.k].splice(+b.dataset.i,1);render();document.getElementById('bftotal')&&(document.getElementById('bftotal').textContent=eur(bfTotal(S.bf)))}
+  if(a==='ptab'){S.ptab=b.dataset.v;render();document.getElementById('pzone').scrollIntoView({block:'start'})}
+  if(a==='bopen')openBourse(+b.dataset.id);
+  if(a==='validate'){const f=families.find(x=>x.id===+b.dataset.id);log('Direction',`Inscription validée (famille ${f.nom})`);const v=+document.getElementById('mfinal').value;f.montantFinal=v;f.statut='Contrat à signer';f.pieces.forEach(p=>p.recu=true);f.echanges.push({from:'ecole',text:`Votre inscription est validée. Montant final de l’année : ${eur(v)}. Le contrat de scolarité est prêt à signer dans votre espace.`,t:now()});render();openFam(f.id)}
+  if(a==='bdec'){const f=families.find(x=>x.id===+b.dataset.id);log('Direction',`Bourse ${b.dataset.v.toLowerCase()} (famille ${f.nom})`);f.bourse.statut=b.dataset.v;f.bourse.note=document.getElementById('bnote').value;if(b.dataset.v==='Accordée'){f.bourse.accorde=+document.getElementById('bacc').value||0;f.montantFinal=null}f.echanges.push({from:'ecole',text:`Demande de bourse : ${b.dataset.v.toLowerCase()}.`+(b.dataset.v==='Accordée'?` Réduction de ${eur(f.bourse.accorde)}.`:'')+(f.bourse.note?' '+f.bourse.note:''),t:now()});dlg.close();render()}
+  if(a==='secu'){saveStep();draft.secuEtale=b.dataset.v==='1';draft.feePaid=false;render()}
+  if(a==='rcadd'){saveStep();draft.recup.push({});render()}
+  if(a==='rcdel'){saveStep();draft.recup.splice(+b.dataset.i,1);render()}
+  if(a==='reqopen')openReq(+b.dataset.id);
+  if(a==='reqdec'){const r=REQS.find(x=>x.id===+b.dataset.id),f=families.find(x=>x.id===r.fam);r.statut=b.dataset.v;r.msg=document.getElementById('rmsg').value;log('Secrétariat',`${DOCT[r.type][0]} ${r.statut==='Validée'?'validée':'refusée'} (famille ${f.nom})`);dlg.close();render()}
+  if(a==='impok'){for(const f of S.imp.fams){const rec={nom:f.pere.nom,pere:f.pere,mere:f.mere,enfants:f.enfants,tarif:null,tarifNote:''};for(const m of f.emails)ANCIENS[m]=rec}S.impDone=true;log('Direction',`Import Excel : ${S.imp.fams.length} familles, ${S.imp.nKids} enfants`);render()}
+  if(a==='relnow'){const n=families.filter(f=>(S.rel.dossier.on&&f.statut==='Pièce manquante')||(S.rel.impaye.on&&f.rejet)).length;S.relSent=`${n} relance(s) envoyée(s) par e-mail (simulation).`;log('Direction',`Relances envoyées à ${n} famille(s)`);render()}
+  if(a==='annee'){S.annee=true;log('Direction','Passage à l’année scolaire 2027/28');render()}
+  if(a==='fee'){saveStep();draft.fee=b.dataset.v;render()}
+  if(a==='find'){saveStep();findFamily();render()}
+  if(a==='addkid'){saveStep();draft.enfants.push({});render()}
+  if(a==='rmkid'){draft.enfants.splice(+b.dataset.i,1);render()}
+  if(a==='newform'){S.sent=false;S.step=0;S.found=null;draft={recup:[{}],urg:{},assur:false,day:5,fee:null,feePaid:false,cardSaved:false,type:null,lookup:null,reinsc:false,tarif:null,tarifNote:'',accept:false,pere:{},mere:{},situation:'Mariés',enfants:[{}],car:null,garderie:null,soins:null,sortie:null,photos:null,mode:'Prélèvement',nb:10,sigP:'',sigM:'',reglement:false};render()}
+  if(a==='ptalk'){S.ptalk=b.dataset.v;render()}
+  if(a==='pto'){S.pto=b.dataset.v==='all'?'all':+b.dataset.v;render()}
+  if(a==='open')openFam(+b.dataset.id);
+  if(a==='doc')doc(+b.dataset.id,b.dataset.doc,+b.dataset.k);
+  if(a==='close')dlg.close();
+  if(a==='cfam'){S.cfam=+b.dataset.id;S.relance=false;render()}
+  if(a==='pay'){const f=families.find(x=>x.id===S.cfam);if(f.paye<f.nb){f.paye++;f.rejet=false}render()}
+  if(a==='relance'){S.relance=true;render()}
+  if(a==='onde'){S.onde=true;render()}
+  if(a==='copycsv'){navigator.clipboard?.writeText(S.csv).then(()=>{b.textContent='Copié'},()=>{b.textContent='Copie impossible'})}
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.rec){const [i,k]=el.dataset.rec.split('.');draft.recup[+i][k]=el.value;return}
+  if(el.dataset.urg){draft.urg[el.dataset.urg]=el.value;return}
+  if(el.dataset.sante){const [i,k]=el.dataset.sante.split('.');const kd=draft.enfants[+i];kd.sante={...(kd.sante||{}),[k]:el.value};return}
+  if(el.dataset.bf){const ks=el.dataset.bf.split('.');let o=S.bf;for(const k of ks.slice(0,-1))o=o[k];o[ks.at(-1)]=el.value;const t=document.getElementById('bftotal');if(t)t.textContent=eur(bfTotal(S.bf));return}
+  if(el.dataset.path){const [o,k]=el.dataset.path.split('.');draft[o][k]=el.value}
+  if(el.dataset.kid!==undefined&&el.type!=='checkbox'){draft.enfants[+el.dataset.kid][el.dataset.k]=el.value}
+  if(el.id==='q'){S.q=el.value;const pos=el.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)}
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.bfkid!==undefined){S.bf.kids[+el.dataset.bfkid]=el.checked;return}
+  if(el.dataset.bfchk){const ks=el.dataset.bfchk.split('.');let o=S.bf;for(const k of ks.slice(0,-1))o=o[k];o[ks.at(-1)]=el.checked;if(el.dataset.bfchk==='rep.handicap')render();return}
+  if(el.dataset.bf&&el.tagName==='SELECT'){const ks=el.dataset.bf.split('.');let o=S.bf;for(const k of ks.slice(0,-1))o=o[k];o[ks.at(-1)]=el.value;return}
+  if(el.dataset.kid!==undefined){const k=draft.enfants[+el.dataset.kid];if(el.type==='checkbox'){saveStep();k.inscrit=el.checked;render();return}k[el.dataset.k]=el.value;if(el.dataset.k==='demandee')k.auto=false;if(el.dataset.k==='demandee'||el.dataset.k==='actuelle'){saveStep();render()}}
+  if(el.name==='mode'){saveStep();draft.mode=el.value;render()}
+  if(el.dataset.svc!==undefined){draft.enfants[+el.dataset.svc][el.dataset.k]=el.checked;saveStep();render()}
+  if(el.id==='nb'){saveStep();draft.nb=+el.value;render()}
+  if(el.id==='pcls'){S.pcls=el.value;S.pto='all';render()}
+  if(el.dataset.piece!==undefined){const f=families.find(x=>x.id===+el.dataset.id);f.pieces[+el.dataset.piece].recu=el.checked;openFam(f.id)}
+  if(el.id==='mfinal'){families.find(x=>x.id===+el.dataset.id).montantFinal=+el.value}
+  if(el.dataset.depot!==undefined&&el.files.length){const f=families.find(x=>x.id===ME);f.pieces[+el.dataset.depot].recu=true;f.echanges.push({from:'parent',text:'J’ai déposé : '+f.pieces[+el.dataset.depot].nom+'.',t:now()});if(f.pieces.every(p=>p.recu)&&f.statut==='Pièce manquante')f.statut='À étudier';render()}
+  if(el.id==='assur'&&el.files.length){saveStep();draft.assur=true;render()}
+  if(el.dataset.tarif){TARIF[el.dataset.tarif]=+el.value||0;log('Direction',`Tarif modifié : ${TARIF_L.find(x=>x[0]===el.dataset.tarif)[1]} = ${el.value} €`)}
+  if(el.dataset.req){REQ[el.dataset.req]=el.checked;log('Direction',`Champ « ${el.dataset.req} » ${el.checked?'obligatoire':'facultatif'}`)}
+  if(el.dataset.cap){CAP[el.dataset.cap]=+el.value||0;log('Direction',`Places en ${el.dataset.cap} : ${el.value}`);render()}
+  if(el.dataset.rel){S.rel[el.dataset.rel].on=el.checked;render()}
+  if(el.dataset.reljours){S.rel[el.dataset.reljours].jours=+el.value||1}
+  if(el.id==='impfile'&&el.files.length){readImport(el.files[0])}
+  if(el.id==='stat'){log('Direction',`Étape du dossier ${families.find(f=>f.id===+el.dataset.id).nom} : ${el.value}`);families.find(f=>f.id===+el.dataset.id).statut=el.value;render();openFam(+el.dataset.id)}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const id=e.target.id;
+  if(id==='form'){
+    saveStep();
+    if(S.step<4){S.step++;render();document.getElementById('pzone').scrollIntoView({block:'start'});return}
+    const m=missing();
+    if(m.length){document.getElementById('err').innerHTML=`<div class="chip r" style="white-space:normal;padding:10px 14px;margin-top:12px">${t('missing')} ${m.map(([i,s])=>`<button type="button" class="ghost" data-act="goto" data-i="${i}" style="min-height:36px;margin:4px">${i+1}. ${s}</button>`).join('')}</div>`;return}
+    const nom=draft.pere.nom||draft.enfants[0].nom||'Nouvelle famille';
+    const old=draft.reinsc?families.find(x=>x.email&&x.email.toLowerCase()===(draft.lookup||'').trim().toLowerCase()):null;if(old)families.splice(families.indexOf(old),1);
+    families.unshift({id:old?old.id:Date.now(),nom,pere:draft.pere.prenom||'',mere:draft.mere.prenom||'',email:draft.pere.email||'',tel:draft.pere.telp||'',adresse:draft.pere.adresse||'',cp:draft.pere.cp||'',ville:draft.pere.ville||'',enfants:draft.enfants.filter(k=>k.inscrit!==false).map(k=>({...k})),tarif:draft.tarif,reinsc:draft.reinsc,secuEtale:!!draft.secuEtale,car:draft.enfants.some(k=>k.inscrit!==false&&k.car),garderie:draft.enfants.some(k=>k.inscrit!==false&&k.gard),mode:draft.mode,nb:draft.nb,paye:0,rejet:false,statut:'À étudier',recu:'À l’instant'});S.sentMail=draft.pere.email||draft.mere.email;log('Famille '+nom,'Demande d’inscription envoyée');S.sentCar=draft.enfants.some(k=>k.inscrit!==false&&k.car);Object.assign(families[0],{paye:0,recup:draft.recup.filter(r=>r.nom),urg:{...draft.urg},rejet:false,regs:{interieur:true,car:S.sentCar},pieces:makePieces(families[0]),echanges:[],bourse:null,montantFinal:null,day:draft.day});
+    S.sent=true;render();
+  }
+  if(id==='dreq'){const ty=document.getElementById('dtype').value;REQS.unshift({id:Date.now(),fam:ME,type:ty,note:document.getElementById('dnote').value.trim(),statut:'En attente',date:'À l’instant'});log('Famille Cohen',`Demande de document : ${DOCT[ty][0]}`);render()}
+  if(id==='extraf'){const r=REQS.find(x=>x.id===+e.target.dataset.id),f=families.find(x=>x.id===r.fam),m=+document.getElementById('xmont').value;if(m>0){(f.extra=f.extra||[]).push({date:document.getElementById('xdate').value,montant:m,mode:document.getElementById('xmode').value,note:document.getElementById('xnote').value.trim()});log('Secrétariat',`Paiement hors plateforme de ${eur2(m)} enregistré (famille ${f.nom})`);render();openReq(r.id)}}
+  if(id==='dmsg'){const v=document.getElementById('dtxt').value.trim();if(v){families.find(x=>x.id===ME).echanges.push({from:'parent',text:v,t:now()});render()}}
+  if(id==='askf'){const f=families.find(x=>x.id===+e.target.dataset.id),v=document.getElementById('asktxt').value.trim();if(v){f.echanges.push({from:'ecole',text:v,t:now()});if(document.getElementById('askmiss').checked)f.statut='Pièce manquante';render();openFam(f.id)}}
+  if(id==='bform'){const f=families.find(x=>x.id===ME),b=S.bf;if(!b.att||!String(b.sig||'').trim()){document.getElementById('bferr').innerHTML='<p class="chip r" style="white-space:normal;padding:8px 12px">Merci de cocher l’attestation sur l’honneur et de signer.</p>';return}
+    f.bourse={...JSON.parse(JSON.stringify(b)),statut:'Reçue',recu:'À l’instant',pieces:BF_PIECES.filter((p,i)=>document.getElementById('bfp'+i).files.length).map(p=>p.split(' (')[0])};S.bf=null;render();document.getElementById('pzone').scrollIntoView({block:'start'})}
+  if(id==='pmsg'){const v=document.getElementById('ptxt').value.trim();if(v){msgs.push({cls:S.ptalk,to:ME,from:'parent',text:v,t:now()});render()}}
+  if(id==='tmsg'){const v=document.getElementById('ttxt').value.trim();if(v){msgs.push({cls:S.pcls,to:S.pto,from:'prof',text:v,t:now()});render()}}
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+render();
+}
+</script>
+
+<script>{const g=document.getElementById('gate');
+document.getElementById('sgate').addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();e.target.reset();document.getElementById('sgmsg').style.display='block'},true);
+document.getElementById('sdemo').addEventListener('click',()=>{document.body.classList.add('stf-in')});
+document.getElementById('sout').addEventListener('click',()=>{document.body.classList.remove('stf-in')});}</script>
+</body>
+</html>

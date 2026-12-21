@@ -46,14 +46,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .nv>li>a:hover,.nv a[aria-current],.dd.cur>a{color:var(--blue)}.nv>li>a:hover::after,.nv>li>a[aria-current]::after,.dd.cur>a::after{transform:scaleX(1)}
 .nv>li>a>i:first-child{display:none}.ch{font-size:11px;transition:transform .3s}
 .dd{position:relative}.dd:hover .ch,.dd:focus-within .ch{transform:rotate(180deg)}
-.mega{position:absolute;top:calc(100% + 6px);left:50%;width:600px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:14px;background:var(--card);border-radius:22px;box-shadow:0 24px 60px #0f1f4d33;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:.25s;z-index:5}
+.mega{position:absolute;top:calc(100% + 6px);left:50%;width:640px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:14px;background:var(--card);border-radius:22px;box-shadow:0 24px 60px #0f1f4d33;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:.25s;z-index:5}
 .mega.sm{width:300px;grid-template-columns:1fr}.mega.cm{width:560px}
 .mega::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .dd:hover .mega,.dd:focus-within .mega{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .mega a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;white-space:normal;transition:background .2s,transform .2s}.mega a:hover,.mega a[aria-current]{background:light-dark(#eef4ff,#1a2a5c);transform:translateX(3px)}
 .mega img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 4px 10px #0f1f4d26}
 .mega b{display:block;font:700 15px Montserrat,sans-serif;color:light-dark(var(--navy),#fff)}.mega small{font:500 13px Inter,sans-serif;color:var(--soft)}
-.mega .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--blue),var(--deep));color:#fff;font-size:16px}
+.mega .ico{--ic:#2563eb;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--ic) 13%,transparent);color:var(--ic);font-size:16px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic) 22%,transparent)}
 .mega .lk{color:var(--gold);margin-left:auto;font-size:13px}
 .mega .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .mega .row a{padding:8px 14px;border-radius:999px;background:light-dark(#f4f7fc,#13204a);font:600 14px Montserrat,sans-serif;color:var(--blue)}
@@ -63,9 +63,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 #menu{min-height:0;padding:0;display:none;border:0;width:46px;height:46px;border-radius:14px;background:light-dark(#eef4ff,#1a2a5c);color:var(--blue);font-size:20px;cursor:pointer}
 .nv-ov{position:fixed;inset:0;background:#0f1f4d80;backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s;z-index:40}.nv-ov.on{opacity:1;visibility:visible}
 body.lock{overflow:hidden}body.lock header{z-index:60}
-.btn.gold{position:relative;overflow:hidden;background:linear-gradient(135deg,#f6d77d,#e3b54a 55%,#d39a2c);color:#0f1f4d;font-weight:800;box-shadow:0 8px 22px #d39a2c66;animation:glow 2.6s ease-in-out infinite}
+.btn.gold{position:relative;overflow:hidden;background:linear-gradient(135deg,#f6d77d,#e3b54a 55%,#d39a2c);color:#0f1f4d;font-weight:800;box-shadow:0 6px 18px #b8862a40,inset 0 1px 0 #fff9,inset 0 -2px 0 #b8862a30;letter-spacing:.01em}
+.btn.gold:hover{box-shadow:0 12px 28px #b8862a55,inset 0 1px 0 #fff9}
+.btn .arr{display:grid;place-items:center;width:28px;height:28px;margin-right:-10px;border-radius:50%;background:#0f1f4d;color:#f6d77d;font-size:12px;transition:transform .25s}.btn:hover .arr{transform:translateX(3px)}
 @keyframes glow{0%,100%{box-shadow:0 8px 22px #d39a2c55,0 0 0 0 #e6c56f88}50%{box-shadow:0 8px 22px #d39a2c77,0 0 0 9px #e6c56f00}}
 header .btn.gold{min-height:48px;padding:0 20px}
+.btn.ep{min-height:48px;padding:0 20px 0 6px;gap:10px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;box-shadow:0 8px 22px #1e40af40,inset 0 1px 0 #ffffff30}
+.btn.ep .epi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6d77d,#d39a2c);color:#0f1f4d;font-size:14px;box-shadow:0 2px 6px #0003}
+.btn.ep:hover{transform:translateY(-2px);box-shadow:0 14px 30px #1e40af55}
 .btn.wa{background:#25d366;color:#fff}.btn.ln{border-color:var(--line);color:var(--blue)}
 @media(max-width:1200px){
  #menu{display:grid;place-items:center}
@@ -75,13 +80,15 @@ header .btn.gold{min-height:48px;padding:0 20px}
  .nv-top button{width:44px;height:44px;border-radius:50%;border:0;background:light-dark(#eef4ff,#1a2a5c);color:var(--blue);font-size:18px;cursor:pointer}
  .nv{flex-direction:column;align-items:stretch;gap:6px;white-space:normal}
  .nv>li>a{padding:13px;font-size:16px;background:light-dark(#f4f7fc,#13204a)}.nv>li>a::after{display:none}
- .nv>li>a>i:first-child{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--deep));color:#fff;font-size:15px}
+ .nv>li{--ic:#2563eb}.nv>li>a{gap:12px;background:light-dark(#fff,#13204a)!important;box-shadow:0 1px 0 var(--line),0 4px 14px #0f1f4d0d;border:1px solid var(--line)}
+ .nv>li>a>i:first-child{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--ic) 13%,transparent);color:var(--ic);font-size:16px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic) 22%,transparent)}
+ .mega a{padding:9px 10px}
  .ch{margin-left:auto}.dd.open .ch{transform:rotate(180deg)}
  .dd .mega,.dd:hover .mega,.dd:focus-within .mega{position:static;width:auto;opacity:1;visibility:visible;transform:none;left:auto;transition:none;box-shadow:none;padding:6px 0 0;grid-template-columns:1fr;display:none;background:none}
  .dd.open .mega{display:grid}.mega img{width:44px;height:44px}
  .nv-cta{display:grid;gap:10px;margin-top:auto}.nv-cta .btn{justify-content:center}
 }
-@media(max-width:600px){.logo{white-space:normal;font-size:14px;line-height:1.15}.logo small{font-size:12px}.logo img{width:42px;height:42px}header .wrap{gap:8px}.bar{display:none}header .btn.gold{min-height:42px;padding:0 12px;font-size:13px}header .btn.gold .rs,header .btn.gold i{display:none}.bh .wrap{padding:0 14px}}
+@media(max-width:600px){.logo{white-space:normal;font-size:14px;line-height:1.15}.logo small{font-size:12px}.logo img{width:42px;height:42px}header .wrap{gap:8px}.bar{display:none}header .btn.gold{min-height:42px;padding:0 12px;font-size:13px}.btn.ep{min-height:44px;padding:0 12px 0 4px;font-size:12.5px;gap:7px}.btn.ep .ept{white-space:normal;width:56px;line-height:1.1;text-align:left}.btn.ep .epi{width:32px;height:32px;font-size:12px}.bh .wrap{padding:0 14px}}
 .bar{background:light-dark(#eef6ff,#101c44);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;padding-block:12px;font-size:14px}
 .bar div{display:flex;align-items:center;gap:10px}.bar i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card);color:var(--blue);box-shadow:0 2px 8px #0001}
@@ -98,39 +105,38 @@ dialog#login::backdrop{background:#0f1f4d99;backdrop-filter:blur(3px)}
 #lf .btn{justify-content:center}.lg-msg{display:none;margin:0;padding:12px 14px;border-radius:12px;background:#fff7e0;color:#7a5a00;font-size:14px}.lg-msg.on{display:block}
 .lg-f{font-size:13px;color:var(--soft);text-align:center;margin:0}
 </style>
-<div class="bh"><div class="wrap"><button class="cnx" data-login><i class="fa-solid fa-user"></i>Espace parents · Connexion</button><span class="heb2" lang="he">ב״ה</span></div></div>
+<div class="bh"><div class="wrap"><span class="heb2" lang="he">ב״ה</span></div></div>
 <header>
  <div class="wrap">
   <a class="logo" href="index.html"><img src="img/logo-ecole.png" alt="Logo Pardess 'Hannah"><div>École Pardess 'Hannah<small>Montrouge</small></div></a>
   <nav id="nav" aria-label="Menu principal">
    <div class="nv-top"><span>Menu</span><button id="navx" aria-label="Fermer le menu"><i class="fa-solid fa-xmark"></i></button></div>
    <ul class="nv">
-    <li class="dd"><a href="index.html#niveaux" class="ddb"><i class="fa-solid fa-graduation-cap"></i>Scolarité<i class="fa-solid fa-chevron-down ch"></i></a>
+    <li class="dd" style="--ic:#2563eb"><a href="index.html#niveaux" class="ddb"><i class="fa-solid fa-graduation-cap"></i>Scolarité<i class="fa-solid fa-chevron-down ch"></i></a>
      <div class="mega">
       <a href="creches.html"><img src="img/creche1.jpg" alt=""><span><b>Les crèches</b><small>Montrouge · Sceaux · Issy</small></span></a>
-      <a href="gan.html"><img src="img/tilegan.jpg" alt=""><span><b>La maternelle</b><small>Du Pré-Gan au Gan 3</small></span></a>
-      <a href="primaire.html"><img src="img/prim1.jpg" alt=""><span><b>L'école primaire</b><small>Du CP au CM2</small></span></a>
+      <a href="gan.html"><img src="img/gan3.jpg" alt=""><span><b>La maternelle</b><small>80 élèves · 4 classes</small></span></a>
+      <a href="primaire.html"><img src="img/galerie/classe-27.jpg" alt=""><span><b>L'école primaire</b><small>Du CP au CM2</small></span></a>
       <a href="college.html"><img src="img/prim2.jpg" alt=""><span><b>Le Collège</b><small>Classe de 6e filles</small></span></a>
-      <div class="row"><a href="soutien.html">Soutien & activités</a><a href="transport.html">Lignes scolaires</a><a href="index.html#galerie">Vie scolaire</a></div>
+      <a href="soutien.html"><img src="img/neige-etude.jpg" alt=""><span><b>Soutien & activités</b><small>Aide aux devoirs, classe de neige</small></span></a>
+      <a href="transport.html"><img src="img/bus-sq.jpg" alt=""><span><b>Lignes scolaires</b><small>Le transport scolaire</small></span></a>
+      <a href="galerie.html"><img src="img/galerie/siddour-01.jpg" alt=""><span><b>Vie scolaire</b><small>La galerie photos</small></span></a>
      </div></li>
-    <li><a href="projet.html"><i class="fa-solid fa-lightbulb"></i>Projet pédagogique</a></li>
-    <li class="dd"><a href="#" class="ddb"><i class="fa-solid fa-user-group"></i>Espace parents<i class="fa-solid fa-chevron-down ch"></i></a>
+    <li style="--ic:#d39a2c"><a href="projet.html"><i class="fa-solid fa-lightbulb"></i>Projet pédagogique</a></li>
+    <li class="dd" style="--ic:#0f9f8f"><a href="#" class="ddb"><i class="fa-solid fa-user-group"></i>Espace parents<i class="fa-solid fa-chevron-down ch"></i></a>
      <div class="mega sm">
+      <a href="#" data-insc><span class="ico" style="--ic:#d39a2c"><i class="fa-solid fa-pen-to-square"></i></span><span><b>Inscription / Réinscription</b><small>Rentrée 2027-2028</small></span></a>
       <a href="#" data-login><span class="ico"><i class="fa-solid fa-calendar-days"></i></span><span><b>Calendrier scolaire</b><small>Accès parents</small></span><i class="fa-solid fa-lock lk"></i></a>
       <a href="#" data-login><span class="ico"><i class="fa-solid fa-pencil"></i></span><span><b>Fournitures scolaires</b><small>Accès parents</small></span><i class="fa-solid fa-lock lk"></i></a>
-      <a href="mams-club.html"><span class="ico" style="background:linear-gradient(135deg,#e6589b,#b8336f)"><i class="fa-solid fa-mug-hot"></i></span><span><b>M'ams Club</b><small>Le mercredi, pour les mamans</small></span></a>
-      <a href="#" data-login><span class="ico" style="background:linear-gradient(135deg,#e6c56f,#d39a2c)"><i class="fa-solid fa-right-to-bracket"></i></span><span><b>Se connecter</b><small>Espace personnel des parents</small></span></a>
+      <a href="mams-club.html"><span class="ico" style="--ic:#d6457f"><i class="fa-solid fa-mug-hot"></i></span><span><b>M'ams Club</b><small>Le mardi, pour les mamans</small></span></a>
+      <a href="#" data-login><span class="ico" style="--ic:#0f9f8f"><i class="fa-solid fa-right-to-bracket"></i></span><span><b>Se connecter</b><small>Espace personnel des parents</small></span></a>
      </div></li>
-    <li class="dd"><a href="https://loubavitch92sud.kehila.io/" class="ddb"><i class="fa-solid fa-star-of-david"></i>Communauté<i class="fa-solid fa-chevron-down ch"></i></a>
-     <div class="mega cm">
-      <div class="col"><h5>SERVICES DU BETH HABAD</h5><a href="https://loubavitch92sud.kehila.io/" target="_blank" rel="noopener">Mikvé</a><a href="https://loubavitch92sud.kehila.io/" target="_blank" rel="noopener">Vérification Tefilin et Mezouzot</a><a href="https://loubavitch92sud.kehila.io/" target="_blank" rel="noopener">Pose de votre Mezouza</a><a href="https://loubavitch92sud.kehila.io/" target="_blank" rel="noopener">Kaddich</a><a href="https://loubavitch92sud.kehila.io/" target="_blank" rel="noopener">Préparation à la Bar Mitsva</a></div>
-      <div class="col"><h5>ÉVÉNEMENTS ET ACTIVITÉS</h5><a href="https://loubavitch92sud.kehila.io/" target="_blank" rel="noopener">Cours et conférences de Torah</a><a href="https://loubavitch92sud.kehila.io/" target="_blank" rel="noopener">Nechei Habad (Dames)</a><a href="https://loubavitch92sud.kehila.io/" target="_blank" rel="noopener">Événements à l'affiche</a><a href="https://loubavitch92sud.kehila.io/" target="_blank" rel="noopener">Gan Israël</a></div>
-     </div></li>
-    <li><a href="index.html#contact"><i class="fa-solid fa-envelope"></i>Contact</a></li>
+    
+    <li style="--ic:#d6457f"><a href="index.html#contact" data-ask><i class="fa-solid fa-envelope"></i>Contact</a></li>
    </ul>
-   <div class="nv-cta"><a class="btn gold" href="#" data-insc><i class="fa-solid fa-pen-to-square"></i><span>Inscription<span class="rs"> / Réinscription</span></span></a><button class="btn p" data-login><i class="fa-solid fa-user"></i>Espace parents · Connexion</button><a class="btn wa" href="https://wa.me/33602102754?text=Bonjour%2C%20je%20souhaiterais%20avoir%20des%20informations%20sur%20l%27%C3%A9cole%20Pardess%20Hannah." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a><a class="btn ln" href="tel:+33142310224"><i class="fa-solid fa-phone"></i>01 42 31 02 24</a></div>
+   <div class="nv-cta"><a class="btn gold" href="#" data-insc><i class="fa-solid fa-pen-to-square"></i>Inscription / Réinscription</a><button class="btn p" data-login><i class="fa-solid fa-user-lock"></i>Espace parents</button><a class="btn wa" href="https://wa.me/33602102754?text=Bonjour%2C%20je%20souhaiterais%20avoir%20des%20informations%20sur%20l%27%C3%A9cole%20Pardess%20Hannah." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a><a class="btn ln" href="tel:+33142310224"><i class="fa-solid fa-phone"></i>01 42 31 02 24</a></div>
   </nav>
-  <div style="display:flex;gap:8px;align-items:center"><a class="btn gold" href="#" data-insc><i class="fa-solid fa-pen-to-square"></i><span>Inscription<span class="rs"> / Réinscription</span></span></a><button id="menu" aria-label="Ouvrir le menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
+  <div style="display:flex;gap:8px;align-items:center"><button class="btn ep" data-login><span class="epi"><i class="fa-solid fa-user-lock"></i></span><span class="ept">Espace parents</span></button><button id="menu" aria-label="Ouvrir le menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
  </div>
 </header>
 <div class="nv-ov" id="navov"></div>
@@ -161,9 +167,9 @@ dialog#login::backdrop{background:#0f1f4d99;backdrop-filter:blur(3px)}
 .box1 h2{font-size:28px;color:light-dark(var(--navy),#fff);margin-bottom:12px}.box1 p{color:var(--soft)}
 .box2 h3{font-size:20px;margin-bottom:14px;color:light-dark(var(--navy),#fff)}.box2 ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .box2 li{display:flex;gap:12px;align-items:flex-start}.box2 li i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e6efff;color:var(--blue);font-size:13px;margin-top:-2px}
-.mos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.mos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .mos figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;position:relative;background:var(--line)}
-.mos img{width:100%;height:100%;object-fit:cover;display:block}.mos figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;color:#fff;font:700 15px Montserrat,sans-serif;background:linear-gradient(#0000,#0f1f4dcc)}
+.mos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.mosa{display:block;border-radius:20px}.mosa:hover img{transform:scale(1.05)}.mos figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;color:#fff;font:700 15px Montserrat,sans-serif;background:linear-gradient(#0000,#0f1f4dcc)}
 .cta{background:linear-gradient(115deg,#1e3a8a,#2563eb);color:#fff;border-radius:26px;padding:44px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .cta h2{font-size:clamp(24px,3vw,32px)}.cta p{margin:8px 0 0;color:#dce6ff}.cta div:last-child{display:flex;gap:12px;flex-wrap:wrap}
 .crl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
@@ -171,6 +177,7 @@ dialog#login::backdrop{background:#0f1f4d99;backdrop-filter:blur(3px)}
 .crl .lg{height:180px;display:grid;place-items:center;background:#fff;border-bottom:1px solid var(--line)}.crl .lg img{max-width:80%;max-height:160px;object-fit:contain}
 .crl .city{font:700 13px Montserrat,sans-serif;color:var(--blue);margin-top:18px}.crl h3{font-size:21px;margin:6px 0;color:light-dark(var(--navy),#fff)}.crl p{margin:0 20px;color:var(--soft)}
 .soon{text-align:center;margin-top:24px}
+.crl .co{list-style:none;margin:16px 20px 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;text-align:left;font-size:15px}.crl .co li{display:flex;gap:10px;align-items:flex-start;color:var(--soft)}.crl .co i{color:var(--blue);margin-top:4px;width:14px}.crl .co a{color:light-dark(var(--navy),#fff);font-weight:700;word-break:break-word}
 @keyframes up{from{opacity:0;transform:translateY(28px)}}.ph-hero .crumb,.ph-hero h1,.ph-hero .sub,.ph-hero p{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.ph-hero h1{animation-delay:.15s}.ph-hero .sub{animation-delay:.3s}.ph-hero p{animation-delay:.45s}
 .intro>div{animation:up .9s cubic-bezier(.2,.7,.2,1) .55s both}.intro>div+div{animation-delay:.7s}
 .mos figure img,.act .pics img{transition:transform .6s}.mos figure:hover img,.act .pics img:hover{transform:scale(1.05)}.act .pics{overflow:hidden}
@@ -203,10 +210,10 @@ dialog#login::backdrop{background:#0f1f4d99;backdrop-filter:blur(3px)}
  <div class="box2"><h3>En bref</h3><ul><li><i class="fa-solid fa-check"></i>Classe de 6e filles</li><li><i class="fa-solid fa-check"></i>Programme de l'Éducation nationale</li><li><i class="fa-solid fa-check"></i>Approfondissement de l'étude de la Torah</li><li><i class="fa-solid fa-check"></i>Accompagnement dans le passage au collège</li></ul></div>
 </div>
 
-<section class="sec"><div class="wrap"><div class="head"><div class="kick">En images</div><h2>La vie au quotidien</h2></div><div class="mos"><figure><img src="img/prim2.jpg" alt="En classe" loading="lazy"><figcaption>En classe</figcaption></figure><figure><img src="img/yom.jpg" alt="Rassemblement dans la cour" loading="lazy"><figcaption>Rassemblement dans la cour</figcaption></figure></div></div></section>
+<section class="sec"><div class="wrap"><div class="head"><div class="kick">En images</div><h2>La vie au quotidien</h2></div><div class="mos"><a href="galerie.html" class="mosa"><figure><img src="img/prim2.jpg" alt="En classe" loading="lazy"><figcaption>En classe</figcaption></figure></a><a href="galerie.html" class="mosa"><figure><img src="img/yom.jpg" alt="Rassemblement dans la cour" loading="lazy"><figcaption>Rassemblement dans la cour</figcaption></figure></a></div></div></section>
 <section style="padding-bottom:80px"><div class="wrap"><div class="cta">
  <div><h2>Portes ouvertes le mercredi 6 janvier 2027</h2><p>Venez visiter l'école et rencontrer l'équipe.</p></div>
- <div><a class="btn gold" href="#" data-insc><i class="fa-solid fa-pen-to-square"></i>Inscription / Réinscription</a><a class="btn o" href="index.html#contact">Nous contacter</a></div>
+ <div><a class="btn gold" href="#" data-insc>Inscription / Réinscription<span class="arr"><i class="fa-solid fa-arrow-right"></i></span></a><a class="btn o" href="#" data-ask>Nous contacter</a></div>
 </div></div></section>
 <style>
 footer{background:var(--navy);color:#c9d6ff;padding:60px 0 24px}
@@ -223,8 +230,8 @@ footer .logo{color:#fff}footer .logo small{color:#c9d6ff}
   <div><a class="logo" href="index.html"><img src="img/logo-ecole.png" alt="Logo Pardess 'Hannah"><div>École Pardess 'Hannah<small>Montrouge</small></div></a><p style="font-size:14px;margin-top:14px">Crèche • Maternelle • Primaire • Collège. L'école juive du Beth Loubavitch Montrouge & Région, au service des familles du 92 Sud.</p>
    <div class="soc"><a href="https://wa.me/33602102754?text=Bonjour%2C%20je%20souhaiterais%20avoir%20des%20informations%20sur%20l%27%C3%A9cole%20Pardess%20Hannah." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a><a href="https://www.youtube.com/@bethloubavitchmontrouge92s15" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="https://www.facebook.com/BethLoubavitch92sud" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/blmontrouge/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></div></div>
   <div><h4>Scolarité</h4><ul><li><a href="creches.html">Les crèches</a></li><li><a href="gan.html">La maternelle</a></li><li><a href="primaire.html">Primaire</a></li><li><a href="college.html">Collège (6e)</a></li><li><a href="soutien.html">Soutien & activités</a></li><li><a href="transport.html">Lignes scolaires</a></li><li><a href="#" data-insc>Inscription / Réinscription</a></li></ul></div>
-  <div><h4>L'école</h4><ul><li><a href="projet.html">Notre projet pédagogique</a></li><li><a href="index.html#ecole">Valeurs et mission</a></li><li><a href="mams-club.html">M'ams Club</a></li><li><a href="#" data-login>Espace parents</a></li><li><a href="index.html#galerie">Vie scolaire</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="index.html#contact">01 42 31 02 24</a></li><li><a href="mailto:secretariat.pardess@gmail.com?subject=Demande%20d%27informations%20-%20%C3%89cole%20Pardess%20%27Hannah">secretariat.pardess@gmail.com</a></li><li>01 42 31 02 15</li><li>WhatsApp : 06 02 10 27 54</li><li>32 rue Victor Basch, 92120 Montrouge</li><li><a href="https://loubavitch92sud.kehila.io/docs/CGU.pdf">Conditions générales</a></li><li><a href="https://loubavitch92sud.kehila.io/docs/Politique-de-Confidentialit%C3%A9.pdf">Politique de confidentialité</a></li></ul></div>
+  <div><h4>L'école</h4><ul><li><a href="projet.html">Notre projet pédagogique</a></li><li><a href="index.html#ecole">Valeurs et mission</a></li><li><a href="mams-club.html">M'ams Club</a></li><li><a href="#" data-login>Espace parents</a></li><li><a href="galerie.html">Galerie photos</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="tel:+33142310224">01 42 31 02 24</a></li><li><a href="mailto:secretariat.pardess@gmail.com?subject=Demande%20d%27informations%20-%20%C3%89cole%20Pardess%20%27Hannah">secretariat.pardess@gmail.com</a></li><li>01 42 31 02 15</li><li>WhatsApp : 06 02 10 27 54</li><li>32 rue Victor Basch, 92120 Montrouge</li><li><a href="https://loubavitch92sud.kehila.io/docs/CGU.pdf">Conditions générales</a></li><li><a href="https://loubavitch92sud.kehila.io/docs/Politique-de-Confidentialit%C3%A9.pdf">Politique de confidentialité</a></li></ul></div>
  </div>
  <div class="copy">© 2026 École Pardess 'Hannah, Montrouge. Tous droits réservés.</div>
 </div></footer>
