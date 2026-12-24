@@ -310,6 +310,46 @@ dialog#login::backdrop{background:#0f1f4d99;backdrop-filter:blur(3px)}
  <div class="gnav"><button id="gp" aria-label="Précédent"><i class="fa-solid fa-arrow-left"></i></button><button id="gn" aria-label="Suivant"><i class="fa-solid fa-arrow-right"></i></button></div>
 </div></section>
 
+<section class="sec" id="actu"><div class="wrap">
+ <div class="fbw">
+  <div class="fbt">
+   <span class="fbk"><i class="fa-brands fa-facebook"></i>Facebook</span>
+   <h2>Nos dernières actualités</h2>
+   <p>Fêtes, sorties, vie de l'école : suivez les dernières publications du Beth Loubavitch Montrouge &amp; région, mises à jour automatiquement.</p>
+   <p class="fbl"><a class="btn p" href="https://www.facebook.com/BethLoubavitch92sud" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i>Suivre notre page</a>
+   <a class="btn ln" href="https://www.instagram.com/blmontrouge/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a></p>
+  </div>
+  <div class="fbbox" id="fbbox" data-noedit>
+   <div class="fbph">
+    <i class="fa-brands fa-facebook"></i>
+    <p>Pour afficher nos publications ici, Facebook doit déposer des cookies sur votre appareil.</p>
+    <button type="button" class="btn p" id="fbgo">Afficher les publications</button>
+   </div>
+  </div>
+ </div>
+</div></section>
+<style>
+.fbw{display:grid;grid-template-columns:1fr minmax(300px,500px);gap:40px;align-items:center}
+@media(max-width:860px){.fbw{grid-template-columns:1fr}}
+.fbk{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#1877f214;color:#1877f2;font:700 13px Montserrat,sans-serif}
+.fbt h2{font-size:clamp(28px,4vw,40px);color:light-dark(var(--navy),#fff);margin:14px 0 10px}.fbt p{color:var(--soft)}
+.fbl{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.fbbox{width:100%;max-width:500px;height:600px;margin:0 auto;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 34px #0f1f4d14}
+.fbbox iframe{width:100%;height:100%;border:0;display:block}
+.fbph{height:100%;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:30px;color:var(--soft)}
+.fbph i{font-size:54px;color:#1877f2}.fbph p{max-width:320px;margin:0;font-size:14.5px}
+</style>
+<script>
+(()=>{const box=document.getElementById('fbbox');if(!box)return;
+const load=()=>{const w=Math.min(500,Math.max(280,Math.floor(box.clientWidth||500)));
+ const u='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/BethLoubavitch92sud')+'&tabs=timeline&width='+w+'&height=600&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&locale=fr_FR';
+ box.innerHTML='<iframe title="Publications Facebook du Beth Loubavitch Montrouge" loading="lazy" allow="encrypted-media" src="'+u+'"></iframe>';};
+let ok=false;try{ok=localStorage.getItem('pardess_fb')==='1'}catch(e){}
+if(ok)load();
+document.getElementById('fbgo')?.addEventListener('click',()=>{try{localStorage.setItem('pardess_fb','1')}catch(e){}load();});
+})();
+</script>
+
 
 
 

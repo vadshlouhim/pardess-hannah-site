@@ -90,6 +90,7 @@ function stepView() {
   <ol class="stp">${st.map((s, i) => `<li><button type="button" data-act="goto" data-i="${i}" class="${i === D.step ? 'on' : i < D.step && stepOk(i) ? 'done' : ''}" ${i > mx ? 'disabled' : ''} aria-current="${i === D.step ? 'step' : 'false'}"><b>${i < D.step && stepOk(i) ? '<i class="fa-solid fa-check"></i>' : i + 1}</b><span>${s}</span></button></li>`).join('')}</ol>
   <p class="stp-m">${tr('Étape', 'שלב')} ${D.step + 1} / 4 · <b>${st[D.step]}</b></p>
   <form id="sf" novalidate>`;
+  if (D.prefilled && D.step < 3) h += `<p class="prefok"><i class="fa-solid fa-circle-check"></i>${tr('Nous avons rempli votre dossier avec les informations de l’année dernière. Vérifiez-les et corrigez ce qui a changé.', 'מילאנו את התיק לפי פרטי השנה שעברה. בדקו ותקנו מה שהשתנה.')}</p>`;
   if (D.step === 0) h += `
    <h3>${tr('Votre adresse e-mail', 'כתובת הדוא״ל שלכם')}</h3>
    <div class="g2">${field('email', tr('E-mail', 'דוא״ל'), { type: 'email', attrs: `autocomplete="email" ${D.verified ? 'readonly' : ''}` })}
@@ -243,14 +244,43 @@ async function prefill() {
   if (A.demo) return;
   try {
     const c = await A.client();
-    const { data: fam } = await c.from('familles').select('id,nom,adresse,code_postal,ville').limit(1);
+    const { data: fam } = await c.from('familles').select('*').limit(1);
     if (!fam || !fam[0]) return;
-    const f = fam[0];
-    const { data: par } = await c.from('parents').select('qualite,prenom,nom').eq('famille_id', f.id);
-    const { data: enf } = await c.from('enfants').select('prenom,nom,sexe,date_naissance').eq('famille_id', f.id);
-    (par || []).forEach(p => { const o = p.qualite === 'mere' ? D.mere : D.pere; o.nom = p.nom || o.nom; o.prenom = p.prenom || o.prenom; });
-    if (enf && enf.length) D.enfants = enf.map(e => ({ prenom: e.prenom, nom: e.nom, sexe: e.sexe, ne: e.date_naissance }));
-  } catch { /* au moindre doute, ne rien pré-remplir */ }
+    const f = fam[0], inf = f.infos || {};
+    const val = (o, k, v) => { if (v !== undefined && v !== null && String(v).trim() !== '' && !String(o[k] ?? '').trim()) o[k] = v; };
+    /* Parents */
+    const { data: par } = await c.from('parents').select('qualite,prenom,nom,telephone,profession').eq('famille_id', f.id);
+    (par || []).forEach(p => { const o = p.qualite === 'mere' ? D.mere : D.pere; val(o, 'nom', p.nom); val(o, 'prenom', p.prenom); val(o, 'tel', p.telephone); val(o, 'prof', p.profession); });
+    /* Famille */
+    val(D.fam, 'adresse', f.adresse); val(D.fam, 'cp', f.code_postal); val(D.fam, 'ville', f.ville); val(D.fam, 'situation', inf.situation);
+    ['nom', 'tel', 'lien'].forEach(k => inf.recup && val(D.recup, k, inf.recup[k]));
+    ['nom', 'tel'].forEach(k => inf.urgence && val(D.urg, k, inf.urgence[k]));
+    if (inf.autorisations && typeof inf.autorisations === 'object') Object.keys(inf.autorisations).forEach(k => { if (D.aut[k] === undefined) D.aut[k] = inf.autorisations[k]; });
+    /* Enfants + leur dernière inscription (santé, services, classe) */
+    const { data: enf } = await c.from('enfants').select('id,prenom,nom,sexe,date_naissance,classe_actuelle').eq('famille_id', f.id).order('date_naissance');
+    if (!enf || !enf.length) return;
+    const { data: ins } = await c.from('inscriptions').select('enfant_id,annee,classe,options,sante,created_at').eq('famille_id', f.id).order('created_at', { ascending: false });
+    const lastIns = id => (ins || []).find(x => x.enfant_id === id);
+    /* Classe proposée pour l'an prochain : la classe suivante */
+    const key = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const NEXT = { GAN1: 'Moyenne section', PS: 'Moyenne section', PETITESECTION: 'Moyenne section', GAN2: 'Grande section', MS: 'Grande section', MOYENNESECTION: 'Grande section',
+      GAN3: 'CP', GS: 'CP', GRANDESECTION: 'CP', CP: 'CE1', CE1: 'CE2', CE2: 'CM1', CM1: 'CM2', CM2: '6e (filles)' };
+    const SAME = { 'Gan 1': 'Petite section', 'Gan 2': 'Moyenne section', 'Gan 3': 'Grande section', '6e': '6e (filles)' };
+    D.enfants = enf.map(e => {
+      const k = { prenom: e.prenom || '', nom: e.nom || D.pere.nom || '', sexe: e.sexe || '', ne: e.date_naissance || '' };
+      const li = lastIns(e.id);
+      const sa = (li && li.sante) || {}, op = (li && li.options) || {};
+      if (li && li.annee === '2027-2028') k.classe = SAME[li.classe] || li.classe;      // déjà demandée cette année
+      else { const n = NEXT[key(li ? li.classe : e.classe_actuelle)]; if (n && !(n === '6e (filles)' && e.sexe === 'G')) k.classe = n; }
+      val(k, 'lieu', sa.lieu_naissance); val(k, 'allergies', sa.allergies); val(k, 'medecin', sa.medecin);
+      if (sa.pai !== undefined && sa.pai !== null) k.pai = sa.pai;
+      if (sa.vaccins !== undefined && sa.vaccins !== null) k.vaccins = sa.vaccins;
+      if (op.car !== undefined && op.car !== null) k.car = op.car;
+      if (op.garde !== undefined && op.garde !== null) k.garde = op.garde;
+      return k;
+    });
+    D.prefilled = true;
+  } catch { /* en cas d'erreur, le parent remplit lui-même */ }
 }
 
 /* Envoi du dossier puis paiement */
