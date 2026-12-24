@@ -153,7 +153,7 @@ if (lg) {
     if (v === 'resend') { try { await A.sendCode(email); const fm = lg.querySelector('[data-v="verify"]'); const m = fm.querySelector('.msg'); m.className = 'msg ok on'; m.textContent = 'Nouveau code envoyé.'; } catch (e) { err(lg.querySelector('[data-v="verify"]'), e); } }
   };
   lg.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go); } });
-  const done = () => { lg.close(); if (/inscription(\.html)?$/.test(location.pathname)) { location.hash = 'espace'; location.reload(); } else location.href = 'inscription.html#espace'; };
+  const done = () => { lg.close(); if (sessionStorage.getItem('pardess_edit')) { location.reload(); return; } if (/inscription(\.html)?$/.test(location.pathname)) { location.hash = 'espace'; location.reload(); } else location.href = 'inscription.html#espace'; };
   lg.querySelector('[data-v="login"]').addEventListener('submit', async e => {
     e.preventDefault(); const fm = e.target; busy(fm, true);
     try { if (!fm.pw.value) { email = fm.email.value; if (!A.okMail(email)) throw new Error('Saisissez votre adresse e-mail.'); await A.sendCode(email); lg.querySelector('.to').textContent = email; show('verify'); } else { await A.signInPassword(fm.email.value, fm.pw.value); done(); } }

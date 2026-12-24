@@ -90,4 +90,5 @@ ask.addEventListener('click', e => { if (e.target === ask) ask.close(); });
 }
 
 /* Connexion des parents, puis Pardess_Bot, l'assistant présent sur toutes les pages */
+{ const e = document.createElement('script'); e.src = 'edit.js'; document.body.append(e); }
 { const a = document.createElement('script'); a.src = 'auth.js'; a.onload = () => { const s = document.createElement('script'); s.src = 'bot.js'; document.body.append(s); }; document.body.append(a); }
