@@ -3,7 +3,7 @@
    un lien pour 50 € et un lien pour 150 €. Dans Stripe, l'adresse de retour après
    paiement doit être : https://VOTRE-SITE/inscription.html?paiement=ok
    Tant que ces liens sont vides, le paiement est simulé (mode démonstration). */
-const STRIPE = { LINK_50: "", LINK_150: "" };
+const STRIPE = { LINK_50: "https://buy.stripe.com/4gM6oG2Psesj92Tf8N1gs00", LINK_150: "https://buy.stripe.com/00wdR8gGi5VN92T6Ch1gs01" };
 
 {
 const d = document, app = d.getElementById('papp'), A = window.PardessAuth;
