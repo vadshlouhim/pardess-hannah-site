@@ -153,7 +153,7 @@ if (lg) {
     if (v === 'resend') { try { await A.sendCode(email); const fm = lg.querySelector('[data-v="verify"]'); const m = fm.querySelector('.msg'); m.className = 'msg ok on'; m.textContent = 'Nouveau code envoyé.'; } catch (e) { err(lg.querySelector('[data-v="verify"]'), e); } }
   };
   lg.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go); } });
-  const done = () => { lg.close(); if (sessionStorage.getItem('pardess_edit')) { location.reload(); return; } if (/inscription(\.html)?$/.test(location.pathname)) { location.hash = 'espace'; location.reload(); } else location.href = 'inscription.html#espace'; };
+  const done = () => { lg.close(); if (sessionStorage.getItem('pardess_edit')) { location.reload(); return; } const nx = sessionStorage.getItem('pardess_after_login'); if (nx) { sessionStorage.removeItem('pardess_after_login'); if (/admin/.test(nx) && /admin/.test(location.pathname)) { location.reload(); return; } location.href = nx; return; } if (/inscription(\.html)?$/.test(location.pathname)) { location.hash = 'espace'; location.reload(); } else location.href = 'inscription.html#espace'; };
   lg.querySelector('[data-v="login"]').addEventListener('submit', async e => {
     e.preventDefault(); const fm = e.target; busy(fm, true);
     try { if (!fm.pw.value) { email = fm.email.value; if (!A.okMail(email)) throw new Error('Saisissez votre adresse e-mail.'); await A.sendCode(email); lg.querySelector('.to').textContent = email; show('verify'); } else { await A.signInPassword(fm.email.value, fm.pw.value); done(); } }
@@ -174,4 +174,81 @@ if (lg) {
   d.querySelectorAll('[data-login]').forEach(b => b.addEventListener('click', () => go('login')));
   window.PardessOpenCreate = (mail) => { go('create'); if (mail) lg.querySelector('[data-v="create"] input').value = mail; lg.showModal(); };
 }
+}
+
+
+/* ===== Bouton « Espace parents » de l'en-tête : petit menu (connecté ou non) ===== */
+{
+  const d = document, A = window.PardessAuth;
+  const SBKEY = 'sb-' + (PARDESS_CONFIG.SUPABASE_URL.split('//')[1] || '').split('.')[0] + '-auth-token';
+  const tok = () => { try { return JSON.parse(localStorage.getItem(A.demo ? 'pardess_demo_session' : SBKEY) || 'null'); } catch { return null; } };
+  const logged = () => { const t = tok(); return !!(t && (t.refresh_token || t.email || t.user)); };
+  const mail = () => { const t = tok(); return (t && (t.user?.email || t.email)) || ''; };
+  const st = d.createElement('style');
+  st.textContent = `
+  #acm{position:fixed;z-index:9000;width:min(330px,calc(100vw - 20px));background:var(--card,#fff);color:var(--ink,#14213d);border:1px solid var(--line,#e5e9f2);border-radius:18px;box-shadow:0 20px 50px #0f1f4d33;padding:8px;display:none}
+  #acm.on{display:block;animation:acm .18s ease-out}@keyframes acm{from{opacity:0;transform:translateY(-6px)}}
+  #acm .who{padding:10px 12px 12px;border-bottom:1px solid var(--line,#e5e9f2);margin-bottom:6px}
+  #acm .who b{display:block;font:700 15px Montserrat,sans-serif;color:light-dark(var(--navy,#0f1f4d),#fff)}#acm .who small{color:var(--soft,#64748b);font-size:13px;overflow-wrap:anywhere}
+  #acm a,#acm button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:0;background:none;color:inherit;font:600 14.5px Inter,sans-serif;text-align:left;cursor:pointer;text-decoration:none}
+  #acm a:hover,#acm button:hover{background:light-dark(#f2f5fb,#ffffff12)}
+  #acm i{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#2563eb) 14%,transparent);color:var(--c,#2563eb);font-size:14px}
+  #acm hr{border:0;border-top:1px solid var(--line,#e5e9f2);margin:6px 0}
+  .btn.ep .dotc{position:absolute;top:6px;left:34px;width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid #fff}.btn.ep{position:relative}`;
+  d.head.append(st);
+  const m = d.createElement('div'); m.id = 'acm'; m.setAttribute('role', 'menu'); m.setAttribute('data-noedit', ''); d.body.append(m);
+  const it = (ic, c, label, href, act) => `<${href ? `a href="${href}"` : `button type="button" data-acm="${act}"`} role="menuitem" style="--c:${c}"><i class="fa-solid ${ic}"></i>${label}</${href ? 'a' : 'button'}>`;
+  const fill = () => {
+    if (logged()) m.innerHTML = `<div class="who"><b>Mon espace parents</b><small>Connecté : ${mail().replace(/[<>&"]/g, '')}</small></div>
+      ${it('fa-folder-open', '#2563eb', 'Mon dossier', 'inscription.html#espace/dossier')}
+      ${it('fa-upload', '#0f9f8f', 'Déposer un document', 'inscription.html#espace/docs')}
+      ${it('fa-graduation-cap', '#d39a2c', 'Certificat de scolarité', 'inscription.html#espace/docs')}
+      ${it('fa-file-invoice-dollar', '#7c3aed', 'Demander une facture', 'inscription.html#espace/docs')}
+      ${it('fa-calendar-days', '#0ea5e9', 'Calendrier et fournitures', 'inscription.html#espace/infos')}
+      ${it('fa-hand-holding-heart', '#d6457f', 'Demande de bourse', 'inscription.html#espace/bourse')}
+      ${it('fa-pen-to-square', '#d39a2c', 'Inscription / Réinscription', 'inscription.html')}
+      <hr>${it('fa-right-from-bracket', '#dc2626', 'Se déconnecter', '', 'out')}`;
+    else m.innerHTML = `<div class="who"><b>Espace parents</b><small>Dossier, documents, certificats, factures, calendrier et fournitures.</small></div>
+      ${it('fa-right-to-bracket', '#2563eb', 'Se connecter', '', 'in')}
+      ${it('fa-user-plus', '#d39a2c', 'Créer mon compte', '', 'new')}
+      ${it('fa-pen-to-square', '#0f9f8f', 'Inscription / Réinscription', 'inscription.html')}`;
+  };
+  const mark = () => d.querySelectorAll('header .btn.ep').forEach(b => {
+    const on = logged(); b.querySelector('.dotc')?.remove();
+    if (on) b.insertAdjacentHTML('beforeend', '<span class="dotc" aria-hidden="true"></span>');
+    const t = b.querySelector('.ept'); if (t) t.textContent = on ? 'Mon espace' : 'Espace parents';
+    b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false');
+  });
+  let owner = null;
+  const close = () => { m.classList.remove('on'); owner && owner.setAttribute('aria-expanded', 'false'); owner = null; };
+  const open = b => {
+    fill(); const r = b.getBoundingClientRect(); m.classList.add('on');
+    const w = m.offsetWidth; m.style.top = (r.bottom + 8) + 'px'; m.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.right - w)) + 'px';
+    owner = b; b.setAttribute('aria-expanded', 'true');
+  };
+  window.PardessLoginClick = (b) => {
+    if (b.matches('header .btn.ep')) { if (owner === b) close(); else open(b); return true; }
+    if (logged()) { location.href = 'inscription.html#espace/dossier'; return true; }
+    return false;
+  };
+  m.addEventListener('click', async e => {
+    const x = e.target.closest('[data-acm]'); const a = e.target.closest('a');
+    if (a) { close(); if (/inscription(\.html)?$/.test(location.pathname) && a.hash) { location.hash = a.hash; } return; }
+    if (!x) return; e.preventDefault(); close();
+    if (x.dataset.acm === 'in') { const l = d.getElementById('login'); l && l.showModal(); }
+    if (x.dataset.acm === 'new') window.PardessOpenCreate && window.PardessOpenCreate();
+    if (x.dataset.acm === 'out') { await A.signOut(); try { localStorage.removeItem(SBKEY); } catch {} location.href = /inscription/.test(location.pathname) ? 'inscription.html#espace' : location.pathname; setTimeout(() => location.reload(), 50); }
+  });
+  d.addEventListener('click', e => { if (owner && !m.contains(e.target) && !owner.contains(e.target)) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('scroll', () => owner && close(), { passive: true });
+  addEventListener('storage', mark);
+  mark();
+  /* Liens « Accès parents » du menu : si on n'est pas connecté, on se connecte d'abord puis on arrive au bon endroit */
+  d.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="inscription.html#espace"]'); if (!a || a.closest('#acm') || logged()) return;
+    if (/inscription(\.html)?$/.test(location.pathname)) return;   // la page gère elle-même
+    e.preventDefault(); sessionStorage.setItem('pardess_after_login', a.getAttribute('href'));
+    const l = d.getElementById('login'); if (l) { l.showModal(); } else location.href = a.href;
+  }, true);
 }

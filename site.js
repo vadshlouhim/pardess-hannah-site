@@ -35,7 +35,7 @@ $$('.ddb').forEach(b => b.addEventListener('click', e => {
 /* Espace parents : fenêtre de connexion
    La vraie connexion (comptes parents) sera branchée à la mise en ligne. Rien n'est envoyé ni enregistré ici. */
 const lg = $('#login');
-$$('[data-login]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); setNav(false); if (lg) lg.showModal(); }));
+$$('[data-login]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); setNav(false); if (window.PardessLoginClick && window.PardessLoginClick(b, e)) return; if (lg) lg.showModal(); }));
 $('#lgx') && $('#lgx').addEventListener('click', () => lg.close());
 lg && lg.addEventListener('click', e => { if (e.target === lg) lg.close(); });
 

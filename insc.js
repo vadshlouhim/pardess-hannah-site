@@ -21,7 +21,8 @@ let D; try { D = JSON.parse(sessionStorage.getItem(KEY)) || blank(); } catch { D
 let lang = sessionStorage.getItem('pardess_lang') || 'fr';
 const save = () => sessionStorage.setItem(KEY, JSON.stringify(D));
 const tr = (fr, he) => lang === 'he' ? he : fr;
-const ui = { tab: location.hash === '#espace' ? 'espace' : 'insc', err: false, sub: 'dossier', code: false, msg: '' };
+const hashSub = () => (location.hash.match(/^#espace\/?(\w*)/) || [])[1] || 'dossier';
+const ui = { tab: /^#espace/.test(location.hash) ? 'espace' : 'insc', err: false, sub: hashSub(), code: false, msg: '', flash: null };
 
 /* ---------- Petits composants ---------- */
 const get = p => p.split('.').reduce((o, k) => o == null ? undefined : o[k], D);
@@ -148,36 +149,189 @@ const doneView = () => `<div class="pcard narrow done"><div class="ok"><i class=
 
 /* ---------- Espace parents ---------- */
 let SESSION = null, FAMILY = null;
+/* ===================== ESPACE PARENTS ===================== */
+let E = null;            // données de la famille connectée
+let ESP_LOADING = true;  // tant que la session n'est pas connue
+const DOC_TYPES = [['assurance', 'Attestation d’assurance'], ['vaccins', 'Carnet de vaccination'], ['medical', 'Certificat médical / PAI'], ['bourse', 'Justificatif pour la bourse'], ['autre', 'Autre document']];
+const ST_DOC = { recu: ['Reçu, en cours de vérification', 'wait'], verifie: ['Vérifié', 'ok'], refuse: ['Refusé', 'ko'], publie: ['Disponible', 'ok'] };
+const ST_DEM = { en_attente: ['En cours de traitement', 'wait'], traitee: ['Traitée', 'ok'], refusee: ['Non acceptée', 'ko'] };
+const CLS_AFF = { 'Gan 1': 'Petite section', 'Gan 2': 'Moyenne section', 'Gan 3': 'Grande section', '6e': '6e (filles)' };
+const fmtD = x => new Date(x).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+const badge = ([t, k]) => `<span class="bdg ${k}">${t}</span>`;
+
+async function loadEspace() {
+  if (A.demo || !SESSION) { E = null; return; }
+  const c = await A.client();
+  const [{ data: fam }, { data: reg }] = await Promise.all([c.from('familles').select('*').limit(1), c.from('reglages').select('cle,valeur')]);
+  const R = Object.fromEntries((reg || []).map(r => [r.cle, r.valeur]));
+  let role = null;
+  try { const { data } = await c.rpc('est_admin'); role = data ? 'admin' : null; } catch {}
+  if (!fam || !fam[0]) { E = { fam: null, R, admin: role === 'admin' }; return; }
+  const f = fam[0];
+  const [enf, ins, docs, dems] = await Promise.all([
+    c.from('enfants').select('id,prenom,nom,sexe,date_naissance,classe_actuelle').eq('famille_id', f.id).order('date_naissance'),
+    c.from('inscriptions').select('id,enfant_id,annee,classe,statut,paiement,options,created_at').eq('famille_id', f.id).order('created_at', { ascending: false }),
+    c.from('documents').select('*').order('created_at', { ascending: false }),
+    c.from('demandes').select('*').eq('famille_id', f.id).order('created_at', { ascending: false })]);
+  E = { fam: f, R, admin: role === 'admin', enfants: enf.data || [], ins: ins.data || [], docs: docs.data || [], dems: dems.data || [] };
+  FAMILY = { nom: f.nom, inscriptions: E.ins };
+}
+/* Classe de l'enfant pour l'année en cours */
+const classeDe = (e, annee) => {
+  const i = E.ins.find(x => x.enfant_id === e.id && x.annee === annee && x.statut !== 'refusee');
+  return i ? i.classe : (e.classe_actuelle || '');
+};
+const anneeCours = () => E?.R?.annee_en_cours || window.PardessDocs?.anneeScolaire() || '2026-2027';
+
 function espaceView() {
+  if (ESP_LOADING) return `<div class="pcard narrow"><p class="lead" style="text-align:center"><i class="fa-solid fa-spinner fa-spin"></i> ${tr('Chargement de votre espace…', 'טוען…')}</p></div>`;
   if (!SESSION) return `<div class="pcard narrow"><span class="tag"><i class="fa-solid fa-user-lock"></i>${tr('Espace parents', 'אזור ההורים')}</span>
     <h2>${tr('Connectez-vous', 'התחברות')}</h2><p class="lead">${tr('Retrouvez le dossier de votre enfant, vos documents, le calendrier et les fournitures.', 'כאן תמצאו את תיק הילד, מסמכים, לוח שנה ורשימת ציוד.')}</p>
-    <div class="donebtn"><button class="btn p big" data-login><i class="fa-solid fa-right-to-bracket"></i>${tr('Se connecter', 'התחברות')}</button><button class="btn gold big" data-act="account"><i class="fa-solid fa-user-plus"></i>${tr('Créer mon compte', 'יצירת חשבון')}</button></div></div>`;
-  const nom = FAMILY?.nom || (D.sent && D.email === SESSION.email ? D.pere.nom : '');
+    <div class="donebtn"><button class="btn p big" data-login><i class="fa-solid fa-right-to-bracket"></i>${tr('Se connecter', 'התחברות')}</button><button class="btn gold big" data-act="account"><i class="fa-solid fa-user-plus"></i>${tr('Créer mon compte', 'יצירת חשבון')}</button></div>
+    <p class="hint" style="text-align:center">${tr('Une fois connecté, vous le restez sur cet appareil jusqu’à ce que vous cliquiez sur « Se déconnecter ».', 'לאחר ההתחברות תישארו מחוברים במכשיר זה.')}</p></div>`;
+  const head = (nom) => `<div class="phead"><h2 style="margin:0">${nom ? tr('Bonjour famille ', 'שלום משפחת ') + esc(nom) : tr('Bonjour !', 'שלום!')}</h2><button class="lnk sm" data-act="logout"><i class="fa-solid fa-right-from-bracket"></i>${tr('Se déconnecter', 'התנתקות')}</button></div><p class="hint" style="margin-top:4px">${esc(SESSION.email)}</p>`;
+  if (E && E.admin && !E.fam) return `<div class="pcard narrow">${head('')}<p class="lead">${tr('Vous êtes connecté avec le compte de l’administration.', 'מחובר כמנהל.')}</p><a class="btn p" href="admin.html"><i class="fa-solid fa-gauge"></i>${tr('Ouvrir le compte administrateur', 'ניהול')}</a></div>`;
+  if (!E || !E.fam) return `<div class="pcard narrow">${head('')}<p class="lead">${tr('Votre compte n’est encore relié à aucun dossier de l’école.', 'החשבון עדיין לא מקושר לתיק.')}</p><p>${tr('Si vous venez d’envoyer une inscription, il le sera dans quelques instants. Sinon, contactez le secrétariat : 01 42 31 02 24.', 'פנו למזכירות: 01 42 31 02 24.')}</p><a class="btn gold" href="inscription.html" data-act="restart">${tr('Inscription / Réinscription', 'הרשמה')}</a></div>`;
   const tabsE = [['dossier', tr('Mon dossier', 'התיק שלי'), 'fa-folder-open'], ['docs', tr('Documents', 'מסמכים'), 'fa-file-lines'], ['bourse', tr('Demande de bourse', 'בקשת מלגה'), 'fa-hand-holding-heart'], ['infos', tr('Calendrier et fournitures', 'לוח שנה וציוד'), 'fa-calendar-days']];
-  let b = '';
-  const CLS = { 'Gan 1': 'Petite section', 'Gan 2': 'Moyenne section', 'Gan 3': 'Grande section', '6e': '6e (filles)' };
-  const ST = { envoyee: tr('reçue, en cours d’étude', 'התקבלה, בבדיקה'), validee: tr('validée', 'אושרה'), refusee: tr('non retenue', 'לא התקבלה'), brouillon: tr('brouillon', 'טיוטה') };
-  if (ui.sub === 'dossier' && FAMILY?.inscriptions?.length) b = `<div class="st"><span class="dot"></span><div><b>${tr('Inscriptions 2027-2028', 'הרשמות 2027-2028')}</b><p>${FAMILY.inscriptions.map(i => esc(i.enfants?.prenom || '') + ' · ' + esc(CLS[i.classe] || i.classe) + ' · ' + (ST[i.statut] || esc(i.statut))).join('<br>')}</p><p class="hint">${tr('Vous serez prévenu ici et par e-mail à chaque étape.', 'תקבלו עדכון כאן ובדוא״ל.')}</p></div></div>`;
-  else if (ui.sub === 'dossier') b = D.sent && D.email === SESSION.email
-    ? `<div class="st"><span class="dot"></span><div><b>${tr('Inscription 2027-2028 : reçue', 'הרשמה 2027-2028: התקבלה')}</b><p>${D.enfants.map(e => esc(e.prenom) + ' · ' + esc(e.classe)).join('<br>')}</p><p class="hint">${tr('Prochaine étape : le secrétariat vérifie le dossier. Vous serez prévenu ici et par e-mail.', 'השלב הבא: המזכירות בודקת את התיק. תקבלו עדכון כאן ובדוא״ל.')}</p></div></div>`
-    : `<p class="lead">${tr('Aucune inscription en cours pour l’instant.', 'אין כרגע הרשמה פעילה.')}</p><a class="btn gold" href="inscription.html" data-act="restart">${tr('Inscription / Réinscription', 'הרשמה / הרשמה מחדש')}</a>`;
-  if (ui.sub === 'docs') b = `<ul class="docs">${[[tr('Attestation d’assurance', 'אישור ביטוח'), tr('À déposer', 'להעלאה')], [tr('Certificat de scolarité', 'אישור לימודים'), tr('Disponible après validation', 'זמין לאחר אישור')], [tr('Facture annuelle', 'חשבונית שנתית'), tr('Sur demande, après validation', 'לפי בקשה, לאחר אישור')]].map(([a, s]) => `<li><i class="fa-solid fa-file-lines"></i><span><b>${a}</b><small>${s}</small></span></li>`).join('')}</ul><p class="hint">${tr('Le dépôt de documents sera activé avec la mise en ligne.', 'העלאת מסמכים תופעל עם העלייה לאוויר.')}</p>`;
-  if (ui.sub === 'bourse') b = bourseView();
-  if (ui.sub === 'infos') b = `<p class="lead">${tr('Le calendrier scolaire et la liste des fournitures 2027-2028 seront publiés ici par l’école.', 'לוח השנה ורשימת הציוד יפורסמו כאן.')}</p>`;
-  return `<div class="pcard"><div class="phead"><h2 style="margin:0">${nom ? tr('Bonjour famille ', 'שלום משפחת ') + esc(nom) : tr('Bonjour !', 'שלום!')}</h2><button class="lnk sm" data-act="logout"><i class="fa-solid fa-right-from-bracket"></i>${tr('Déconnexion', 'התנתקות')}</button></div>
-   <p class="hint" style="margin-top:4px">${esc(SESSION.email)}</p>
-   <div class="etabs">${tabsE.map(([k, l, i]) => `<button data-sub="${k}" aria-pressed="${ui.sub === k}"><i class="fa-solid ${i}"></i>${l}</button>`).join('')}</div><div class="ebody">${b}</div></div>`;
+  if (!tabsE.some(t => t[0] === ui.sub)) ui.sub = 'dossier';
+  const b = { dossier: dossierView, docs: docsView, bourse: bourseView, infos: infosView }[ui.sub]();
+  return `<div class="pcard">${head(E.fam.nom)}${E.admin ? `<p><a class="btn ln sm" href="admin.html"><i class="fa-solid fa-gauge"></i>Compte administrateur</a></p>` : ''}
+   <div class="etabs">${tabsE.map(([k, l, i]) => `<button data-sub="${k}" aria-pressed="${ui.sub === k}"><i class="fa-solid ${i}"></i>${l}</button>`).join('')}</div>
+   ${ui.flash ? `<p class="msg ${ui.flash.k}">${esc(ui.flash.t)}</p>` : ''}<div class="ebody">${b}</div></div>`;
 }
+
+function dossierView() {
+  const A2 = E.R.annee_inscriptions || '2027-2028', AC = anneeCours();
+  const ST = { envoyee: badge(['Reçue, en cours d’étude', 'wait']), validee: badge(['Validée', 'ok']), refusee: badge(['Non retenue', 'ko']), brouillon: badge(['Brouillon', 'wait']) };
+  const PAY = p => /pay|regl/i.test(p || '') ? badge(['Payé', 'ok']) : badge(['Paiement en attente', 'wait']);
+  const rows = E.enfants.map(e => {
+    const n = E.ins.find(x => x.enfant_id === e.id && x.annee === A2);
+    return `<tr><td><b>${esc(e.prenom)}</b> ${esc(e.nom || '')}</td><td>${esc(CLS_AFF[classeDe(e, AC)] || classeDe(e, AC) || '—')}</td><td>${n ? esc(CLS_AFF[n.classe] || n.classe) + ' ' + (ST[n.statut] || '') : '<span class="hint">—</span>'}</td></tr>`;
+  }).join('');
+  const any = E.ins.some(x => x.annee === A2);
+  const pay = E.ins.find(x => x.annee === A2);
+  return `<div class="tblw"><table class="etbl"><thead><tr><th>${tr('Enfant', 'ילד')}</th><th>${tr('Classe', 'כיתה')} ${AC}</th><th>${tr('Inscription', 'הרשמה')} ${A2}</th></tr></thead><tbody>${rows || `<tr><td colspan="3" class="hint">${tr('Aucun enfant enregistré.', 'אין ילדים.')}</td></tr>`}</tbody></table></div>
+   ${pay ? `<p>${tr('Frais d’inscription :', 'דמי הרשמה:')} ${PAY(pay.paiement)}</p>` : ''}
+   <div class="donebtn" style="justify-content:flex-start">${any ? '' : `<a class="btn gold" href="inscription.html" data-act="restart"><i class="fa-solid fa-pen-to-square"></i>${tr('Faire la réinscription', 'הרשמה מחדש')} ${A2}</a>`}
+   <button class="btn ln" data-sub="docs"><i class="fa-solid fa-file-arrow-down"></i>${tr('Certificats et factures', 'אישורים וחשבוניות')}</button></div>
+   <p class="hint">${tr('Une information a changé (adresse, téléphone…) ? Faites la réinscription : vos réponses sont déjà remplies, il suffit de corriger.', 'מידע השתנה? עדכנו בהרשמה מחדש.')}</p>`;
+}
+
+function docsView() {
+  const AC = anneeCours();
+  const mine = E.docs.filter(x => x.famille_id === E.fam.id);
+  const sent = mine.filter(x => x.sens === 'parent'), recv = mine.filter(x => x.sens === 'ecole');
+  const hasAss = sent.some(x => x.categorie === 'assurance' && x.statut !== 'refuse');
+  const pend = t => E.dems.find(x => x.type === t && x.statut === 'en_attente');
+  const certs = E.enfants.map(e => {
+    const cl = classeDe(e, AC);
+    return cl ? `<button class="btn ln" data-act="certif" data-id="${e.id}"><i class="fa-solid fa-file-pdf"></i>${esc(e.prenom)} · ${esc(CLS_AFF[cl] || cl)}</button>`
+      : `<span class="hint">${esc(e.prenom)} : ${tr('classe non renseignée, contactez le secrétariat.', 'כיתה חסרה.')}</span>`;
+  }).join('');
+  const MO = (window.PardessDocs?.MOIS || []).slice(0, +(E.R.mois_echeancier || 10));
+  return `
+  <section class="dblock"><h3><i class="fa-solid fa-upload"></i>${tr('Documents à transmettre à l’école', 'מסמכים לשליחה')}</h3>
+   <div class="dline"><span><b>${tr('Attestation d’assurance', 'אישור ביטוח')}</b> ${AC}<small>${hasAss ? tr('Déjà déposée', 'הועלה') : tr('À déposer : PDF ou photo', 'להעלות: PDF או תמונה')}</small></span>
+    <button class="btn p" data-act="upload" data-cat="assurance"><i class="fa-solid fa-upload"></i>${hasAss ? tr('Déposer à nouveau', 'העלאה נוספת') : tr('Déposer', 'העלאה')}</button></div>
+   <div class="dline"><span><b>${tr('Autre document', 'מסמך אחר')}</b><small>${tr('Vaccins, certificat médical, justificatif…', 'חיסונים, אישור רפואי…')}</small></span>
+    <span class="dact"><select id="dcat" aria-label="Type de document">${DOC_TYPES.filter(t => t[0] !== 'assurance').map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select>
+    <button class="btn ln" data-act="upload" data-cat="choix"><i class="fa-solid fa-upload"></i>${tr('Déposer', 'העלאה')}</button></span></div>
+   ${sent.length ? `<ul class="dlist">${sent.map(x => `<li><i class="fa-solid fa-file"></i><span><b>${esc(x.titre)}</b><small>${fmtD(x.created_at)}${x.note ? ' · ' + esc(x.note) : ''}</small></span>${badge(ST_DOC[x.statut] || [x.statut, 'wait'])}<button class="lnk sm" data-act="open" data-path="${esc(x.chemin)}">${tr('Voir', 'צפייה')}</button></li>`).join('')}</ul>` : ''}
+  </section>
+  <section class="dblock"><h3><i class="fa-solid fa-graduation-cap"></i>${tr('Certificat de scolarité', 'אישור לימודים')} ${AC}</h3>
+   <p class="hint">${tr('Créé automatiquement, prêt à imprimer ou à envoyer.', 'נוצר אוטומטית.')}</p><div class="dbtns">${certs || `<span class="hint">${tr('Aucun enfant enregistré.', 'אין ילדים.')}</span>`}</div></section>
+  <section class="dblock"><h3><i class="fa-solid fa-file-invoice-dollar"></i>${tr('Facture annuelle / mensuelle', 'חשבונית שנתית / חודשית')}</h3>
+   <p class="hint">${tr('Faites votre demande : le secrétariat prépare la facture et vous prévient par e-mail dès qu’elle est disponible ici.', 'המזכירות תכין את החשבונית ותודיע לכם.')}</p>
+   <div class="dbtns">${pend('facture_annuelle') ? badge(['Facture annuelle demandée le ' + fmtD(pend('facture_annuelle').created_at), 'wait'])
+      : `<button class="btn p" data-act="demande" data-type="facture_annuelle"><i class="fa-solid fa-paper-plane"></i>${tr('Demander la facture annuelle', 'בקשת חשבונית שנתית')} ${AC}</button>`}
+    <span class="dact"><select id="dmois" aria-label="Mois">${MO.map(m => `<option>${m}</option>`).join('')}</select>
+    <button class="btn ln" data-act="demande" data-type="facture_mensuelle"><i class="fa-solid fa-paper-plane"></i>${tr('Demander la facture mensuelle', 'בקשת חשבונית חודשית')}</button></span></div>
+   ${E.dems.filter(x => /facture/.test(x.type)).length ? `<ul class="dlist">${E.dems.filter(x => /facture/.test(x.type)).map(x => `<li><i class="fa-solid fa-receipt"></i><span><b>${x.type === 'facture_mensuelle' ? 'Facture mensuelle' + (x.details?.mois ? ' – ' + esc(x.details.mois) : '') : 'Facture annuelle'} ${esc(x.annee || '')}</b><small>${tr('Demandée le', 'הוגשה')} ${fmtD(x.created_at)}${x.reponse ? ' · ' + esc(x.reponse) : ''}</small></span>${badge(ST_DEM[x.statut])}</li>`).join('')}</ul>` : ''}</section>
+  <section class="dblock"><h3><i class="fa-solid fa-inbox"></i>${tr('Documents envoyés par l’école', 'מסמכים מבית הספר')}</h3>
+   ${recv.length ? `<ul class="dlist">${recv.map(x => `<li><i class="fa-solid fa-file-pdf"></i><span><b>${esc(x.titre)}</b><small>${fmtD(x.created_at)}</small></span><button class="btn ln sm" data-act="open" data-path="${esc(x.chemin)}"><i class="fa-solid fa-download"></i>${tr('Télécharger', 'הורדה')}</button></li>`).join('')}</ul>` : `<p class="hint">${tr('Aucun document pour l’instant.', 'אין מסמכים.')}</p>`}</section>`;
+}
+
 const BF = () => D.bourse || (D.bourse = {});
 function bourseView() {
-  if (D.bourse?.sent) return `<div class="st"><span class="dot"></span><div><b>${tr('Demande de bourse envoyée', 'בקשת המלגה נשלחה')}</b><p class="hint">${tr('La commission l’étudie. La décision vous sera communiquée ici.', 'הוועדה תבדוק את הבקשה.')}</p></div></div>`;
+  const AB = E.R.annee_inscriptions || '2027-2028';
+  const dm = E.dems.find(x => x.type === 'bourse' && x.annee === AB);
+  if (dm) return `<div class="st"><span class="dot"></span><div><b>${tr('Demande de bourse', 'בקשת מלגה')} ${AB}</b> ${badge(ST_DEM[dm.statut])}<p class="hint">${tr('Envoyée le', 'נשלחה')} ${fmtD(dm.created_at)}. ${dm.statut === 'en_attente' ? tr('La commission l’étudie. La décision vous sera communiquée ici et par e-mail.', 'הוועדה בודקת.') : esc(dm.reponse || '')}</p>
+    <button class="btn ln" data-act="upload" data-cat="bourse"><i class="fa-solid fa-paperclip"></i>${tr('Ajouter un justificatif', 'הוספת מסמך')}</button></div></div>`;
   BF();
-  return `<p class="lead">${tr('La bourse concerne uniquement la scolarité. Répondez à ces quelques questions, puis déposez les justificatifs.', 'המלגה חלה על שכר הלימוד בלבד. ענו על השאלות והעלו מסמכים.')}</p>
+  return `<p class="lead">${tr('La bourse concerne uniquement la scolarité. Répondez à ces quelques questions, puis déposez les justificatifs.', 'המלגה חלה על שכר הלימוד בלבד.')}</p>
    <form id="bf" class="g2">${field('bourse.enfants', tr('Nombre d’enfants à charge', 'מספר ילדים'), { type: 'number' })}${field('bourse.revenus', tr('Revenus nets du foyer par mois (€)', 'הכנסה חודשית נטו (€)'), { type: 'number' })}${field('bourse.logement', tr('Loyer ou crédit par mois (€)', 'שכירות או משכנתא לחודש (€)'), { type: 'number' })}${field('bourse.capacite', tr('Montant annuel que vous pouvez payer (€)', 'הסכום השנתי שתוכלו לשלם (€)'), { type: 'number' })}
    <label class="f full${ui.err && !filled('bourse.explication') ? ' bad' : ''}"><span>${tr('Expliquez votre demande', 'הסבירו את בקשתכם')} <i>*</i></span><textarea data-p="bourse.explication" rows="4">${esc(D.bourse.explication || '')}</textarea></label></form>
-   <p class="hint"><i class="fa-solid fa-paperclip"></i>${tr('Justificatifs à fournir : dernier avis d’imposition, attestation CAF, 3 derniers bulletins de salaire, quittance de loyer.', 'מסמכים: שומת מס אחרונה, אישור CAF, 3 תלושי שכר, קבלת שכירות.')}</p>
+   <p class="hint"><i class="fa-solid fa-paperclip"></i>${tr('Justificatifs à fournir ensuite : dernier avis d’imposition, attestation CAF, 3 derniers bulletins de salaire, quittance de loyer.', 'מסמכים: שומת מס, CAF, תלושי שכר, שכירות.')}</p>
    ${ui.err ? `<p class="msg err">${tr('Complétez les cases marquées d’une étoile *.', 'השלימו את השדות המסומנים *.')}</p>` : ''}
    <button class="btn p" data-act="sendbourse"><i class="fa-solid fa-paper-plane"></i>${tr('Envoyer ma demande de bourse', 'שליחת בקשת המלגה')}</button>`;
+}
+
+function infosView() {
+  const N = window.PardessDocs?.normClasse || (x => x);
+  const mesCl = new Set(E.enfants.map(e => N(classeDe(e, anneeCours()))).filter(Boolean));
+  const gen = E.docs.filter(x => x.sens === 'ecole' && !x.famille_id && (!x.classe || mesCl.has(N(x.classe))));
+  const grp = [['calendrier', tr('Calendrier scolaire', 'לוח שנה'), 'fa-calendar-days'], ['fournitures', tr('Fournitures scolaires', 'ציוד'), 'fa-pencil'], ['circulaire', tr('Circulaires et informations', 'חוזרים'), 'fa-bullhorn']];
+  const li = x => `<li><i class="fa-solid fa-file-pdf"></i><span><b>${esc(x.titre)}</b><small>${x.classe ? esc(CLS_AFF[x.classe] || x.classe) + ' · ' : ''}${fmtD(x.created_at)}</small></span><button class="btn ln sm" data-act="open" data-path="${esc(x.chemin)}"><i class="fa-solid fa-download"></i>${tr('Ouvrir', 'פתיחה')}</button></li>`;
+  return grp.map(([k, t, i]) => { const L = gen.filter(x => (x.categorie === k) || (k === 'circulaire' && !['calendrier', 'fournitures'].includes(x.categorie)));
+    return `<section class="dblock"><h3><i class="fa-solid ${i}"></i>${t}</h3>${L.length ? `<ul class="dlist">${L.map(li).join('')}</ul>` : `<p class="hint">${tr('Pas encore publié par l’école.', 'טרם פורסם.')}</p>`}</section>`; }).join('');
+}
+
+/* ---- Actions de l'espace parents ---- */
+const busy = (t) => { let o = d.getElementById('pbusy'); if (!t) { o && o.remove(); return; } if (!o) { o = d.createElement('div'); o.id = 'pbusy'; d.body.append(o); } o.innerHTML = `<div><i class="fa-solid fa-spinner fa-spin"></i><b>${esc(t)}</b></div>`; };
+const flash = (t, k = 'ok') => { ui.flash = { t, k }; render(); setTimeout(() => { if (ui.flash && ui.flash.t === t) { ui.flash = null; render(); } }, 7000); };
+const pickFile = () => new Promise(ok => { const i = d.createElement('input'); i.type = 'file'; i.accept = 'application/pdf,image/*'; i.onchange = () => ok(i.files[0] || null); i.click(); });
+const download = (blob, name) => { const u = URL.createObjectURL(blob); const a = d.createElement('a'); a.href = u; a.download = name; d.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
+const safeName = n => String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').slice(-60);
+async function espaceAction(a, b) {
+  const c = await A.client();
+  if (a === 'upload') {
+    let cat = b.dataset.cat; if (cat === 'choix') cat = d.getElementById('dcat')?.value || 'autre';
+    const f = await pickFile(); if (!f) return;
+    if (f.size > 10 * 1024 * 1024) return flash(tr('Fichier trop lourd (10 Mo maximum). Prenez une photo moins grande ou un PDF.', 'הקובץ גדול מדי.'), 'err');
+    busy(tr('Envoi du document…', 'שולח…'));
+    try {
+      const path = `famille/${E.fam.id}/${Date.now()}-${safeName(f.name)}`;
+      const up = await c.storage.from('documents').upload(path, f, { contentType: f.type || 'application/octet-stream', upsert: false });
+      if (up.error) throw up.error;
+      const titre = (DOC_TYPES.find(t => t[0] === cat) || [0, 'Document'])[1] + ' – ' + anneeCours();
+      const { error } = await c.from('documents').insert({ famille_id: E.fam.id, sens: 'parent', categorie: cat, titre, chemin: path, annee: anneeCours() });
+      if (error) throw error;
+      await loadEspace(); busy(); flash(tr('Document bien reçu. Le secrétariat va le vérifier.', 'המסמך התקבל.'));
+    } catch (x) { busy(); flash(tr('Le document n’a pas pu être envoyé. Réessayez (PDF, JPG ou PNG).', 'השליחה נכשלה.'), 'err'); }
+  }
+  if (a === 'open') {
+    busy(tr('Ouverture…', 'פותח…'));
+    const w = window.open('', '_blank');
+    const { data, error } = await c.storage.from('documents').createSignedUrl(b.dataset.path, 600);
+    busy();
+    if (error || !data) { w && w.close(); return flash(tr('Document introuvable.', 'לא נמצא.'), 'err'); }
+    if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+  }
+  if (a === 'certif') {
+    const e = E.enfants.find(x => x.id === b.dataset.id); if (!e) return;
+    busy(tr('Création du certificat de scolarité…', 'יוצר אישור…'));
+    try {
+      await new Promise(r => setTimeout(r, 700));
+      const blob = await window.PardessDocs.certificat({ R: E.R, enfant: e, classe: classeDe(e, anneeCours()), annee: anneeCours() });
+      download(blob, `Certificat-de-scolarite-${safeName(e.prenom)}-${anneeCours()}.pdf`);
+      busy(); flash(tr('Le certificat est téléchargé. Vous pouvez l’imprimer ou l’envoyer.', 'האישור הורד.'));
+    } catch (x) { busy(); flash(tr('Le certificat n’a pas pu être créé. Contactez le secrétariat.', 'שגיאה.'), 'err'); }
+  }
+  if (a === 'demande') {
+    const t = b.dataset.type, details = t === 'facture_mensuelle' ? { mois: d.getElementById('dmois')?.value } : {};
+    busy(tr('Envoi de la demande…', 'שולח…'));
+    const { error } = await c.from('demandes').insert({ famille_id: E.fam.id, type: t, annee: anneeCours(), details });
+    await loadEspace(); busy();
+    flash(error ? tr('La demande n’a pas pu être envoyée. Réessayez.', 'שגיאה.') : tr('Demande envoyée. Vous serez prévenu par e-mail dès que la facture sera prête.', 'הבקשה נשלחה.'), error ? 'err' : 'ok');
+  }
+  if (a === 'sendbourse') {
+    if (!filled('bourse.explication')) { ui.err = true; render(); return; }
+    busy(tr('Envoi de la demande…', 'שולח…'));
+    const { error } = await c.from('demandes').insert({ famille_id: E.fam.id, type: 'bourse', annee: E.R.annee_inscriptions || '2027-2028', details: { ...D.bourse } });
+    ui.err = false; if (!error) { D.bourse = {}; save(); }
+    await loadEspace(); busy();
+    flash(error ? tr('La demande n’a pas pu être envoyée.', 'שגיאה.') : tr('Demande de bourse envoyée. Ajoutez maintenant vos justificatifs.', 'נשלח.'), error ? 'err' : 'ok');
+  }
 }
 
 /* ---------- Affichage ---------- */
@@ -214,8 +368,8 @@ app.addEventListener('submit', async e => {
 app.addEventListener('click', async e => {
   const b = e.target.closest('button,a'); if (!b) return;
   if (b.hasAttribute('data-login')) { e.preventDefault(); const lg = d.getElementById('login'); lg && lg.showModal(); return; }
-  if (b.dataset.tab) { ui.tab = b.dataset.tab; ui.err = false; history.replaceState(null, '', ui.tab === 'espace' ? '#espace' : location.pathname); render(); return; }
-  if (b.dataset.sub) { ui.sub = b.dataset.sub; ui.err = false; render(); return; }
+  if (b.dataset.tab) { ui.tab = b.dataset.tab; ui.err = false; history.replaceState(null, '', ui.tab === 'espace' ? '#espace/' + ui.sub : location.pathname); render(); return; }
+  if (b.dataset.sub) { ui.sub = b.dataset.sub; ui.err = false; ui.flash = null; history.replaceState(null, '', '#espace/' + ui.sub); render(); return; }
   if (b.dataset.yn) { set(b.dataset.yn, b.dataset.v === '1'); if (ui.err && stepOk(D.step)) ui.err = false; render(); return; }
   const a = b.dataset.act; if (!a) return;
   e.preventDefault();
@@ -235,8 +389,8 @@ app.addEventListener('click', async e => {
   }
   if (a === 'account') { window.PardessOpenCreate && window.PardessOpenCreate(D.email); }
   if (a === 'bourse') { sessionStorage.setItem('pardess_next', 'bourse'); if (SESSION) { ui.tab = 'espace'; ui.sub = 'bourse'; render(); scrollTop(); } else window.PardessOpenCreate && window.PardessOpenCreate(D.email); }
-  if (a === 'sendbourse') { if (filled('bourse.explication')) { D.bourse.sent = true; ui.err = false; save(); render(); } else { ui.err = true; render(); } }
-  if (a === 'logout') { await A.signOut(); SESSION = null; FAMILY = null; render(); }
+  if (['upload', 'open', 'certif', 'demande', 'sendbourse'].includes(a)) { if (SESSION && E && E.fam) await espaceAction(a, b); return; }
+  if (a === 'logout') { await A.signOut(); SESSION = null; FAMILY = null; E = null; dispatchEvent(new Event('storage')); render(); }
 });
 
 /* Réinscription : pré-remplir depuis la base (uniquement les informations stables) */
@@ -317,10 +471,11 @@ function finish() { D.sent = true; D.pw = ''; save(); ui.tab = 'insc'; render();
 (async () => {
   const q = new URLSearchParams(location.search);
   if (q.get('paiement') === 'ok' && D.type && !D.sent) { D.demoPay = false; finish(); history.replaceState(null, '', location.pathname); }
-  try { SESSION = await A.session(); if (SESSION) FAMILY = await A.family(); } catch { SESSION = null; }
+  try { SESSION = await A.session(); if (SESSION) await loadEspace(); } catch { SESSION = SESSION || null; }
+  ESP_LOADING = false;
   if (SESSION && sessionStorage.getItem('pardess_next') === 'bourse') { sessionStorage.removeItem('pardess_next'); ui.tab = 'espace'; ui.sub = 'bourse'; }
   render();
 })();
 render();
-addEventListener('hashchange', () => { ui.tab = location.hash === '#espace' ? 'espace' : 'insc'; render(); });
+addEventListener('hashchange', () => { ui.tab = /^#espace/.test(location.hash) ? 'espace' : 'insc'; ui.sub = hashSub(); render(); });
 }
